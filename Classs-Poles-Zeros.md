@@ -4,7 +4,7 @@ A Pole-Zero [[filter|Class Filter]]. Every digital filter can be specified by it
 # Corresponding StationXML attribute
 
 # Superclass
-[[Filter|Class Filter]
+[[Filter|Class Filter]]
 
 # Subclasses
 * Analog
