@@ -4,10 +4,10 @@ A Pole-Zero [[filter|Class Filter]]. Every digital filter can be specified by it
 # Superclass
 [[Filter|Class Filter]
 
-#Subclasses
+# Subclasses
 * Analog
 
-#Attributes
+# Attributes
 * Transfer Function Type
 * Poles
 * Zeros
