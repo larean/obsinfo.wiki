@@ -1,7 +1,7 @@
 # Description
 A Pole-Zero [[filter|Class Filter]]. Every digital filter can be specified by its poles and zeros (together with a gain factor). Poles and zeros give useful insights into a filter's response. For a more detailed discussion, [click here](https://ccrma.stanford.edu/~jos/filters/Pole_Zero_Analysis_I.html).
 
-# Corresponding StationXML attribute
+# Corresponding StationXML structure
 
 # Superclass
 [[Filter|Class Filter]]
@@ -11,17 +11,15 @@ A Pole-Zero [[filter|Class Filter]]. Every digital filter can be specified by it
 
 # Attributes
 <html><table>
-<tr><td>Transfer Function Type</td><td>List of Values</td><td>Required</td></tr>
-<tr><td>Poles</td><td>Number</td><td>Required</td></tr>
-<tr><td>Zeros</td><td>Number</td><td>Required</td></tr>
-<tr><td>Normalization Frequency (in Hz)</td><td>Number</td><td>Required</td></tr>
-<tr><td>Normalization Factor</td><td>Number</td><td>Required</td></tr>
+<thead>
+<tr><td>Name</td><td>Type</td><td>Required</td></tr>
+</thead>
+<tr><td>Transfer Function Type</td><td>List of Values</td><td>Y</td></tr>
+<tr><td>Poles</td><td>Number</td><td>Y</td></tr>
+<tr><td>Zeros</td><td>Number</td><td>Y</td></tr>
+<tr><td>Normalization Frequency (in Hz)</td><td>Number</td><td>Y</td></tr>
+<tr><td>Normalization Factor</td><td>Number</td><td>Y</td></tr>
 </table></html>
-* 
-* Poles
-* Zeros
-* Normalization Frequency
-* Normalization Factor
 
 # Methods
 * Calculate Normalization Factor
@@ -31,4 +29,3 @@ A Pole-Zero [[filter|Class Filter]]. Every digital filter can be specified by it
 ## In Python
 
 # Example
-<html><table><tr><td>1</td><td>2</td><td>3</td><tr><td>4</td><td>5</td><td>6</td></tr></table></html>
