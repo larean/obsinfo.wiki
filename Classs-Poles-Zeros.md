@@ -14,9 +14,11 @@ A Pole-Zero [[filter|Class Filter]]. Every digital filter can be specified by it
 * Normalization Frequency
 * Normalization Factor
 
-#Methods
+# Methods
 * Calculate Normalization Factor
 
-#Name in YAML and JSON file formats`
+# Nomenclature
+## In YAML and JSON file formats
+## In Python
 
-#Example
+# Example
