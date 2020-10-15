@@ -8,27 +8,28 @@ Subattribute Polezero of attribute Stage.
 [[Filter|Class Filter]]
 
 # Subclasses
-* Analog
+* [[Analog|Class Analog]]
+
+# Relationships
+* Is nested in [[Stage|Class Stage]]
 
 # Attributes
 <html><table>
 <thead>
-<tr><td>Name</td><td>Type</td><td>Required</td><td>Default</td><td>Equivalent StationXML attribute</td></tr><td>Remarks</td>
+<tr><td>Name</td><td>Type</td><td>Required</td><td>Default</td><td>Equivalent StationXML attribute</td><td>Remarks</td></tr>
 </thead>
 <tbody>
-<tr><td>Transfer Function Type</td><td>List of Values: LAPLACE (RADIANS/S), LAPLACE(HERTZ), DIGITAL (Z-TRANFORM)</td><td>N</td><td>LAPLACE (RADIANS/SECOND)</td><td><a href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#poleszeros>PzTransferFunctionType</a></td></tr>
-<tr><td>Poles</td><td>Number</td><td>Y</td></tr>
-<tr><td>Zeros</td><td>Number</td><td>Y</td></tr>
-<tr><td>Normalization Frequency (in Hz)</td><td>Number</td><td>N</td></tr>
-<tr><td>Normalization Factor</td><td>Number</td><td>N</td></tr>
+<tr><td>transfer_function_type</td><td>List of Values: <br/>LAPLACE (RADIANS/SECOND), <br/>LAPLACE (HERTZ), <br/>DIGITAL (Z-TRANFORM)</td><td>N</td><td>LAPLACE (RADIANS/SECOND)</td><td><a href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#pztransferfunctiontype-required>PzTransferFunctionType</a></td><td><a href=https://ccrma.stanford.edu/~jos/filters/Transfer_Function_Analysis.html>More info concerning transfer functions...</td></tr>
+<tr><td>zeros</td><td>List of numbers</td><td>Y</td><td>None</td><td>None</td><a href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#Zero>Zero</a><td></td></tr>
+<tr><td>poles</td><td>List of numbers</td><td>Y</td><td>None</td><td><a href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#Pole>Pole</a></td><td></td></tr>
+<tr><td>normalization_frequency</td><td>Number</td><td>N</td><td>None</td><td><a href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required>NormalizationFrequency</a></td><td>In Hz</td></tr>
+<tr><td></td><td>Number</td><td>N</td><td>Calculated for Laplace</td><td><a href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfactor-required>NormalizationFactor</a>></td><td>Frequency at which the NormalizationFactor is valid. This should be the same for all stages and within the passband, if any.</td></tr>
 </tbody>
 </table></html>
 
 # Methods
 * Calculate Normalization Factor
 
-# Nomenclature
-## In YAML and JSON file formats
-## In Python
+# Nomenclature in Python
 
 # Example
