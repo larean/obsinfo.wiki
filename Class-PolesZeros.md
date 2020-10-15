@@ -1,8 +1,14 @@
 # Description
 A Pole-Zero [[filter|Class Filter]]. Every digital filter can be specified by its poles and zeros (together with a gain factor). Poles and zeros give useful insights into a filter's response. For a more detailed discussion, [click here](https://ccrma.stanford.edu/~jos/filters/Pole_Zero_Analysis_I.html).
 
+## Python class:
+* PolesZeros
+
+## YAML / JSON label:
+* PolesZeros
+
 ## Corresponding StationXML structure
-No direct correspondence. Mapped into subattribute <**PolesZeros**> of attribute <**Stage**>.
+No direct correspondence. Mapped into subattribute <**[PolesZeros](http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#poleszeros)**> of attribute <**[Stage](http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#stage)**>.
 
 # Object Hierarchy
 
@@ -32,6 +38,6 @@ No direct correspondence. Mapped into subattribute <**PolesZeros**> of attribute
 # Methods
 * calculate_normalization_factor
 
-# Nomenclature in Python
+# JSON schema
 
 # Example
