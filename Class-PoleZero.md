@@ -23,12 +23,12 @@ Subattribute Polezero of attribute Stage.
 <tr><td>zeros</td><td>List of numbers</td><td>Y</td><td>None</td><td>None</td><a href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#Zero>Zero</a><td></td></tr>
 <tr><td>poles</td><td>List of numbers</td><td>Y</td><td>None</td><td><a href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#Pole>Pole</a></td><td></td></tr>
 <tr><td>normalization_frequency</td><td>Number</td><td>N</td><td>None</td><td><a href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required>NormalizationFrequency</a></td><td>In Hz</td></tr>
-<tr><td></td><td>Number</td><td>N</td><td>Calculated for Laplace</td><td><a href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfactor-required>NormalizationFactor</a>></td><td>Frequency at which the NormalizationFactor is valid. This should be the same for all stages and within the passband, if any.</td></tr>
+<tr><td></td><td>Number</td><td>N</td><td>Calculated for Laplace</td><td><a href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfactor-required>NormalizationFactor</a></td><td>Frequency at which the NormalizationFactor is valid. This should be the same for all stages and within the passband, if any.</td></tr>
 </tbody>
 </table></html>
 
 # Methods
-* Calculate Normalization Factor
+* calculate_normalization_factor
 
 # Nomenclature in Python
 
