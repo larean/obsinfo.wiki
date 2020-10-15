@@ -38,6 +38,15 @@ No direct correspondence. Mapped into subattribute <**[PolesZeros](http://docs.f
 # Methods
 * calculate_normalization_factor
 
+        Calculate the normalization factor for give poles-zeros
+
+        The norm factor A0 is calculated such that
+                           sequence_product_over_n(s - zero_n)
+                A0 * abs(------------------------------------------) === 1
+                           sequence_product_over_m(s - pole_m)
+        for s_f=i*2pi*f if the transfer function is in radians
+                i*f     if the transfer function is in Hertz
+ 
 # JSON schema
 
 # Example
