@@ -2,11 +2,8 @@
  Description
 ===============
 
-The Coeffcients class is a reprentation of a finite impulse response (FIR) filter, which is a [[filter|Class Filter]] whose impulse response (or response to any finite length input) is of finite duration, because it settles to zero in finite time. It is used mainly for FIR filters which are not symmetric. A symmetric FIR filter should use the FIR class.
+A [[filter|Class Filter]] can be chracterised by the list of impulse responses it yields, instead of its `transfer function <https://ccrma.stanford.edu/~jos/filters/Transfer_Function_Analysis.html>`_. These responses are triples of \[frecuency (in Hz), amplitude, phase (in degrees)\], expressed in a list.
 
-The impulse response (that is, the output in response to a Kronecker delta input) of an Nth-order discrete-time FIR filter lasts exactly N + 1 samples (from first nonzero element through last nonzero element) before it then settles to zero. FIR filters can be discrete-time or continuous-time, and digital or analog.
-
-For a more detailed discussion, `click here <https://ccrma.stanford.edu/~jos/filters/Pole_Zero_Analysis_I.html>`_.
 
 ---------------------
 Python class:
