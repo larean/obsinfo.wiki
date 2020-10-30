@@ -51,8 +51,8 @@ Attributes
 .. _PZTransferFunctionType: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#pztransferfunctiontype-required
 .. _Zero: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#zero
 .. _Pole: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#pole
-.. NormalizationFrequency: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
-.. NormalizationFactor: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
+.. _NormalizationFrequency: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
+.. _NormalizationFactor: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
 http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfactor-required
 
 
