@@ -53,12 +53,12 @@ Attributes
 .. _Pole: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#pole
 .. _NormalizationFrequency: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
 .. _NormalizationFactor: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfactor-required
-
+.. _`More info...`: https://ccrma.stanford.edu/~jos/filters/Transfer_Function_Analysis.html
 
 ======================== =============================== ============ ================= ========================== =========================================
-        **Name**                   **Type**              **Required**    **Default**        **Equivalent**                   **Remarks**
+        **Name**                   **Type**              **Required**    **Default**     **Equivalent StationZML**                   **Remarks**
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
-transfer_function_type    List of Values:                     N       LAPLACE           `PzTransferFunctionType`_     More info about transfer functions... 
+transfer_function_type    List of Values:                     N       LAPLACE           `PzTransferFunctionType`_     `More info...`_ 
                            LAPLACE (RADIANS/SECOND),                  (RADIANS/SECOND)
                            LAPLACE (HERTZ),                                            
                            DIGITAL (Z-TRANFORM)
