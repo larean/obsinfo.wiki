@@ -59,7 +59,7 @@ Attributes
         **Name**                   **Type**              **Required**    **Default**        **Equivalent**                   **Remarks**
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
 transfer_function_type    List of Values:                     N       LAPLACE           `PzTransferFunctionType`_     More info about transfer functions... 
-                           LAPLACE (RADIANS/SECOND),                   (RADIANS/SECOND)
+                           LAPLACE (RADIANS/SECOND),                  (RADIANS/SECOND)
                            LAPLACE (HERTZ),                                            
                            DIGITAL (Z-TRANFORM)
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
