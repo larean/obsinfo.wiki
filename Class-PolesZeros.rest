@@ -47,17 +47,6 @@ Relationships
 Attributes
 ==============================
 
-=====  =====  ======
-   Inputs     Output
-------------  ------
-  A      B    A or B
-=====  =====  ======
-False  False  False
-True   False  True
-False  True   True
-True   True   True
-=====  =====  ======
-
 ======================== =============================== ============ ================= ======================= ======================================
         **Name**                   **Type**              **Required**    **Default**        **Equivalent**                   **Remarks**
 ------------------------ ------------------------------- ------------ ----------------- ----------------------- --------------------------------------
@@ -76,7 +65,7 @@ normalization_factor     Number                               N              Non
 ======================== =============================== ============ ================= ======================= ======================================
 
  
-<a href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#Pole>Pole</a></td><td></td></tr>
+<a href=>Pole</a></td><td></td></tr>
 <tr><td></td><td></td><td>N</td><td>None</td><td><a href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required></a></td><td>In Hz</td></tr>
 <tr><td>normalization_factor</td><td>Number</td><td>N</td><td>Calculated for Laplace</td><td><a href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfactor-required>NormalizationFactor</a></td><td>Frequency at which the NormalizationFactor is valid. This should be the same for all stages and within the passband, if any.</td></tr>
 </tbody>
