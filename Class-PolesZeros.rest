@@ -41,6 +41,7 @@ Subclasses
 -----------------------------------------
 Relationships
 -----------------------------------------
+
 * Is nested in [[Stage|Class Stage]]
 
 ==============================
@@ -55,7 +56,7 @@ transfer_function_type    List of Values:                     N            LAPLA
                            LAPLACE (HERTZ),                                            
                            DIGITAL (Z-TRANFORM)
 ------------------------ ------------------------------- ------------ ----------------- ----------------------- --------------------------------------
-zeros                    List of numbers                      Y               None             Zero 
+zeros                    List of numbers                      Y               None       `ZeroXMLLabel`_
 ------------------------ ------------------------------- ------------ ----------------- ----------------------- --------------------------------------
 poles                    List of numbers                      Y               None             Pole
 ------------------------ ------------------------------- ------------ ----------------- ----------------------- --------------------------------------
@@ -65,11 +66,13 @@ normalization_factor     Number                               N              Non
 ======================== =============================== ============ ================= ======================= ======================================
 
  
-<a href=>Pole</a></td><td></td></tr>
-<tr><td></td><td></td><td>N</td><td>None</td><td><a href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required></a></td><td>In Hz</td></tr>
-<tr><td>normalization_factor</td><td>Number</td><td>N</td><td>Calculated for Laplace</td><td><a href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfactor-required>NormalizationFactor</a></td><td>Frequency at which the NormalizationFactor is valid. This should be the same for all stages and within the passband, if any.</td></tr>
-</tbody>
-</table></html>
+
+.. ZeroXMLLabel href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
+
+.. NormFactorXMLLabel href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
+http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfactor-required
+
+Frequency at which the NormalizationFactor is valid. This should be the same for all stages and within the passband, if any.
 
 ==============================
 Methods
