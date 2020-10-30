@@ -56,7 +56,7 @@ Attributes
 .. _`More info...`: https://ccrma.stanford.edu/~jos/filters/Transfer_Function_Analysis.html
 
 ======================== =============================== ============ ================= ========================== =========================================
-        **Name**                   **Type**              **Required**    **Default**     **Equivalent StationZML**                   **Remarks**
+        **Name**                   **Type**              **Required**    **Default**     **Equivalent StationXML**                   **Remarks**
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
 transfer_function_type    List of Values:                     N       LAPLACE           `PzTransferFunctionType`_     `More info...`_ 
                            LAPLACE (RADIANS/SECOND),                  (RADIANS/SECOND)
