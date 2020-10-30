@@ -71,6 +71,8 @@ coefficient_divisor        Number                             N             NONE
 Methods
 ==============================
  
+*None*
+
 ==============================
 JSON schema
 ==============================
