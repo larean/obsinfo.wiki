@@ -61,7 +61,7 @@ Attributes
 symmetry                   List of values:                    Y             NONE         Symmetry
                              ODD, EVEN, NONE
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
-coefficienets              List of numbers                    Y         **None**         NumeratorCoefficient
+coefficienets              List of numbers                    Y         *None*            NumeratorCoefficient
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
 coefficient_divisor        Number                             N             NONE         Symmetry
 
