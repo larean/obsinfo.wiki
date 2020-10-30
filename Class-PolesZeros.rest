@@ -48,29 +48,29 @@ Relationships
 Attributes
 ==============================
 
-.. _PZTrasnferFunctionType: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#pztransferfunctiontype-required
-.. _Zero: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
-
-
-.. NormFactorXMLLabel: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
+.. _PZTransferFunctionType: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#pztransferfunctiontype-required
+.. _Zero: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#zero
+.. _Pole: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#pole
+.. NormalizationFrequency: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
+.. NormalizationFactor: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
 http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfactor-required
 
 
 ======================== =============================== ============ ================= ========================== =========================================
         **Name**                   **Type**              **Required**    **Default**        **Equivalent**                   **Remarks**
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
-transfer_function_type    List of Values:                     N       LAPLACE            PzTransferFunctionType     More info about transfer functions... 
+transfer_function_type    List of Values:                     N       LAPLACE           `PzTransferFunctionType`_     More info about transfer functions... 
                            LAPLACE (RADIANS/SECOND),                   (RADIANS/SECOND)
                            LAPLACE (HERTZ),                                            
                            DIGITAL (Z-TRANFORM)
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
 zeros                    List of numbers                      Y               None       `Zero`_
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
-poles                    List of numbers                      Y               None             Pole
+poles                    List of numbers                      Y               None        `Pole`_
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
-normalization_frequency  Number                               N              None       NormalizationFrequency
+normalization_frequency  Number                               N              None       `NormalizationFrequency`_
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- ----------------------------------------- 
-normalization_factor     Number                               N              None       NormalizationFactor         Frequency at which the 
+normalization_factor     Number                               N              None       `NormalizationFactor`_      Frequency at which the 
                                                                                                                     NormalizationFactor is valid. 
                                                                                                                     This should be the same for all stages
                                                                                                                     and within the passband, if any.
