@@ -48,9 +48,9 @@ Relationships
 Attributes
 ==============================
 
-.. ZeroXMLLabel http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
+.. ZeroXMLLabel: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
 
-.. NormFactorXMLLabel http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
+.. NormFactorXMLLabel: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
 http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfactor-required
 
 
