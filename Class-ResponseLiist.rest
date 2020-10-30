@@ -60,11 +60,16 @@ Attributes
 ======================== ================================== ============ ================= ========================== =========================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**                   **Remarks**
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
-elements                   Array of Values:                     Y          *None*           `ResponseListElement`_::     
-                              :frequency (Hz):  number                                       
-                              :Amplitude:  number                                              Frequency
-                              :phase (degrees):  number                                        Amplitude
-                                                                                               Phase
+elements                   Array of Values: 
+                              [number, number, number]           Y            *None*        `ResponseListElement`_::     
+                              where 
+                               first element = 
+                                   frequency (in Hz)                                       
+                               second elmenet = 
+                                    amplitude                                                 Frequency
+                               third element =:                                               Amplitude
+                                     phase (in degrees)                                       Phase                                      
+                                                                                             
                                                                                              
 ======================== ================================== ============ ================= ========================== =========================================
 
