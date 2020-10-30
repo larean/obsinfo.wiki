@@ -55,11 +55,13 @@ Attributes
 .. _PZTransferFunctionType: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#pztransferfunctiontype-required
 .. _Numerator: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#numerator
 .. _Denominator: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#denominator
+.. _`More info...`: https://ccrma.stanford.edu/~jos/filters/Transfer_Function_Analysis.html
+
 
 ======================== =============================== ============ ================= ========================== =========================================
         **Name**                   **Type**              **Required**    **Default**    **Equivalent StationXML**                   **Remarks**
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
-transfer_function_type    List of Values:                     N       LAPLACE           `PzTransferFunctionType`_     More info about transfer functions... 
+transfer_function_type    List of Values:                     N       LAPLACE           `PzTransferFunctionType`_     `More info...`_
                            LAPLACE (RADIANS/SECOND),                  (RADIANS/SECOND)
                            LAPLACE (HERTZ),                                            
                            DIGITAL (Z-TRANFORM)
