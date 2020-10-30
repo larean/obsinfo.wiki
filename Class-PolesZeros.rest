@@ -1,16 +1,30 @@
-# Description
+===============
+Description
+===============
+
 A Pole-Zero [[filter|Class Filter]]. Every digital filter can be specified by its poles and zeros (together with a gain factor). Poles and zeros give useful insights into a filter's response. For a more detailed discussion, [click here](https://ccrma.stanford.edu/~jos/filters/Pole_Zero_Analysis_I.html).
 
-## Python class:
+---------------------
+Python class:
+---------------------
+
 * PolesZeros
 
-## YAML / JSON label:
+---------------------
+ YAML / JSON label:
+---------------------
+
 * PolesZeros
 
-## Corresponding StationXML structure
+------------------------------------------
+Corresponding StationXML structure
+------------------------------------------
+
 No direct correspondence. Mapped into subattribute <**[PolesZeros](http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#poleszeros)**> of attribute <**[Stage](http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#stage)**>.
 
-# Object Hierarchy
+==============================
+Object Hierarchy
+==============================
 
 ## Superclass
 [[Filter|Class Filter]]
@@ -21,7 +35,10 @@ No direct correspondence. Mapped into subattribute <**[PolesZeros](http://docs.f
 ## Relationships
 * Is nested in [[Stage|Class Stage]]
 
-# Attributes
+==============================
+Attributes
+==============================
+
 <html><table>
 <thead>
 <tr><td>Name</td><td>Type</td><td>Required</td><td>Default</td><td>Equivalent StationXML attribute</td><td>Remarks</td></tr>
@@ -35,7 +52,10 @@ No direct correspondence. Mapped into subattribute <**[PolesZeros](http://docs.f
 </tbody>
 </table></html>
 
-# Methods
+==============================
+Methods
+==============================
+
 * calculate_normalization_factor
 
         Calculate the normalization factor for give poles-zeros
@@ -47,6 +67,10 @@ No direct correspondence. Mapped into subattribute <**[PolesZeros](http://docs.f
         for s_f=i*2pi*f if the transfer function is in radians
                 i*f     if the transfer function is in Hertz
  
-# JSON schema
+==============================
+JSON schema
+==============================
 
-# Example
+==============================
+ Example
+==============================
