@@ -62,17 +62,19 @@ poles                    List of numbers                      Y               No
 ------------------------ ------------------------------- ------------ ----------------- ----------------------- --------------------------------------
 normalization_frequency  Number                               N              None       NormalizationFrequency
 ------------------------ ------------------------------- ------------ ----------------- ----------------------- -------------------------------------- 
-normalization_factor     Number                               N              None       NormalizationFactor   
+normalization_factor     Number                               N              None       NormalizationFactor      Frequency at which the 
+                                                                                                                 NormalizationFactor is valid. 
+                                                                                                                 This should be the same for all stages
+                                                                                                                 and within the passband, if any.
+
 ======================== =============================== ============ ================= ======================= ======================================
 
  
 
-.. ZeroXMLLabel href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
+.. ZeroXMLLabel http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
 
-.. NormFactorXMLLabel href=http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
+.. NormFactorXMLLabel http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfrequency-required
 http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#normalizationfactor-required
-
-Frequency at which the NormalizationFactor is valid. This should be the same for all stages and within the passband, if any.
 
 ==============================
 Methods
