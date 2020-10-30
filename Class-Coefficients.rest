@@ -76,6 +76,8 @@ denominator_coefficients  List of numbers                    Y         *None*   
 Methods
 ==============================
  
+*None*
+
 ==============================
 JSON schema
 ==============================
