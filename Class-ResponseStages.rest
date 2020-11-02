@@ -1,0 +1,85 @@
+===============
+ Description
+===============
+
+Stages are discrete units in the block diagram of an electronic circuit which perform a specific function and is usually phisically circunscribed to a printed board. An instrument component in *obsinfo* is usually composed of several chained stages which connect the output of one stage to the input of the next one. This class implements the change of individual stages.
+
+It is important that contiguous stages are consistent in two ways:
+
+#. Output units of a stage must be equal to input units of the next stage
+#. Output sample rate of a stage must match the input sample rate of the next stage
+
+---------------------
+Python class:
+---------------------
+
+ResponseStages
+
+---------------------
+ YAML / JSON label:
+---------------------
+
+response_stages
+
+------------------------------------------
+Corresponding StationXML structure
+------------------------------------------
+
+Response
+
+==============================
+Object Hierarchy
+==============================
+
+-----------------------------------------
+Superclass
+-----------------------------------------
+
+*None*
+
+-----------------------------------------
+Subclasses
+-----------------------------------------
+
+*None*
+
+-----------------------------------------
+Relationships
+-----------------------------------------
+
+* Nests one or several [[ResponseStages|Class ResponseStages]]
+* Belongs to an [[Instrument Component|Class Instrument Component]]
+
+
+==============================
+Attributes
+==============================
+*None*
+
+==============================
+Calculated Attributes
+==============================
+
+These attributes do not exist in the YAML/JSON file. They are or may be calculated programmatically to feed corresponding values in the StationXML file or for other purposes.
+
+======================== ================================== ================= ============================ ===========================================================================================================================================================================================================================
+        **Name**                   **Type**                  **Default**      **Equivalent StationXML**          **Remarks**
+------------------------ ---------------------------------- ----------------- ---------------------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+sensitivity                   number                          *None*          InstrumentSensitivity.Value
+======================== ================================== ================= ============================ ===========================================================================================================================================================================================================================
+
+==============================
+Methods
+==============================
+
+* public to_obspy() - This is the first level (counting from the bottom) where an obspy object is generated.
+* private _add_sensitivity(obspy_response_object)
+* private _assure_continuity()
+ 
+==============================
+JSON schema
+==============================
+
+==============================
+Example
+==============================
