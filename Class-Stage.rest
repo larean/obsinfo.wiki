@@ -99,7 +99,26 @@ output_sample_rate                     number                   0.0             
 Methods
 ==============================
 
-output_sample_rate()
+* output_sample_rate()
+"""
+  Returns calculated attribute output_sample_rate
+"""
+
+* calculate_delay()
+"""
+        Calculates delay as a function of object for digital filters if delay not specified
+        Otherwise, uses delay as passed in the arguments
+        Also applies delay_correction in the following way:
+            - correct is a dict with two keys, "apply" and "value".
+            - If apply == False, correct is not applied and self.correction values are made equal to delay values
+            - If apply == True, self.correction will be 0 except for the last stage, which will be correct.value
+              but is set elsewhere (in Response_stages). 
+"""
+
+* to_obspy()
+"""
+        Returns equivalent obspy response stage. This is the first level where this is invoked.
+"""
  
 ==============================
 JSON schema
