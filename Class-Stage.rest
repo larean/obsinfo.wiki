@@ -97,7 +97,7 @@ output_sample_rate                     number                   0.0             
 Methods
 ==============================
 
-output_sample_rate
+output_sample_rate()
  
 ==============================
 JSON schema
