@@ -2,8 +2,7 @@
  Description
 ===============
 
-A [[filter|Class Filter]] can be characterised by the list of impulse responses it yields, instead of its `transfer function <https://ccrma.stanford.edu/~jos/filters/Transfer_Function_Analysis.html>`_. These responses are triples of \[frecuency (in Hz), amplitude, phase (in degrees)\], expressed in a list.
-
+StationXML seems not to consider Analog stages which are not filters. They have been implemented as a PZ filter without poles or zeroes.
 
 ---------------------
 Python class:
@@ -31,7 +30,7 @@ Object Hierarchy
 Superclass
 -----------------------------------------
 
-[[Coefficients|Class Coefficients]]
+[[PolesZeros|Class PolesZeros]]
 
 -----------------------------------------
 Subclasses
