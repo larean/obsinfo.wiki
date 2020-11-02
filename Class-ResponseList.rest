@@ -2,7 +2,7 @@
  Description
 ===============
 
-A [[filter|Class Filter]] can be chracterised by the list of impulse responses it yields, instead of its `transfer function <https://ccrma.stanford.edu/~jos/filters/Transfer_Function_Analysis.html>`_. These responses are triples of \[frecuency (in Hz), amplitude, phase (in degrees)\], expressed in a list.
+A [[filter|Class Filter]] can be characterised by the list of impulse responses it yields, instead of its `transfer function <https://ccrma.stanford.edu/~jos/filters/Transfer_Function_Analysis.html>`_. These responses are triples of \[frequency (in Hz), amplitude, phase (in degrees)\], expressed in a list.
 
 
 ---------------------
