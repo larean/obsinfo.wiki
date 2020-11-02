@@ -72,9 +72,22 @@ sensitivity                   number                          *None*          In
 Methods
 ==============================
 
-* public to_obspy() - This is the first level (counting from the bottom) where an obspy object is generated.
+* public to_obspy()
+"""
+        Return equivalent obspy response class
+"""
+
 * private _add_sensitivity(obspy_response_object)
+"""
+        Adds sensitivity to an obspy Response object
+
+        Based on ..misc.obspy_routines.response_with_sensitivity
+"""
+
 * private _assure_continuity()
+"""
+        Number stages sequentially and verify/set units and sample rates 
+"""
  
 ==============================
 JSON schema
