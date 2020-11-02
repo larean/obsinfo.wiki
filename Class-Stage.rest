@@ -42,7 +42,7 @@ Subclasses
 Relationships
 -----------------------------------------
 
-* Is nested in [[ResponseStages|Class ResponseStages]]
+* Is element of [[ResponseStages|Class ResponseStages]]
 
 ==============================
 Attributes
