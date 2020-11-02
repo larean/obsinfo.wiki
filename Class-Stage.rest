@@ -43,6 +43,8 @@ Relationships
 -----------------------------------------
 
 * Is element of [[ResponseStages|Class ResponseStages]]
+* Nests one [[Filter|Class Filter]]
+
 
 ==============================
 Attributes
