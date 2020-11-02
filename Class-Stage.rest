@@ -30,7 +30,7 @@ Object Hierarchy
 Superclass
 -----------------------------------------
 
-*None*
+[[OBSMetadata|Class OBSMetadata]] - All classes which include methods which need to read info files inherit those methods from this class. It is quite irrelevant to end users.
 
 -----------------------------------------
 Subclasses
