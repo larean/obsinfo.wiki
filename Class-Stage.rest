@@ -1,0 +1,79 @@
+===============
+ Description
+===============
+
+Stages are discrete units in the block diagram of an electronic circuit which perform a specific function and is usually phisically circunscribed to a printed board. An instrument component in *obsinfo* is usually composed of several chained stages which connect the output of one stage to the input of the next one.
+
+---------------------
+Python class:
+---------------------
+
+Stage
+
+---------------------
+ YAML / JSON label:
+---------------------
+
+Unnamed element of response_stages array.
+
+------------------------------------------
+Corresponding StationXML structure
+------------------------------------------
+
+Stage
+
+==============================
+Object Hierarchy
+==============================
+
+-----------------------------------------
+Superclass
+-----------------------------------------
+
+*None*
+
+-----------------------------------------
+Subclasses
+-----------------------------------------
+
+* [[Filter|Class Filter]]
+
+-----------------------------------------
+Relationships
+-----------------------------------------
+
+* Is nested in [[ResponseStages|Class ResponseStages]]
+
+==============================
+Attributes
+==============================
+
+======================== ================================== ============ ================= ========================== =========================================
+        **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**                   **Remarks**
+------------------------ ---------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
+name                      string                                  N           *None*           *None*                                     In StationXML this attribute is at the
+filter (PZ, Coeff, FIR, etc.) level.
+------------------------ ---------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
+description               string                                  N           *None*           *None*                                     In StationXML this attribute is at the
+filter (PZ, Coeff, FIR, etc.) level.
+------------------------ ---------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
+input_units               [[IRISUnits]]                           Y           *None*           *None*                                     In StationXML this attribute is at the
+filter (PZ, Coeff, FIR, etc.) level.        
+------------------------ ---------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
+output_units              [[IRISUnits]]                           Y           *None*           *None*                                     In StationXML this attribute is at the
+filter (PZ, Coeff, FIR, etc.) level.                                                               
+======================== ================================== ============ ================= ========================== =========================================
+
+==============================
+Methods
+==============================
+
+*None*
+ 
+==============================
+JSON schema
+==============================
+
+==============================
+Example
+==============================
