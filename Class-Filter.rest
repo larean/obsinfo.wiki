@@ -13,10 +13,10 @@ Superclass
 ======================== 
 Subclasses
 ======================== 
-* [[Pole Zeros
-* [[FIR
-* [[Coefficients
-* [[Response List
+* [[Poles Zeros|Class PolesZeros]]
+* [[FIR|Class FIR]]
+* [[Coefficients|Class Coefficients]]
+* [[Response List|Class ResponseList]]
 
 ========================
 Attributes
