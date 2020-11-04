@@ -1,0 +1,66 @@
+===============
+ Description
+===============
+
+A datalogger is the part of an OBS instrument which records the signal after processing. It is an [[InstrumentComponent|Class InstrumentComponent]] with response stages and attributes such as the global delay correction and the overall sample rate of the instrument.
+
+---------------------
+Python class:
+---------------------
+
+Preamplifier
+
+---------------------
+ YAML / JSON label:
+---------------------
+
+preamplifier
+
+------------------------------------------
+Corresponding StationXML structure
+------------------------------------------
+
+Preamplifier
+
+==============================
+Object Hierarchy
+==============================
+
+-----------------------------------------
+Superclass
+-----------------------------------------
+
+[[InstrumentComponent|Class InstrumentComponent]]
+
+-----------------------------------------
+Subclasses
+-----------------------------------------
+
+*None*
+
+-----------------------------------------
+Relationships
+-----------------------------------------
+
+* Is element of [[Equipment|Class Equipment]]
+* Nests [[Filter|Class Filter]]
+
+==============================
+Attributes
+==============================
+
+*None*
+
+==============================
+Methods
+==============================
+
+*None*
+ 
+==============================
+JSON schema
+==============================
+
+==============================
+Example
+==============================
