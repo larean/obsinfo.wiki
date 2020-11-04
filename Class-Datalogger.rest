@@ -43,7 +43,7 @@ Relationships
 -----------------------------------------
 
 * Is element of [[Equipment|Class Equipment]]
-* Nests [[Filter|Class Filter]]
+* Contains [[Response Stages|Class ResponseStages]]
 
 ==============================
 Attributes
