@@ -14,13 +14,13 @@ Preamplifier
  YAML / JSON label:
 ---------------------
 
-preamplifier
+datalogger
 
 ------------------------------------------
 Corresponding StationXML structure
 ------------------------------------------
 
-Preamplifier
+Datalogger
 
 ==============================
 Object Hierarchy
