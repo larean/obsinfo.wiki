@@ -2,7 +2,7 @@
  Description
 ===============
 
-This class specifies equipment general information (vendor, serial number, etc.) for [[Instrument Components|Class InstrumentComponent]] and [[Instruments|Class Instrument]].
+This class specifies equipment general information (vendor, serial number, etc.) for [[Instrument Components|Class InstrumentComponent]] and [[Instrumentation|Class Instrumentation]].
 
 ---------------------
 Python class:
