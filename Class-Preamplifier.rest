@@ -2,7 +2,7 @@
  Description
 ===============
 
- An optional preamplifier may be part of an OBS instrument. It is an [[InstrumentComponent|Class InstrumentComponent]] with response stages and no particular attributes of its own.
+An optional preamplifier may be part of an OBS instrument. It is an [[InstrumentComponent|Class InstrumentComponent]] with response stages and no particular attributes of its own.
 
 ---------------------
 Python class:
