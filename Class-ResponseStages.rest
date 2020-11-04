@@ -47,7 +47,7 @@ Subclasses
 Relationships
 -----------------------------------------
 
-* Nests one or several [[ResponseStages|Class ResponseStages]]
+* Nests one or several [[Stages|Class Stages]]
 * Belongs to an [[Instrument Component|Class Instrument Component]]
 
 
