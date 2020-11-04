@@ -2,7 +2,7 @@
  Description
 ===============
 
-A sensor is an [[InstrumentComponent|Class InstrumentComponent]] belonging to an [[Instrument|Class Instrument]]. It models an OBS sensor. Inheriting from InstrumentComponent, it has all its attributes plus the ones below.
+A sensor is an [[InstrumentComponent|Class InstrumentComponent]] belonging to an [[Instrument|Class Instrument]]. It models an OBS sensor and so is the generator of the signal being processed. Inheriting from InstrumentComponent, it has all its attributes plus the ones below.
 
 ---------------------
 Python class:
