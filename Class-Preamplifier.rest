@@ -42,7 +42,7 @@ Subclasses
 Relationships
 -----------------------------------------
 
-* Is element of [[Equipmet|Class Equipmet]]
+* Is element of [[Equipment|Class Equipment]]
 * Nests [[Filter|Class Filter]]
 
 ==============================
