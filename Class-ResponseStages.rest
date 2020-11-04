@@ -2,7 +2,7 @@
  Description
 ===============
 
-Stages are discrete units in the block diagram of an electronic circuit which perform a specific function and is usually phisically circunscribed to a printed board. An instrument component in *obsinfo* is usually composed of several chained stages which connect the output of one stage to the input of the next one. This class implements the change of individual stages.
+Stages are discrete units in the block diagram of an electronic circuit which perform a specific function and is usually physically circumscribed to a printed board. An instrument component in *obsinfo* is usually composed of several chained stages which connect the output of one stage to the input of the next one. This class implements the change of individual stages.
 
 It is important that contiguous stages are consistent in two ways:
 
@@ -47,7 +47,7 @@ Subclasses
 Relationships
 -----------------------------------------
 
-* Nests one or several [[Stages|Class Stages]]
+* Contains one or several [[Stages|Class Stages]]
 * Belongs to an [[Instrument Component|Class Instrument Component]]
 
 
