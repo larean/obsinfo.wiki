@@ -4,7 +4,7 @@
 
 An [[Instrument|Class Instrument]] in *obsinfo* is broken down into three components: a [[Sensor|Class Sensor]], an optional [[Preamplifier|Class Preamplifier]] and a [[Datalogger|Class Datalogger]]. All of them are subclasses of this class, with some specialized attributes.
 
-The class InstrumentComponents does not appear explicitly in YANL or JASON files but it's part of the object model.
+The class InstrumentComponents does not appear explicitly in YAML or JASON files but it's part of the object model.
 
 ---------------------
 Python class:
@@ -64,7 +64,7 @@ Attributes
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
   response_stages               ResponseStages                     N           *None*           Description               
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-  configuration_default         string                             Y           *None*           *None*                     This is for *oobsinfo* funcionality only. No corresponding attribute in StationXML
+  configuration_default         string                             Y           *None*           *None*                     This is for *oobsinfo* functionality only. No corresponding attribute in StationXML
 ======================== ================================== ============ ================= ========================== =============================================================
 
 
