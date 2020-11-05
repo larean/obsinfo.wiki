@@ -2,7 +2,7 @@
  Description
 ===============
 
-An OBS instrumentation is an ensemble of [[nstruments|Class Instrument]associated with specific [[channels|Class Channels]] constitute a physical unity that will be launched and recovered as a unit. While *obsinfo* is concerned only with the signal processing aspects of the instrumentation, an OBS instrumentation also includes the physical parts of the OBS frame, ballast elements, recovery devices, communication and power supply.
+An OBS instrumentation is an ensemble of [[instruments|Class Instrument]] associated with specific [[channels|Class Channels]] constitute a physical unity that will be launched and recovered as a unit. While *obsinfo* is concerned only with the signal processing aspects of the instrumentation, an OBS instrumentation also includes the physical parts of the OBS frame, ballast elements, recovery devices, communication and power supply.
 
 ---------------------
 Python class:
