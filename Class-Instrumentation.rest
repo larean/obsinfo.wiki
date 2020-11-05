@@ -1,0 +1,76 @@
+===============
+ Description
+===============
+
+An OBS instrumentation is an ensemble of [[nstruments|Class Instrument]associated with specific [[channels|Class Channels]] constitute a physical unity that will be launched and recovered as a unit. While *obsinfo* is concerned only with the signal processing aspects of the instrumentation, an OBS instrumentation also includes the physical parts of the OBS frame, ballast elements, recovery devices, communication and power supply.
+
+---------------------
+Python class:
+---------------------
+
+Instrumentation
+
+---------------------
+ YAML / JSON label:
+---------------------
+
+instrumentation
+
+------------------------------------------
+Corresponding StationXML structure
+------------------------------------------
+
+*None*
+  At the Station level StationXML documents the total number of channels and the selected number of channels. Both are equal in OBS and are calculated implicitly.
+
+==============================
+Object Hierarchy
+==============================
+
+-----------------------------------------
+Superclass
+-----------------------------------------
+
+[[OBSMetadata|Class OBSMetadata]] - All classes which include methods which need to read info files inherit those methods from this class. It is quite irrelevant to end users.
+
+-----------------------------------------
+Subclasses
+-----------------------------------------
+
+*None*
+
+-----------------------------------------
+Relationships
+-----------------------------------------
+
+* Is used in a [[Station|Class Station]]
+* Has one or several [[Channels|Class Channel]]
+
+==============================
+Attributes
+==============================
+
+======================== ================================== ============ ================= ============================= =============================================================
+        **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**           **Remarks**
+------------------------ ---------------------------------- ------------ ----------------- ----------------------------- -------------------------------------------------------------
+  das_channel                     Array of Channel                 Y           *None*            Channel            
+------------------------ ---------------------------------- ------------ ----------------- ----------------------------- -------------------------------------------------------------
+  channel_template                Channel                          Y           *None*            *None*
+------------------------ ---------------------------------- ------------ ----------------- ----------------------------- -------------------------------------------------------------
+  equipment                       Equipment                        Y           *None*            *None*                    
+======================== ================================== ============ ================= ============================= =============================================================
+
+
+==============================
+Methods
+==============================
+
+*None*
+ 
+==============================
+JSON schema
+==============================
+
+==============================
+Example
+==============================
