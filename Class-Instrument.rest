@@ -2,9 +2,7 @@
  Description
 ===============
 
-An OBS instrument is composed of a [[Sensor|Class Sensor]], an optional [[Preamplifier|Class Preamplifier]] and a [[Datalogger|Class Datalogger]]
-
-
+An OBS instrument (measurement instrument) records one physical parameter. It is composed of a [[Sensor|Class Sensor]], an optional [[Preamplifier|Class Preamplifier]] and a [[Datalogger|Class Datalogger]]
 
 ---------------------
 Python class:
