@@ -36,7 +36,7 @@ Superclass
 Subclasses
 -----------------------------------------
 
-* [[Filter|Class Filter]]
+*None*
 
 -----------------------------------------
 Relationships
