@@ -67,9 +67,9 @@ zeros                    List of numbers                      Y              *No
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
 poles                    List of numbers                      Y              *None*        `Pole`_
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
-normalization_frequency  Number                               N            *None*       `NormalizationFrequency`_
+normalization_frequency  number                               N            *None*       `NormalizationFrequency`_
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- ----------------------------------------- 
-normalization_factor     Number                               N             *None*      `NormalizationFactor`_      Frequency at which the 
+normalization_factor     number                               N             *None*      `NormalizationFactor`_      Frequency at which the 
                                                                                                                     NormalizationFactor is valid. 
                                                                                                                     This should be the same for all stages
                                                                                                                     and within the passband, if any.
