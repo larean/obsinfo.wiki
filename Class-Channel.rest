@@ -14,7 +14,7 @@ Channel
  YAML / JSON label:
 ---------------------
 
-* DSA_channel
+* DAS_channel
 * channel_default
 
 ------------------------------------------
@@ -51,14 +51,19 @@ Relationships
 Attributes
 ==============================
 
+.. _Instrument: https://github.com/larean/obsinfo/wiki/Class-Instrument
+.. _Azimuth: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#azimuth
+.. _Dip: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#dip
+
+
 ======================== ================================== ============ ================= ============================= =============================================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**           **Remarks**
 ------------------------ ---------------------------------- ------------ ----------------- ----------------------------- -------------------------------------------------------------
-  instrument                       Instrument                      Y           *None*            *None*                        Attributes of instrument in Channel in StationXML
+  instrument                       `Instrument`_                   Y           *None*            *None*                        Attributes of instrument in Channel in StationXML
 ------------------------ ---------------------------------- ------------ ----------------- ----------------------------- -------------------------------------------------------------
-  orientation                      Orientation                     Y           *None*            *None*
-    azimuth                         number                         Y           *None*            Channel.Azimuth               0.0 ≤ Azimuth < 360.0 in degrees                       
-    dip                             number                         Y           *None*            Channel.Dip                   -90.0 ≤ Dip ≤ 90.0 in degrees
+  orientation:                      Orientation                    Y           *None*            *None*
+    * azimuth                       number                         Y           *None*            Channel. `Azimuth`_            0.0 ≤ Azimuth < 360.0 in degrees                       
+    * dip                           number                         Y           *None*            Channel. `Dip`_                -90.0 ≤ Dip ≤ 90.0 in degrees
 ------------------------ ---------------------------------- ------------ ----------------- ----------------------------- -------------------------------------------------------------
   location_code                    string                          Y           *None*            Channel 
 ------------------------ ---------------------------------- ------------ ----------------- ----------------------------- -------------------------------------------------------------
