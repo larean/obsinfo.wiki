@@ -43,7 +43,7 @@ Subclasses
 Relationships
 -----------------------------------------
 
-* Belongs to each of the different [[Instrument Components|Class INstrumentComponent]
+* Belongs to each of the different [[Instrument Components|Class InstrumentComponent]]
 
 ==============================
 Attributes
