@@ -50,6 +50,7 @@ Relationships
 -----------------------------------------
 
 * Contains [[ResponseStages|Class ResponseStages]]
+* Specs are described in [[Equipment|Class Equipment]]
 * Is part of an [[Instrument|Class Instrument]]
 
 
@@ -57,7 +58,7 @@ Relationships
 Attributes
 ==============================
 
-.. _Equipment: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#sensor
+.. _Equipment: https://github.com/larean/obsinfo/wiki/Class-Equipment
 .. _ResponseStages: https://github.com/larean/obsinfo/wiki/Class-ResponseStages
 .. _Response: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response
 
