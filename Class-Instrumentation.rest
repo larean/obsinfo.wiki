@@ -45,19 +45,23 @@ Relationships
 
 * Is used in a [[Station|Class Station]]
 * Has one or several [[Channels|Class Channel]]
+* Has one or specifications defined in [[Equipment|Class Equipment]]
 
 ==============================
 Attributes
 ==============================
 
+.. _Channel: https://github.com/larean/obsinfo/wiki/Class-Channel
+.. _Equipment: https://github.com/larean/obsinfo/wiki/Class-Equipment
+
 ======================== ================================== ============ ================= ============================= =============================================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**           **Remarks**
 ------------------------ ---------------------------------- ------------ ----------------- ----------------------------- -------------------------------------------------------------
-  das_channel                     Array of Channel                 Y           *None*            Channel            
+  das_channel                     Array of `Channel`_              Y           *None*            Channel            
 ------------------------ ---------------------------------- ------------ ----------------- ----------------------------- -------------------------------------------------------------
-  channel_template                Channel                          Y           *None*            *None*
+  channel_template                `Channel`_                       Y           *None*            *None*
 ------------------------ ---------------------------------- ------------ ----------------- ----------------------------- -------------------------------------------------------------
-  equipment                       Equipment                        Y           *None*            *None*                    
+  equipment                       `Equipment`_                     Y           *None*            *None*                    
 ======================== ================================== ============ ================= ============================= =============================================================
 
 
