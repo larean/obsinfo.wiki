@@ -55,8 +55,8 @@ Relationships
 Attributes
 ==============================
 
-_Symmetry: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#symmetry-required
-_NumeratorCoefficient: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#numeratorcoefficient
+.. _Symmetry: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#symmetry-required
+.. _NumeratorCoefficient: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#numeratorcoefficient
 
 ======================== =============================== ============ ================= ========================== =========================================
         **Name**                   **Type**              **Required**    **Default**    **Equivalent StationXML**                   **Remarks**
