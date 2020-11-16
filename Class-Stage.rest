@@ -51,23 +51,30 @@ Attributes
 ==============================
 
 .. _Filter: https://github.com/larean/obsinfo/wiki/Class-Filter/
+.. _name: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#fir
+.. _Description: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response-stage-fir-description
+.. _InputUnits: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response-stage-fir-inputunits
+.. _OutputUnits: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response-stage-fir-outputunits
+.. _StageGain: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#stagegain-required
+.. _Frequency: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response-stage-stagegain-frequency
+.. _Value: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response-stage-stagegain-value
 
 ======================== ================================== ============ ================= ========================== =============================================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**       **Remarks**
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-  name                      string                                N           *None*           name                     In StationXML this attribute is at the filter (PZ, Coeff, FIR, etc.) level.
+  name                      string                                N           *None*         e.g. FIR. `name`_           In StationXML this attribute is at the filter (PZ, Coeff, FIR, etc.) level.
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-description               string                                  N           *None*           Description              In StationXML this attribute is at the filter (PZ, Coeff, FIR, etc.) 
+description               string                                  N           *None*        e.g. FIR. `Description`_     In StationXML this attribute is in the filter (PolesZeros, Coefficients, FIR, etc.) 
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-input_units               IRISUnits                               Y           *None*           InputUnits               In StationXML this attribute is at the filter (PZ, Coeff, FIR, etc.) level.
+input_units               IRISUnits                               Y           *None*        e.g. FIR. `InputUnits`_      In StationXML this attribute is at the filter (PZ, Coeff, FIR, etc.) level.
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-output_units              IRISUnits                               Y           *None*           OutputUnits              In StationXML this attribute is at the filter (PZ, Coeff, FIR, etc.) level.
+output_units              IRISUnits                               Y           *None*        e.g. FIR. `OutputUnits`_     In StationXML this attribute is at the filter (PZ, Coeff, FIR, etc.) level.
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
 
-gain::                                                            Y           *None*           StageGain 
+gain::                                                            Y           *None*           `StageGain`_ 
                                          
-*   frequency                     number                          Y           *None*           StageGain.Frequency       In Hertz
-*   value                         number                          Y           *None*           StageGain.Value
+*   frequency                     number                          Y           *None*         `Frequency`_                   In Hertz
+*   value                         number                          Y           *None*         `Value`_
 
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
 filter                          `Filter`_                         N           *None*           *None*                   No filter attribute in StationXML. Individual filters are subsumed in Stage.  
