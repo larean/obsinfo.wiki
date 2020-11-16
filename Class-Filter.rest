@@ -20,6 +20,12 @@ Subclasses
 * [[Coefficients|Class Coefficients]]
 * [[Response List|Class ResponseList]]
 
+======================== 
+Relationships
+========================
+
+Is nested in a [[Stage|Class Stage]]
+
 ========================
 Attributes
 ======================== 
