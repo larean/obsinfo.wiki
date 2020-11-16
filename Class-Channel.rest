@@ -68,9 +68,9 @@ Attributes
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------------------- -------------------------------------------------------------
   location_code                    string                          Y           *None*            Channel 
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------------------- -------------------------------------------------------------
-  start_daee                       date                           N            *None*      e.g. Datalogger. `InstallationDate`_            In StationXML all components have these dates. They're the same in OBS for obvious reasons  
+  start_daee                       date                           N            *None*      e.g. Datalogger. `InstallationDate`_            In StationXML all three components have these dates. They're all the same in OBS.  
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------------------- -------------------------------------------------------------
-  end_date                         date                           N            *None*       e.g. Datalogger. `RemovalDate`_                    
+  end_date                         date                           N            *None*       e.g. Datalogger. `RemovalDate`_                In StationXML all three components have these dates. They're all the same in OBS.                 
 ======================== ================================== ============ ================= =========================================== =============================================================
 
 
