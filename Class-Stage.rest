@@ -68,7 +68,7 @@ gain::                                                            Y           *N
 *   value                         number                          Y           *None*           StageGain.Value
 
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-filter                            Filter                          N           *None*           *None*                   No filter attribute in StationXML. Individual filters are subsumed in Stage.  
+filter                    :ref:`Filter <filter_reflbl>            N           *None*           *None*                   No filter attribute in StationXML. Individual filters are subsumed in Stage.  
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
 calibration_date                  date                            N           *None*           *None*                   In StationXML this attribute is only found at the equipment level.
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
