@@ -58,7 +58,7 @@ Attributes
 ==============================
 
 .. _Equipment: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#sensor
-.. _ResponseStages: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response
+.. _ResponseStages: https://github.com/larean/obsinfo/wiki/Class-ResponseStages
 .. _Response: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response
 
 ======================== ================================== ============ ================= ========================== =============================================================================================
