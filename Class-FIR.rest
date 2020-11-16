@@ -55,15 +55,18 @@ Relationships
 Attributes
 ==============================
 
+_Symmetry: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#symmetry-required
+_NumeratorCoefficient: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#numeratorcoefficient
+
 ======================== =============================== ============ ================= ========================== =========================================
         **Name**                   **Type**              **Required**    **Default**    **Equivalent StationXML**                   **Remarks**
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
-symmetry                   List of values:                    Y           *None*         Symmetry
+symmetry                   List of values:                    Y           *None*         `Symmetry`_
                              ODD, EVEN, NONE
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
-coefficienets              List of numbers                    Y           *None*         NumeratorCoefficient
+coefficienets              List of numbers                    Y           *None*         `NumeratorCoefficient`_
 ------------------------ ------------------------------- ------------ ----------------- -------------------------- -----------------------------------------
-coefficient_divisor        Number                             N             1.0           *NOT USED*
+coefficient_divisor        number                             N             1.0           *NOT USED*
 
 ======================== =============================== ============ ================= ========================== =========================================
 
