@@ -58,35 +58,38 @@ Attributes
 .. _StageGain: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#stagegain-required
 .. _Frequency: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response-stage-stagegain-frequency
 .. _Value: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response-stage-stagegain-value
+.. _Factor: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#factor-required
+.. _InputSampleRate: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#inputsamplerate-required
+.. _Delay: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#delay-required
 
-======================== ================================== ============ ================= ========================== =============================================================
+======================== ================================== ============ ================= ============================== =============================================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**       **Remarks**
------------------------- ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-  name                      string                                N           *None*         e.g. FIR. `name`_           In StationXML this attribute is at the filter (PZ, Coeff, FIR, etc.) level.
------------------------- ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-description               string                                  N           *None*        e.g. FIR. `Description`_     In StationXML this attribute is in the filter (PolesZeros, Coefficients, FIR, etc.) 
------------------------- ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-input_units               IRISUnits                               Y           *None*        e.g. FIR. `InputUnits`_      In StationXML this attribute is at the filter (PZ, Coeff, FIR, etc.) level.
------------------------- ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-output_units              IRISUnits                               Y           *None*        e.g. FIR. `OutputUnits`_     In StationXML this attribute is at the filter (PZ, Coeff, FIR, etc.) level.
------------------------- ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
+------------------------ ---------------------------------- ------------ ----------------- ------------------------------ -------------------------------------------------------------
+  name                      string                                N           *None*         e.g. FIR. `name`_               In StationXML this attribute is at the filter (PZ, Coeff, FIR, etc.) level.
+------------------------ ---------------------------------- ------------ ----------------- ------------------------------ -------------------------------------------------------------
+description               string                                  N           *None*        e.g. FIR. `Description`_         In StationXML this attribute is in the filter (PolesZeros, Coefficients, FIR, etc.) 
+------------------------ ---------------------------------- ------------ ----------------- ------------------------------ -------------------------------------------------------------
+input_units               IRISUnits                               Y           *None*        e.g. FIR. `InputUnits`_          In StationXML this attribute is at the filter (PZ, Coeff, FIR, etc.) level.
+------------------------ ---------------------------------- ------------ ----------------- ------------------------------ -------------------------------------------------------------
+output_units              IRISUnits                               Y           *None*        e.g. FIR. `OutputUnits`_         In StationXML this attribute is at the filter (PZ, Coeff, FIR, etc.) level.
+------------------------ ---------------------------------- ------------ ----------------- ------------------------------ -------------------------------------------------------------
 
 gain::                                                            Y           *None*           `StageGain`_ 
                                          
-*   frequency                     number                          Y           *None*         `Frequency`_                   In Hertz
+*   frequency                     number                          Y           *None*         `Frequency`_                       In Hertz
 *   value                         number                          Y           *None*         `Value`_
 
------------------------- ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-filter                          `Filter`_                         N           *None*           *None*                   No filter attribute in StationXML. Individual filters are subsumed in Stage.  
------------------------- ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-calibration_date                  date                            N           *None*           *None*                   In StationXML this attribute is only found at the equipment level.
------------------------- ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-decimation_factor                 number                          N           1.0           Decimation.Factor 
------------------------- ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-input_sample_rate                 number                          Y           *None*       Decimation.InputSampleRate
------------------------- ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-delay                             number                          N           0.0           Decimation.Delay            If not set, will be calculated as filter.offset/input_sample_rate     
-======================== ================================== ============ ================= ========================== =============================================================
+------------------------ ---------------------------------- ------------ ----------------- ------------------------------ -------------------------------------------------------------
+filter                          `Filter`_                         N           *None*           *None*                       No filter attribute in StationXML. Individual filters are subsumed in Stage.  
+------------------------ ---------------------------------- ------------ ----------------- ------------------------------ -------------------------------------------------------------
+calibration_date                  date                            N           *None*           *None*                       In StationXML this attribute is only found at the equipment level.
+------------------------ ---------------------------------- ------------ ----------------- ------------------------------ -------------------------------------------------------------
+decimation_factor                 number                          N           1.0           Decimation. `Factor`_ 
+------------------------ ---------------------------------- ------------ ----------------- ------------------------------ -------------------------------------------------------------
+input_sample_rate                 number                          Y           *None*       Decimation. `InputSampleRate`_
+------------------------ ---------------------------------- ------------ ----------------- ------------------------------ -------------------------------------------------------------
+delay                             number                          N           0.0           Decimation. `Delay`_            If not set, will be calculated as filter.offset/input_sample_rate     
+======================== ================================== ============ ================= ============================== =============================================================
 
 ==============================
 Calculated Attributes
