@@ -19,8 +19,11 @@ of **obsinfo** are the following:
 Object Model
 #################
 
+.. image:: https://github.com/larean/obsinfo/blob/V0.108/object%20model.jpg
+
 The reference manual is organized around the object model, in pages that describe each particular class. 
-The object hierarchy starts in [[Class Network]]. You can navigate from one class to the other by using the **Relationships^^ section. 
+The object hierarchy starts in [[Class Network]]. You can navigate from one class to the other by using the **Relationships** section.
+
 
 #################
 Information Files
@@ -80,26 +83,6 @@ it can automatically calculate response sensitivities based on gains and filter
 characteristics (using obsPy).  obsinfo instrumentation files could also be used to
 make RESP-files and NRL directories, if so desired. 
 
-
-File Metadata
-=================
-
-All information files contain common metadata
-
-
-* ``format_version:`` - This is a required field. It reflects the template version against which this file must be validated
-
-* ``revision:`` - Revision information (date in particular) to keep change control of file. 
-
-   - ``date:`` - date of revision  
-
-   - ``authors:`` - authors of revision, usually a reference to an author file
-
-* ``notes:`` - Optional extra information which will not be put in final metadata.
-* ``extras:`` - Any non-included field(s) that the user wishes to document in format ``key`` : ``value``.
-* ``yaml_anchors:`` - YAML anchors to avoid redundancy, for advanced YAML users.
-
-
 File Hierarchy
 ====================
 
@@ -129,7 +112,6 @@ To reference a file from within another file, use the *JREF* syntax:
 The effect of this directive is at the core of the philosophy of *obsinfo*, as it is this mechanism which allows reuse: it substitutes the content
 of the key ``author`` within the file ``../authors/Wayne_Crawford.author.yaml`` as the value of the key ``authors``. If you want to include the complete file, remove the ``#author`` anchor.
 
-
 File Naming Convention
 ========================
 
@@ -154,6 +136,23 @@ Examples:
 There are three resources to look up the exact syntax for each information file. One is the `Tutorial`_ which takes you step by step building a
 typical hierarchy of information files. The different [[Class|Class Networrk]] pages have a complete explanation of all the attributes in the class. Unless otherwise noted, attributes in the file have the same syntax as attributes in the class. The third resource is the formal syntax of the file, which is a JSON schema, which is always referenced in the Class page.
 
+File Metadata
+=================
+
+All information files contain common metadata
+
+
+* ``format_version:`` - This is a required field. It reflects the template version against which this file must be validated
+
+* ``revision:`` - Revision information (date in particular) to keep change control of file. 
+
+   - ``date:`` - date of revision  
+
+   - ``authors:`` - authors of revision, usually a reference to an author file
+
+* ``notes:`` - Optional extra information which will not be put in final metadata.
+* ``extras:`` - Any non-included field(s) that the user wishes to document in format ``key`` : ``value``.
+* ``yaml_anchors:`` - YAML anchors to avoid redundancy, for advanced YAML users.
 
 
 #########################
