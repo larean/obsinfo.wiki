@@ -54,8 +54,8 @@ Attributes
 .. _Instrument: https://github.com/larean/obsinfo/wiki/Class-Instrument
 .. _Azimuth: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#azimuth
 .. _Dip: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#dip
-.. _InstallationDate: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#channel-datalogger-installationdate
-.. _RemovalDate: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#channel-datalogger-removaldate
+.. _startDate: hhttp://docs.fdsn.org/projects/stationxml/en/latest/reference.html#channel
+.. _endDate: hhttp://docs.fdsn.org/projects/stationxml/en/latest/reference.html#channel
 .. _LocationCode: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#channel
 .. _LocationBase: 
 
@@ -70,9 +70,9 @@ Attributes
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------------------- -------------------------------------------------------------
   location_code                    string                          Y           *None*           `locationCode`_                           See `LocationBase`_ for details of how location codes are used.
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------------------- -------------------------------------------------------------
-  start_daee                       date                           N            *None*      e.g. Datalogger. `InstallationDate`_            In StationXML all three components have these dates. They're all the same in OBS.  
+  start_date                       date                           N            *None*           `startDate`_                               In StationXML all three components have these dates = Channel dates.  
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------------------- -------------------------------------------------------------
-  end_date                         date                           N            *None*       e.g. Datalogger. `RemovalDate`_                In StationXML all three components have these dates. They're all the same in OBS.                 
+  end_date                         date                           N            *None*             `endDate`_                               In StationXML all three components have these dates. They're all the same in OBS.                 
 ======================== ================================== ============ ================= =========================================== =============================================================
 
 
