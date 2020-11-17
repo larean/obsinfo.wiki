@@ -56,6 +56,7 @@ Attributes
 .. _Dip: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#dip
 .. _InstallationDate: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#channel-datalogger-installationdate
 .. _RemovalDate: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#channel-datalogger-removaldate
+.. _LocationCode: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#channel
 .. _LocationBase: 
 
 ======================== ================================== ============ ================= =========================================== =============================================================
@@ -67,7 +68,7 @@ Attributes
     * azimuth                       number                         Y           *None*            Channel. `Azimuth`_                     0.0 ≤ Azimuth < 360.0 in degrees                       
     * dip                           number                         Y           *None*            Channel. `Dip`_                         -90.0 ≤ Dip ≤ 90.0 in degrees
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------------------- -------------------------------------------------------------
-  location_code                    string                          Y           *None*            Channel                                See `LocationBase`_ for details of how location codes are used.
+  location_code                    string                          Y           *None*           `locationCode`_                           See `LocationBase`_ for details of how location codes are used.
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------------------- -------------------------------------------------------------
   start_daee                       date                           N            *None*      e.g. Datalogger. `InstallationDate`_            In StationXML all three components have these dates. They're all the same in OBS.  
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------------------- -------------------------------------------------------------
