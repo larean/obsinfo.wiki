@@ -125,6 +125,9 @@ To reference a file from within another file, use the *JREF* syntax:
 
     authors: - {$ref: "../authors/Wayne_Crawford.author.yaml#author"}
 
+The effect of this directive is at the core of the philosophy of *obsinfo*, as it is this mechanism which allows reuse: it substitutes the content
+of the key ``author`` within the file ``../authors/Wayne_Crawford.author.yaml`` as the value of the key ``authors``. If you want to include the complete file, remove the `#author` anchor.
+
 ==========================
 File Naming Convention
 ==========================
