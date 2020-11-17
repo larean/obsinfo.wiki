@@ -55,12 +55,10 @@ Attributes
 .. _startDate: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#network-required
 .. _endDate: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#network-required
 .. _Facility: https://github.com/larean/obsinfo/wiki/Class-Facility
-.. _FSDNnetwork:
+.. _FSDNnetwork: https://github.com/larean/obsinfo/wiki/Class-FSDNNetwork
 
 ======================== ================================== ============= ================= ================================== ================================================
         **Name**                   **Type**                 **Required**    **Default**        **Equivalent StationXML**         **Remarks**
------------------------- ---------------------------------- ------------- ----------------- ---------------------------------- ------------------------------------------------
-  *code*                          string                           Y           *None*            `code`_                         Code dos not appear as keyword. The string the key itself.
 ------------------------ ---------------------------------- ------------- ----------------- ---------------------------------- ------------------------------------------------
   description                     string                           Y           *None*            Description
 ------------------------ ---------------------------------- ------------- ----------------- ---------------------------------- ------------------------------------------------
