@@ -49,9 +49,11 @@ Relationships
 Attributes
 ==============================
 
-.. _Geology: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#geology
-.. _Vault: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#vault
-.. _Comment: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#station-comment
+.. _Agency: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#agency-required
+.. _Name: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#network-operator-contact-name
+.. _Email: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#network-operator-contact-email 
+.. _Phone: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#network-operator-contact-phone
+.. _WebSite: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#website
 
 ======================== ================================== ============ ================= =============================== =============================================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**          **Remarks**
