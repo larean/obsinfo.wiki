@@ -6,7 +6,7 @@ Description
 seismometers using standardized, easy-to-read information files in YAML or JSON formats. The advantages
 of **obsinfo** are the following:
 
-* Easier user format, as YAML and JSON syntax is simpler than XML
+* Easier input user format, as YAML and JSON syntax is simpler than XML
 * Flexibility to change configurations avoiding rewriting or modifying a new StationXML file each time
 * Avoiding redundancy
 * Adapting StationXML to OBS-specific functionality
@@ -22,10 +22,11 @@ The internal object hierarchy starts in [[Class Network]]
 Information files
 ===================
 
-The system is based on "`information files`_" in JSON or YAML format, filled in
+The system is based on "`information files`_" in JSON or YAML format as input, filled in
 by appropriate actors and broken down into different categories to remove
 redundancy and simplify input as much as possible. Information files are taken as input and converted first to an obsinfo object, which in turn
-gets converted to an obs_py object, finally output as a StationXML file,
+gets converted to an obs_py object, finally output as a StationXML file.
+
 
 There are 4 main file types:
 
@@ -46,14 +47,35 @@ There are 4 main file types:
 | **instrumentation**       | Instrument            | OBS facility    | new/changed   |
 |                           | description           |                 | instruments   |
 +---------------------------+-----------------------+-----------------+---------------+
-| **instrument_components** | Description of basic  | OBS facility    | when there    |
-|                           | components (sensors,  | -or-            | are new       |
+| *instrument_components*   | Description of basic  | OBS facility    | when there    |
+|          ** sensors       | components            | -or-            | are new       |                      
+|          ** components    |                       | component       | components or |       
+|          ** dataloggers   |                       | manufacturer    | calibrations  |
++---------------------------+-----------------------+-----------------+---------------+
+| **response_stages**       | Description of stages | OBS facility    | when there    |
+|                           |                       | -or-            | are new       |
 |                           | digitizers,           | component       | components or |
 |                           | amplifiers/filters)   | manufacturer    | calibrations  |
 +---------------------------+-----------------------+-----------------+---------------+
+| **filters**               | Description of filters| OBS facility    | when there    |
+|                           | amplifiers and        | -or-            | are new       |
+|                           | digitizers used in    | component       | components or |
+|                           | stages                | manufacturer    | calibrations  |
++---------------------------+-----------------------+-----------------+---------------+
 
-There can also be **response** and **filter** files to simplify the input of
-repeated elements in **instrument_components** files.
+**response_stages** and **filter** files are optional, as the information can be included in *instrument_components*, 
+but are very much recommended to simplify the input of repeated elements in **instrument_components** files.
+
+It is recommended to arrange the information files in a file hierarchy such as this:
+
+/campaign (includes campaign and network files)
+/instrumentation/sensors
+/instrumentation/preamplifiers
+/instrumentation/dataloggers
+[instrumentation_componenent]/stages/
+[instrumentation_componenent]/stages/filters
+
+where [instrumentation_componenent] = sensors, preamplifiers or dataloggers.
 
 Only the **campaign** and **network** files are OBS-specific.
 The **instrumentation** files and their subfiles could be replaced by existing
