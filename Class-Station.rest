@@ -44,24 +44,38 @@ Relationships
 
 * Implements one or several [[Instrumentations|Class Instrumentation]]
 * Is part of a [[Network|Class Network]]
-* Is in a [[Location|Class Location]]
+* Is in one or several [[Locations|Class Location]]
 
 ==============================
 Attributes
 ==============================
 
-.. _Location: 
+
+.. _code: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#station
+.. _Site: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#site-required
+.. _Operator: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#station-operator
+.. _Location: https://github.com/larean/obsinfo/wiki/Class-Location
+.. _Instrumentation: https://github.com/larean/obsinfo/wiki/Class-Instrumentation
+.. _Processing: https://github.com/larean/obsinfo/wiki/Class-Instrumentation
+.. _Description: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#station-description
+.. _alternateCode: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#station
+.. _Equipment: https://github.com/larean/obsinfo/wiki/Class-Equipment
+.. _Comment: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#station-description
+.. _startDate: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#station
+.. _endDate: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#station
+
+
 
 ======================== ======================================================== ============= ============== ============================= ========================================================================================
         **Name**                   **Type**                                       **Required**    **Default**   **Equivalent StationXML**     **Remarks**          
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
   *code*                           string                                               Y           *None*            Station. `code`_         Code does not appear as a YAML/JSON attribute. It's simply the key of the station.
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
-  site                             string                                               Y           *None*            Site
+  site                             string                                               Y           *None*            `Site`_
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
-  location_code                   string                                                Y           *None*            `Operator`_              See class Location for details
+  location_code                   string                                                Y           *None*            `alternateCode`_         See class `Location`_ for details
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
-  locations                       Array of `Location`_                                  Y           *None*            `Operator`_                    See class Location for details
+  locations                       Array of `Location`_                                  Y           *None*            `Operator`_                    The use of locations is not simple. See class `Location`_for details
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
   instrumentations            Array of `Instrumentation`_                               Y           *None*            *None*                   This is mostly contained in attribute Channel in StationXML
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
@@ -69,13 +83,13 @@ Attributes
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
   restricted_state        List of values: "open", "closed", "partial", "unknown"        N         "unknown"            *None* 
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
-  comments                        string                                                N           *None*            Comment
+  comments                        string                                                N           *None*            `Comment`_
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
-  equipment                       Equipment                                             Y           *None*            *None*  
+  equipment                       `Equipment`_                                          Y           *None*            *None*  
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
-  start_date                       date                                                 Y           *None*        InstallationDate             All three instrument components have these dates. They're the same for all stations   
+  start_date                       date                                                 Y           *None*            `startDate`_             All three instrument components have these dates. They're the same for all stations   
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
-  end_date                         date                                                 Y           *None*        Datalogger.RemovalDate       All three instrument components have these dates. They're the same for all stations                                                                    
+  end_date                         date                                                 Y           *None*            `endDate`_               All three instrument components have these dates. They're the same for all stations                                                                    
 ======================== ======================================================== ============= ============== ============================= ========================================================================================
 
 
