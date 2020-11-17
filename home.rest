@@ -1,6 +1,6 @@
-===================
+#################
 Description
-===================
+#################
 
 **obsinfo** is a Python standalone application for creating FDSN-standard data and metadata for ocean bottom
 seismometers using standardized, easy-to-read information files in YAML or JSON formats. The advantages
@@ -12,15 +12,15 @@ of **obsinfo** are the following:
 * Adapting StationXML to OBS-specific functionality
 * Simple interface to other systems, such as AROL and Yasmine
 
-===================
-Object model
-===================
+#################
+Object Model
+#################
 
 The internal object hierarchy starts in [[Class Network]]
 
-===================
-Information files
-===================
+#################
+Information Files
+#################
 
 The system is based on "`information files`_" in JSON or YAML format as input, filled in
 by appropriate actors and broken down into different categories to remove
@@ -28,7 +28,7 @@ redundancy and simplify input as much as possible. Information files are taken a
 gets converted to an obs_py object, finally output as a StationXML file.
 
 
-There are 4 main file types:
+There are 6 main file types:
 
 +---------------------------+-----------------------+-----------------+---------------+
 |    Name                   |    Description        |     Filled by   | When filled   |
@@ -66,9 +66,46 @@ There are 4 main file types:
 **response_stages** and **filter** files are optional, as the information can be included in *instrument_components*, 
 but are very much recommended to simplify the input of repeated elements in **instrument_components** files.
 
+Only the **campaign** and **network** files are OBS-specific.
+The **instrumentation** files and their subfiles could be replaced by existing
+standards such as RESP files or the NRL (Nominal Response Library), but obsinfo provides 
+a simpler and more standards-compliant way to specify the components, and 
+it can automatically calculate response sensitivities based on gains and filter
+characteristics (using obsPy).  obsinfo instrumentation files could also be used to
+make RESP-files and NRL directories, if so desired. 
+
+
+
+===============
+File Metadata
+===============
+
+
+All information files contain common metadata
+
+
+* ``format_version:`` - This is a required field. It reflects the template version against which this file must be validated
+
+* ``revision:`` - Revision information (date in particular) to keep change control of file. 
+
+   - ``date:`` - date of revision  
+
+   - ``authors:`` - authors of revision, usually a reference to an author file
+
+* ``notes:`` - Optional extra information which will not be put in final metadata.
+* ``yaml_anchors:`` - YAML anchors to avoid redundancy, for advanced YAML users.
+
+==========================
+File Hierarchy
+==========================
+
 It is recommended to arrange the information files in a file hierarchy such as this:
 
+::
+
+/authors (contains files used in headers of other information files)
 /campaign (includes campaign and network files)
+/instrumentation/sensors
 /instrumentation/sensors
 /instrumentation/preamplifiers
 /instrumentation/dataloggers
@@ -77,13 +114,39 @@ It is recommended to arrange the information files in a file hierarchy such as t
 
 where [instrumentation_componenent] = sensors, preamplifiers or dataloggers.
 
-Only the **campaign** and **network** files are OBS-specific.
-The **instrumentation** files and their subfiles could be replaced by existing
-standards such as RESP files or the NRL (Nominal Response Library), but obsinfo provides 
-a simpler and more standards-compliant way to specify the components, and 
-it can automatically calculate response sensitivities based on gains and filter
-characteristics (using obsPy).  obsinfo instrumentation files could also be used to
-make RESP-files and NRL directories, if so desired. 
+The hierarchy is completely up to the user, including the names of the folders/directories. In fact, it is perfectly possible
+ to put all the information in a single file, although it is not recommended as reusability of filters, stages or components 
+depends on independent files.
+
+To reference a file from within another file, use the *JREF* syntax:
+
+::
+
+    authors: - {$ref: "../authors/Wayne_Crawford.author.yaml#author"}
+
+==========================
+File Naming Convention
+==========================
+
+While there is flexibility about the folder hierarchy, information files **must** follow the following naming convention:
+
+\<descriptive file name\>.\<obsinfo file type\>.\<file format\>
+
+where 
+
+ **\<descriptive file name\>** usually includes vendor and configuration shorthand to make the file easily identifiable by users,
+
+ **\<obsinfo file type\>** is one of ``campaign``, ``network``, ``instrumentation``, ``sensor``, ``preamplifier``, ``datalogger``, ``stage``, ``filter``
+
+ **\<file format\>** is one ``yml``, ``yaml`` or ``json``.
+
+
+Examples:
+
+* ``TI_ADS1281_FIR1.stage.yml`` is a stage with a Texas Instruments FIR filter nested in it, in YAML format. 
+* ``BBOBS.INSU-IPGP.network.json`` is a network of broad-band stations deployed by INSU IPGP, in JSON format.  
+
+
 
 ======================
 Python architecture
