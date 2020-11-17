@@ -2,8 +2,8 @@
 Description
 ===================
 
-obsinfo system for for creating FDSN-standard data and metadata for ocean bottom
-seismometers using standardized, easy-to-read information files 
+obsinfo is a Python application for creating FDSN-standard data and metadata for ocean bottom
+seismometers using standardized, easy-to-read information files in YAML or JSON formats. 
 
 ===================
 Object model
