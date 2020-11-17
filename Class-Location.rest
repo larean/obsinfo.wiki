@@ -51,6 +51,10 @@ Relationships
 Attributes
 ==============================
 
+.. _LocationBase: 
+.. _Latitude: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#latitude-required
+.. _Longitude: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#longitude-required
+
 ======================== ================================== ============ ================= ========================== =============================================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**       **Remarks**
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
@@ -58,7 +62,9 @@ Attributes
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
   base                          `LocationBase`_                    N           *None*            *None*                  Individual fields of base in Station attribute. See `LocationBase`_ for details.   
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-  position                           Position                      Y           *None*            *None*                  Individual fields of base in Station attribute. See `LocationBase`_ for details.              
+  position:                           Position                      Y           *None*           *None*           
+    * latitude                          number                      Y           *None*           `Latitude`_                  
+    * longitude                         number                      Y           *None*           `Longitude`_                  
 ======================== ================================== ============ ================= ========================== =============================================================
 
 
