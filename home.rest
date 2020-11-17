@@ -195,8 +195,8 @@ information files.
   Observatoire de la Cote d'Azur to create StationXML
 
 
-Other subdirectories
-======================
+Auxiliary subdirectories
+===========================
 
 `obsinfo/data/schema`
 ------------------------------------------------------------
@@ -221,6 +221,11 @@ Contains example information files and scripts:
   installation works, looking at the files they work on is a good way to start
   making your own information files.
 
+`obsinfo/tests/`
+------------------------------------------------------------
+
+Contains test cases and code using ``unittest.py``. The tests are performed either on the information files under ``test/data`` or on ``_examples``.
+
 Comments on versioning
 =======================
 
@@ -235,6 +240,11 @@ system is in prerelease:
 - MAINTENANCE increments when the code changes or the file structure changes
   in a **backwards-compatible** way
 
+Current version: v0.107
+
 #####################
-More information
+Resources
 #####################
+
+[[Tutorial]]
+[[Class Reference Pages|Class Network]]
