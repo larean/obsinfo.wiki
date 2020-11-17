@@ -1,5 +1,5 @@
 #################
-Description
+Introduction
 #################
 
 **obsinfo** is a Python standalone application for creating FDSN-standard data and metadata for ocean bottom
@@ -16,7 +16,8 @@ of **obsinfo** are the following:
 Object Model
 #################
 
-The internal object hierarchy starts in [[Class Network]]
+The reference manual is organized around the object model, in pages that describe each particular class. 
+The object hierarchy starts in [[Class Network]]. You can navigate from one class to the other by using the **Relationships^^ section. 
 
 #################
 Information Files
@@ -48,16 +49,18 @@ There are 6 main file types:
 |                           | description           |                 | instruments   |
 +---------------------------+-----------------------+-----------------+---------------+
 | *instrument_components*   | Description of basic  | OBS facility    | when there    |
-|          ** sensors       | components            | -or-            | are new       |                      
-|          ** components    |                       | component       | components or |       
-|          ** dataloggers   |                       | manufacturer    | calibrations  |
+|         **sensors**       | components            | -or-            | are new       |                      
+|                           |                       | component       | are new       |   
+|         **components**    |                       | manufacturer    | components or |       
+|                           |                       |                 | calibrations  |
+|         **dataloggers**   |                       |                 |               |
 +---------------------------+-----------------------+-----------------+---------------+
-| **response_stages**       | Description of stages | OBS facility    | when there    |
+| **response_stage**        | Description of stages | OBS facility    | when there    |
 |                           |                       | -or-            | are new       |
 |                           | digitizers,           | component       | components or |
 |                           | amplifiers/filters)   | manufacturer    | calibrations  |
 +---------------------------+-----------------------+-----------------+---------------+
-| **filters**               | Description of filters| OBS facility    | when there    |
+| **filter**                | Description of filters| OBS facility    | when there    |
 |                           | amplifiers and        | -or-            | are new       |
 |                           | digitizers used in    | component       | components or |
 |                           | stages                | manufacturer    | calibrations  |
@@ -113,9 +116,7 @@ It is recommended to arrange the information files in a file hierarchy such as t
 
 where [instrumentation_componenent] = sensors, preamplifiers or dataloggers.
 
-The hierarchy is completely up to the user, including the names of the folders/directories. In fact, it is perfectly possible
- to put all the information in a single file, although it is not recommended as reusability of filters, stages or components 
-depends on independent files.
+**The hierarchy is completely up to the user**, including the names of the folders/directories. In fact, it is perfectly possible to put all the information in a single file, although it is not recommended as reusability of filters, stages or components depends on independent files.
 
 To reference a file from within another file, use the *JREF* syntax:
 
@@ -148,7 +149,8 @@ Examples:
 * ``TI_ADS1281_FIR1.stage.yml`` is a stage with a Texas Instruments FIR filter nested in it, in YAML format. 
 * ``BBOBS.INSU-IPGP.network.json`` is a network of broad-band stations deployed by INSU IPGP, in JSON format.  
 
-
+There are three resources to look up the exact syntax for each information file. One is the `Tutorial`_ which takes you step by step building a
+typical hierarchy of information files. The different [[Class|Class Networrk]] pages have a complete explanation of all the attributes in the class. Unless otherwise noted, attributes in the file have the same syntax as attributes in the class. The third resource is the formal syntax of the file, which is a JSON schema, which is always referenced in the Class page.
 
 ======================
 Python architecture
