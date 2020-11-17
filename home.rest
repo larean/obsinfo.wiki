@@ -1,9 +1,12 @@
+.. _YAML: https://yaml.org/spec/1.2/spec.html
+.. _JSON: https://www.json.org/json-en.html
+
 #################
 Introduction
 #################
 
-**obsinfo** is a Python standalone application for creating FDSN-standard data and metadata for ocean bottom
-seismometers using standardized, easy-to-read information files in YAML or JSON formats. The advantages
+**obsinfo** is a Python standalone application for creating FDSN-standard (StationXML) data and metadata for ocean bottom
+seismometers using standardized, easy-to-read information files in `YAML`_ or `JSON`_ formats. The advantages
 of **obsinfo** are the following:
 
 * Easier input user format, as YAML and JSON syntax is simpler than XML
@@ -23,7 +26,7 @@ The object hierarchy starts in [[Class Network]]. You can navigate from one clas
 Information Files
 #################
 
-The system is based on "`information files`_" in JSON or YAML format as input, filled in
+The system is based on "`information files`_" in `JSON`_ or `YAML`_ format as input, filled in
 by appropriate actors and broken down into different categories to remove
 redundancy and simplify input as much as possible. Information files are taken as input and converted first to an obsinfo object, which in turn
 gets converted to an obs_py object, finally output as a StationXML file.
@@ -249,3 +252,11 @@ Resources
 [[Tutorial]]
 
 [[Class Reference Pages|Class Network]]
+
+For the YAML specification, see `YAML`_ . For a tutorial, see `YAML Tutorial <https://www.tutorialspoint.com/yaml/index.htm>`_
+
+For the JSON specification, see `JSON`_ . For a tutorial, see `JSON Tutorial <https://www.tutorialspoint.com/json/index.htm>`_
+
+For the JREF notation, see `JREF Notation <https://tools.ietf.org/id/draft-pbryan-zyp-json-ref-03.html>`_
+
+For the StationXML reference, see `FSDN StationXML Reference <http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#>`_
