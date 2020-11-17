@@ -44,7 +44,6 @@ Relationships
 -----------------------------------------
 
 * Implements the signal of an [[Instrument|Class Instrument]]
-* Has an [[Orientation|Class Orientation]]
 * Is part of an [[Instrumentation|Class Instrumentation]]
 
 ==============================
