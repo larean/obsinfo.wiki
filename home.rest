@@ -93,6 +93,7 @@ All information files contain common metadata
    - ``authors:`` - authors of revision, usually a reference to an author file
 
 * ``notes:`` - Optional extra information which will not be put in final metadata.
+* ``extras:`` - Any non-included field(s) that the user wishes to document in format ``key`` : ``value``.
 * ``yaml_anchors:`` - YAML anchors to avoid redundancy, for advanced YAML users.
 
 ==========================
@@ -138,7 +139,7 @@ where
 
  **\<obsinfo file type\>** is one of ``campaign``, ``network``, ``instrumentation``, ``sensor``, ``preamplifier``, ``datalogger``, ``stage``, ``filter``
 
- **\<file format\>** is one ``yml``, ``yaml`` or ``json``.
+ **\<file format\>** is one of ``yml``, ``yaml`` or ``json``.
 
 
 Examples:
