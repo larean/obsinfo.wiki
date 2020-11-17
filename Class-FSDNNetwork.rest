@@ -9,7 +9,7 @@ Python class:
 ---------------------
 
 *None*
-  These attributes will be treated in [[Class Network]].
+  These attributes are treated in [[Class Network]].
 
 ---------------------
  YAML / JSON label:
@@ -22,7 +22,7 @@ Corresponding StationXML structure
 ------------------------------------------
 
 *None*
- Individual attributes in this class belong to the Network attributes.
+ Individual attributes in this class belong to the Network attribute.
 
 ==============================
 Object Hierarchy
@@ -44,30 +44,33 @@ Subclasses
 Relationships
 -----------------------------------------
 
-* Is part of a [[Location|Class Location]]
+* Is part of the specification of a [[Network|Class Network]]
 
 ==============================
 Attributes
 ==============================
 
-.. _Agency: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#agency-required
-.. _Name: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#network-operator-contact-name
-.. _Email: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#network-operator-contact-email 
-.. _Phone: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#network-operator-contact-phone
-.. _WebSite: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#website
+.. _code: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#network-required
+.. _process: http://docs.fdsn.org/projects/source-identifiers/en/v1.0/network-codes.html
+.. _Description: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#description 
+.. _Comment: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#comment 
+.. _startDate: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#network-required
+.. _endDate: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#network-required
 
 ======================== ================================== ============ ================= =============================== =============================================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**          **Remarks**
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------- -------------------------------------------------------------
-  reference_name                   string                          Y           *None*        Operator. `Agency`_               Operating agency
+  code                             string                          Y           *None*             `code`_                     Codes are assigned by FSDN according to this `process`_
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------- -------------------------------------------------------------
-  full_name                        number                          Y           *None*       Operator.Contact. `Name`_          Contact name
+  name                             string                          Y           *None*            *None*                       Will be added as a `Comment `_                   
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------- -------------------------------------------------------------
-  email                            email                           Y           *None*      Operator.Contact. `Email`_ 
+  description                      string                          N           *None*             `Description`_ 
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------- -------------------------------------------------------------
-  phone_number                     string                          N           *None*      Operator.Contact. `Phone`_
+  comment                           string                         N           *None*                `Comment`_
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------- -------------------------------------------------------------
-  website                          URL                             N           *None*      Operator. `WebSite`_                
+  start_date                        date                           N           *None*                `startDate`_ 
+------------------------ ---------------------------------- ------------ ----------------- ------------------------------- -------------------------------------------------------------
+  end_date                          date                           N           *None*                `endDate`_                
 ======================== ================================== ============ ================= =============================== =============================================================
 
 
