@@ -6,7 +6,7 @@ seismometers using standardized, easy-to-read information files
 Object model
 ===================
 
-The internal object hierarchy starts in [Class Network]
+The internal object hierarchy starts in [[Class Network]]
 
 ===================
 Information files
