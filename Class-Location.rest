@@ -1,0 +1,77 @@
+===============
+ Description
+===============
+
+This class serves two purposes. If a single location is specified or if the location code "00" is specified, this will be geographic location of the corresponding [[Station|Class Station]]in StationXML. The rest of locations serve to group channels that treat the signal of a single sensor. They can be physically in other geoographic locations or not.
+
+---------------------
+Python class:
+---------------------
+
+Locaation
+
+---------------------
+ YAML / JSON label:
+---------------------
+
+location:
+
+------------------------------------------
+Corresponding StationXML structure
+------------------------------------------
+
+*None*
+
+  Location codes appear in channels of a given instrumentation. All locations corresponding to these codes are specified as individual comments in StationXML.
+
+==============================
+Object Hierarchy
+==============================
+
+-----------------------------------------
+Superclass
+-----------------------------------------
+
+*None*
+
+-----------------------------------------
+Subclasses
+-----------------------------------------
+
+*None*
+
+-----------------------------------------
+Relationships
+-----------------------------------------
+
+* Is assigned, as a code, to a [[Channel|Class Channel]]
+* Is assigned to a [[Station|Class Station]]
+
+==============================
+Attributes
+==============================
+
+======================== ================================== ============ ================= ========================== =============================================================
+        **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**       **Remarks**
+------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
+  *code*                             string                        Y           *None*           `location_code`_  
+------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
+  base                          `LocationBase`_                    N           *None*            *None*                  Individual fields of base in Station attribute. See `LocationBase`_ for details.   
+------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
+  position                           Position                      Y           *None*            *None*                  Individual fields of base in Station attribute. See `LocationBase`_ for details.              
+======================== ================================== ============ ================= ========================== =============================================================
+
+
+==============================
+Methods
+==============================
+
+*None*
+ 
+==============================
+JSON schema
+==============================
+
+==============================
+Example
+==============================
