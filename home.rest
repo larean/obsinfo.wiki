@@ -2,8 +2,15 @@
 Description
 ===================
 
-obsinfo is a Python application for creating FDSN-standard data and metadata for ocean bottom
-seismometers using standardized, easy-to-read information files in YAML or JSON formats. 
+**obsinfo** is a Python standalone application for creating FDSN-standard data and metadata for ocean bottom
+seismometers using standardized, easy-to-read information files in YAML or JSON formats. The advantages
+of **obsinfo** are the following:
+
+* Easier user format, as YAML and JSON syntax is simpler than XML
+* Flexibility to change configurations avoiding rewriting or modifying a new StationXML file each time
+* Avoiding redundancy
+* Adapting StationXML to OBS-specific functionality
+* Simple interface to other systems, such as AROL and Yasmine
 
 ===================
 Object model
