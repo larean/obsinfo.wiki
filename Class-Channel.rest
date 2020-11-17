@@ -57,7 +57,7 @@ Attributes
 .. _startDate: hhttp://docs.fdsn.org/projects/stationxml/en/latest/reference.html#channel
 .. _endDate: hhttp://docs.fdsn.org/projects/stationxml/en/latest/reference.html#channel
 .. _LocationCode: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#channel
-.. _LocationBase: 
+.. _LocationBase: https://github.com/larean/obsinfo/wiki/Class-LocationBase
 
 ======================== ================================== ============ ================= =========================================== =============================================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**                    **Remarks**
