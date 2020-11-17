@@ -88,6 +88,8 @@ Methods
 JSON schema
 ==============================
 
+`</larean/obsinfo/blob/master/obsinfo/data/schemas/network.schema.json>`_
+
 ==============================
 Example
 ==============================
