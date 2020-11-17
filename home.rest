@@ -77,10 +77,9 @@ it can automatically calculate response sensitivities based on gains and filter
 characteristics (using obsPy).  obsinfo instrumentation files could also be used to
 make RESP-files and NRL directories, if so desired. 
 
-===============
-File Metadata
-===============
 
+File Metadata
+=================
 
 All information files contain common metadata
 
@@ -97,9 +96,9 @@ All information files contain common metadata
 * ``extras:`` - Any non-included field(s) that the user wishes to document in format ``key`` : ``value``.
 * ``yaml_anchors:`` - YAML anchors to avoid redundancy, for advanced YAML users.
 
-==========================
+
 File Hierarchy
-==========================
+====================
 
 It is recommended to arrange the information files in a file hierarchy such as this:
 
@@ -127,9 +126,9 @@ To reference a file from within another file, use the *JREF* syntax:
 The effect of this directive is at the core of the philosophy of *obsinfo*, as it is this mechanism which allows reuse: it substitutes the content
 of the key ``author`` within the file ``../authors/Wayne_Crawford.author.yaml`` as the value of the key ``authors``. If you want to include the complete file, remove the ``#author`` anchor.
 
-==========================
+
 File Naming Convention
-==========================
+========================
 
 While there is flexibility about the folder hierarchy, information files **must** follow the following naming convention:
 
@@ -152,9 +151,11 @@ Examples:
 There are three resources to look up the exact syntax for each information file. One is the `Tutorial`_ which takes you step by step building a
 typical hierarchy of information files. The different [[Class|Class Networrk]] pages have a complete explanation of all the attributes in the class. Unless otherwise noted, attributes in the file have the same syntax as attributes in the class. The third resource is the formal syntax of the file, which is a JSON schema, which is always referenced in the Class page.
 
-======================
+
+
+#########################
 Python architecture
-======================
+#########################
 
 The package name is ``obsinfo``
 
@@ -171,9 +172,8 @@ information files. ``obsinfo.misc`` contains code common to the above modules
 - ``obspy.addons.OCA`` creates JSON metadata in a format used by the
   Observatoire de la Cote d'Azur to create StationXML
 
-======================
 Executables
-======================
+=============
 
 The following command-line executables perform useful tasks:
 
@@ -188,7 +188,7 @@ The following command-line executables make scripts to run specific data convers
 - ``obsinfo-make_SDPCHAIN_scripts``: Makes scripts to drift correct miniSEED data and package
   them for FDSN-compatible data centers
 
-======================
+
 Other subdirectories
 ======================
 
@@ -218,7 +218,7 @@ Contains example information files and scripts:
   making your own information files.
 
 Comments
-======================
+=============
 
 We use standard MAJOR.MINOR.MAINTENANCE version numbering but, while the
 system is in prerelease:
