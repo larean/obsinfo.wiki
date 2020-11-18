@@ -15,6 +15,7 @@ Instrumentation
 ---------------------
 
 instrumentation
+   Contained in an instrumentation file
 
 ------------------------------------------
 Corresponding StationXML structure
