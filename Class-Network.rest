@@ -103,13 +103,8 @@ Part of YAML information file with station content elided:
 
  ---
  format_version: "0.108"
-   notes:
+ notes:
     - "An example with station orientations provided"
- yaml_anchors:
-    obs_clock_correction_linear_defaults: &LINEAR_CLOCK_DEFAULTS
-        time_base: "Seascan MCXO, ~1e-8 nominal drift"
-        reference: "GPS"
-        start_sync_instrument: 0
  revision:
     authors:
         - {$ref: "../authors/Wayne_Crawford.author.yaml#author"}
