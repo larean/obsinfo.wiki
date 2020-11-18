@@ -111,7 +111,7 @@ Example
 ==============================
 
 
-* Part of network information file `/larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/campaign/SPOBS.INSU-IPGP.network.yaml`_ corresponding to the stations, with an example of use of the anchor &LINEAR_CLOCK_DEFAULT:
+* Part of network information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/campaign/SPOBS.INSU-IPGP.network.yaml>`_ corresponding to the stations, with an example of use of the anchor &LINEAR_CLOCK_DEFAULT:
 
 .. code-block:: yaml
 
