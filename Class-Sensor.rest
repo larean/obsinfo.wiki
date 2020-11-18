@@ -74,7 +74,7 @@ JSON schema
 Example
 ==============================
 
-From sensor information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/instrumentation/sensors/NANOMETRICS_T240_SINGLESIDED.sensor.yaml>`_ , with response stages elided.
+From sensor information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/instrumentation/sensors/NANOMETRICS_T240_SINGLESIDED.sensor.yaml>`_ (complete file).
 
 .. code-block:: yaml
 
