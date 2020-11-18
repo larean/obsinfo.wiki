@@ -75,6 +75,46 @@ Methods
 JSON schema
 ==============================
 
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/instrumentation.schema.json>`_
+
 ==============================
 Example
 ==============================
+
+YAML code for instrumentation information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/instrumentation/BBOBS1_2012%2B.instrumentation.yaml>`_ with the ``channel_template`` and ``das_channels`` parts elided.
+
+.. code-block:: yaml
+
+ ---
+ format_version: "0.108"
+ revision: 
+    date: "2019-12-19"
+    authors:
+        - {$ref: "../authors/Wayne_Crawford.author.yaml#author"}
+        - {$ref: "../authors/Romuald_Daniel.author.yaml#author"}
+ instrumentation:
+    facility: {$ref: "../facilities/INSU-IPGP.facility_info.yaml#facility_info"}
+    equipment:
+        model: "BBOBS1"
+        type: "Broadband Ocean Bottom Seismometer"
+        description: "LCHEAPO 2000 BBOBS 2012-present" 
+        manufacturer: "Scripps Inst. Oceanography - INSU"
+        vendor: "Scripps Inst. Oceanography - UNSU"
+        
+    channel_template:
+        
+       ...
+            
+    das_channels:
+        "1":           
+              ...
+           
+        "2": 
+              ...
+           
+        "3": 
+              ...
+         
+        "4":
+               ...
+           
