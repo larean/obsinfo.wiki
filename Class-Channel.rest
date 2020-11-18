@@ -16,7 +16,8 @@ Channel
 
 * DAS_channel
 * channel_template
-   Channels are part of the instrumentation information file.
+
+Channels are part of the instrumentation information file.
 
 ------------------------------------------
 Corresponding StationXML structure
