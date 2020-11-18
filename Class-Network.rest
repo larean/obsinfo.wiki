@@ -15,6 +15,7 @@ Network
 ---------------------
 
 network
+  Contained in a network file.
 
 ------------------------------------------
 Corresponding StationXML structure
@@ -95,9 +96,7 @@ JSON schema
 Example
 ==============================
 
-`</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/campaign/BBOBS.INSU-IPGP.network.yaml>`_
-
-Part of YAML information file with station content elided:
+* Part of the corresponding YAML information file with station content elided:
 
 .. code-block:: yaml
 
@@ -126,4 +125,6 @@ Part of YAML information file with station content elided:
             ... 
         "LSVE":
             ... 
+
+* Another example: `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/campaign/BBOBS.INSU-IPGP.network.yaml>`_
 
