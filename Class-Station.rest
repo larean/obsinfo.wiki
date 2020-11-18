@@ -110,7 +110,18 @@ https://github.com/larean/obsinfo/blob/V0.108/obsinfo/data/schemas/station.schem
 Example
 ==============================
 
+
+* Part of network information file `/larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/campaign/SPOBS.INSU-IPGP.network.yaml`_ corresponding to the stations, with an example of use of the anchor &LINEAR_CLOCK_DEFAULT:
+
 .. code-block:: yaml
+
+  yaml_anchors:
+     obs_clock_correction_linear_defaults: &LINEAR_CLOCK_DEFAULTS #Definition of the anchor as the next three attributes.
+        time_base: "Seascan MCXO, ~1e-8 nominal drift"
+        reference: "GPS"
+        start_sync_instrument: 0
+ 
+    ...
 
      stations:
         "LSVW":
