@@ -96,7 +96,7 @@ JSON schema
 Example
 ==============================
 
-* Part of the network information file `</larean/obsinfo/obsinfo/_examples/Information_Files/campaign/SPOBS.INSU-IPGP.network.yaml>`_  with station content elided:
+* Part of the network information file `</larean/obsinfo/obsinfo/_examples/Information_Files/campaign/SPOBS.INSU-IPGP.network.yaml>`_  with ``station`` content elided:
 
 .. code-block:: yaml
 
