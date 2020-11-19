@@ -165,4 +165,10 @@ Datalogger information file `<https://github.com/larean/obsinfo/blob/V0.108/obsi
                 - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
                 - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
 
+==================
+Class Navigation
+==================
 
+[[Class InstrumentComponent]] \<\=\=\> [[Class ResponseStages]]
+
+           
