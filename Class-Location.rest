@@ -115,4 +115,6 @@ Locations section in network information file `<https://github.com/larean/obsinf
 Navigation
 ============
 
-[[Class Network]] \<\=\=
+[[Class Network]] \<\=\=\> [[Class Instrumentation]]
+
+\=\=\> [[Class Facility]]
