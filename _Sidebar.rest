@@ -32,10 +32,10 @@ Navigation
 Filters
 ----------
 
-      - PolesZeros
-      - FIR
-      - Coefficients
-      - ResponseList 
-      - AD_Conversion 
-      - Analog 
-      - Digital
+      - [[PolesZeros| Class PolesZeros]]
+      - [[FIR| Class FIR]]
+      - [[Coefficients| Class Coefficients]]
+      - [[ResponseList| Class ResponseList]] 
+      - [[AD_Conversion| Class AD_Conversion]] 
+      - [[Analog| Class Analog]] 
+      - [[Digital| Class Digital]]
