@@ -68,7 +68,7 @@ Example
 
 In stage information file `<https://github.com/larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/instrumentation/preamplifiers/responses/INSU_BBOBS_gain0.225_theoretical.stage.yaml>`_
 
-.. code-block: yaml
+.. code-block:: yaml
 
  filter :
         type : "ANALOG"
