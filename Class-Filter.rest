@@ -182,9 +182,15 @@ Class Navigation
 [[Class Stage]] \<\=\= 
 
 \=\=\> [[Class PolesZeros]]
+
 \=\=\> [[Class FIR]]
+
 \=\=\> [[Class Coefficients]]
+
 \=\=\> [[Class ResponseList]]
+
 \=\=\> [[Class ADConversion]]
+
 \=\=\> [[Class Digital]]
+
 \=\=\> [[Class Analog]]           
