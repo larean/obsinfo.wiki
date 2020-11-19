@@ -117,3 +117,11 @@ Channels part of instrumentation information file `<https://github.com/larean/ob
             orientation_code : "H"
             preamplifier: {$ref: "preamplifiers/LCHEAPO_DPG.preamplifier.yaml#preamplifier"}
             sensor: {$ref: "sensors/SIO_DPG.sensor.yaml#sensor"}
+
+============
+Navigation
+============
+
+[[Class Instrument]] \<\=\=\> [[Class InstrumentComponent]]
+
+           
