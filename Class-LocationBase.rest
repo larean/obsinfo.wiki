@@ -102,3 +102,9 @@ LocationBase information file `/larean/obsinfo/blob/V0.108/obsinfo/_examples/Inf
     vault: "Sea floor"
     uncertainties.m: {lon: 200, lat: 200, elev: 20}
     localisation_method: "Sea surface release point"
+
+============
+Navigation
+============
+
+[[Class Location]] \<\=\=
