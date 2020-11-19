@@ -59,9 +59,9 @@ Attributes
 ------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -----------------------------------------------------------------
 band_base                 string with restrictions (1 char)       Y           *None*           *None*                            For a complete explanation of codes, click on `band-code`_      
 ------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -----------------------------------------------------------------
-instrument_code            string with restrictions (1 char)       Y           *None*           *None*                            For a complete explanation of codes, click on `instrument-code`_
+instrument_code           string with restrictions (1 char)       Y           *None*           *None*                            For a complete explanation of codes, click on `instrument-code`_
 ------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -----------------------------------------------------------------
-orientation_code           string with restrictions (1 char)       N           *None*           *None*                            For a complete explanation of codes, click `orientation-code`_    
+orientation_code          string with restrictions (1 char)       N           *None*           *None*                            For a complete explanation of codes, click `orientation-code`_    
                                                                                                                                  . See subsection *Geographic orientation subsource codes*                     
 ======================== ================================== ============ ================= ================================== =================================================================
 
