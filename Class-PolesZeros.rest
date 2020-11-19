@@ -95,6 +95,51 @@ Methods
 JSON schema
 ==============================
 
+`<https://github.com/larean/obsinfo/blob/V0.108/obsinfo/data/schemas/filter.schema.json>`_
+
+`<https://github.com/larean/obsinfo/blob/V0.108/obsinfo/data/schemas/definitions.schema.json>`_
+
 ==============================
  Example
 ==============================
+
+In the filter information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/instrumentation/sensors/responses/PolesZeros/Trillium_T240_SN400-_generic.filter.yaml>`_ . 
+
+.. code-block:: yaml
+
+ ---
+ format_version: "0.108"
+ revision: 
+    date: "2018-06-01"
+    authors:
+        - {$ref: "../authors/Wayne_Crawford.author.yaml#author"}
+
+ filter:
+    type: "PolesZeros"
+    transfer_function_type: "LAPLACE (RADIANS/SECOND)"
+    zeros :
+        -     [0.0,  0.0]
+        -     [0.0,  0.0]
+        -   [-72.5,  0.0]
+        -  [-159.3,  0.0]
+        -  [-251,    0.0]
+        - [-3270.0,  0.0]
+    poles :
+        -    [-0.017699,    0.017604]
+        -    [-0.017699,   -0.017604]
+        -   [-85.3,         0.0]
+        -  [-155.4,       210.8]
+        -  [-155.4,      -210.8]
+        -  [-713,           0]
+        - [-1140,          -0]
+        - [-4300,          -0]
+        - [-5800,          -0]
+        - [-4300,        4400]
+        - [-4300,       -4400]
+    offset: 0
+    
+ notes:
+    - poles et zeros d'un Trillium T240 no de serie 400+
+    - d'apres le fichier Trillium240_UserGuide_15672R7.pdf de Nanometrics.
+    
+ extras: None
