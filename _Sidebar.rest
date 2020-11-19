@@ -28,6 +28,8 @@ Information File Navigation
 
              • [[Filter| Class Filter]]
 
+-------------------------------------
+
 ----------
 Filters
 ----------
