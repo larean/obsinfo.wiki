@@ -142,7 +142,7 @@ JSON schema
 Example
 ==============================
 
-Stage information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/instrumentation/dataloggers/responses/CS5321_FIR1.stage.yaml>`_ with ``filter`` elided. 
+Stage information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/instrumentation/dataloggers/responses/CS5321_FIR3.stage.yaml>`_ . 
 
 .. code-block:: yaml
 
@@ -153,18 +153,14 @@ Stage information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Informati
     authors: 
         -   $ref: "../../authors/Wayne_Crawford.author.yaml#author"
 
- notes:
-    - "From CS5321-22_F3.pdf"
-    
+ notes: ["From CS5322_Filter.pdf"]
  stage:
-    description : "DIGITIZER - CS5321 Delta-Sigma A/D converter" #  optionel
-    input_units : { name : "V", description: "Volts"}
-    output_units : { name : "counts", description: "Digital Counts"}
-    input_sample_rate : 256000
-    gain : 
-        frequency: 0
-        value: 1165084 #  counts/V
-    filter:
-        ...
+    decimation_factor : 2
+    gain :         {value: 1, frequency: 0}
+    input_units :  { name : "counts", description: "Digital Counts"}
+
+    description : "DECIMATION - CS5322 FIR3 (linear phase)" 
+    filter: 
+        $ref: "FIR/CirrusLogic_CS5322_FIR3.filter.yaml#filter"
     extras:
-        DBIRD_response_type : "THEORETICAL" #  optionel
+        DBIRD_response_type : "THEORETICAL" 
