@@ -1,4 +1,3 @@
-
 ===============
  Description
 ===============
@@ -76,10 +75,39 @@ Methods
  
 *None*
 
-==============================
+=============================
 JSON schema
-==============================
+=============================
+
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/filter.schema.json>`_
+
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/definitions.schema.json>`_
 
 ==============================
- Example
+Example
 ==============================
+
+In filter information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/instrumentation/dataloggers/responses/FIR/TexasInstruments_ADS1281_FIR1.filter.yaml>`_
+
+.. code-block:: yaml
+
+ --
+ format_version: "0.107"
+ filter:
+    type: "FIR"
+    symmetry: "NONE"
+    delay.samples: 5
+    coefficient_divisor: 512
+    coefficients:
+        - 3
+        - 0
+        - -25
+        - 0
+        - 150
+        - 256
+        - 150
+        - 0
+        - -25
+        - 0
+        - 3
+
