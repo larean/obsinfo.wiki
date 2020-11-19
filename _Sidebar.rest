@@ -1,30 +1,22 @@
 ::
 
-==Navigation==
+Navigation
+===========
 
 [[Network|Class Network]]
 
-• [[FSDNNetworkInfo| Class Network]]
-
-• [[Location| Class Network]]
-  • [[LocationBase| Class Network]]
-
-• [[Station]]
-  • [[Facility]]
-  • [[Instrumentation]]
-    • Channel
-      • Instrument
-        • Instrument_component
-             - Sensor 
-             - Preamplifier
-             - Datalogger
-         • ResponseStages
-           • Stage
-             • Filter
-                 - PolesZeros
-                 - FIR -
-                 - Coefficients
-                 - ResponseList 
-                 - AD_Conversion 
-                 - Analog 
-                 - Digital
+• [[FSDNNetworkInfo| Class FSDNNetworkInfo]]
+• [[Location| Class Location]]
+  • [[LocationBase| Class LocationBase]]
+• [[Station| Class Location]]
+  • [[Facility| Class Facility]]
+  • [[Instrumentation| Class Instrumentation]]
+    • [[Channel| Class Channel]]
+      • [[Instrument| Class Instrument]]
+        • I[[nstrumentComponent| Class InstrumentComponent]]
+          - [[Sensor| Class Sensor]] 
+          - [[Preamplifier| Class Preamplifier]]
+          - [[Datalogger| Class Datalogger]]
+         • [[ResponseStages| Class ResponseStages]]
+           • [[Stage| Class Stage]]
+             • [[Filter| Class Filter]]
