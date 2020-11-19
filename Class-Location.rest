@@ -2,7 +2,7 @@
  Description
 ===============
 
-This class serves two purposes. If a single location is specified or if the location code "00" is specified, this will be geographic location of the corresponding [[Station|Class Station]]in StationXML. The rest of locations serve to group channels that treat the signal of a single sensor. They can be physically in other geoographic locations or not.
+This class serves two purposes. If a single location is specified or if the location code "00" is specified, this will be geographic location of the corresponding [[Station|Class Station]] in StationXML. The rest of locations serve to group channels that treat the signal of a single sensor. They can be physically in other geoographic locations or not.
 
 ---------------------
 Python class:
