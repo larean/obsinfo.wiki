@@ -67,7 +67,18 @@ Methods
 JSON schema
 ==============================
 
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/filter.schema.json>`_
+'</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/definitions.schema.json>`_
+
 ==============================
 Example
 ==============================
 
+Filter section in stage information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/instrumentation/dataloggers/responses/CS5321_FIR1.stage.yaml>`_
+
+.. code-block:: yaml
+
+ filter:
+        type : "AD_CONVERSION"
+        input_full_scale : 9 #  9 V pp
+        output_full_scale : 10485760 #  4FFFFF@Vref and B00000@-Vref
