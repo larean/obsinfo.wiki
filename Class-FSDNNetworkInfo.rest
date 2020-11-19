@@ -108,5 +108,5 @@ FSDN Network_info section in network information file `</larean/obsinfo/blob/V0.
 Navigation
 ===================
 
-[[Class Station]] \<\=\=
+[[Class Network]] \<\=\=
 
