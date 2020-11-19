@@ -138,5 +138,7 @@ Navigation
 ===================
 
 \=\=\> [[Class Station]]
-\=\=\> [[Class FSDNNetwork]]
+
+\=\=\> [[Class FSDNNetworkInfo]]
+
 \=\=\> [[Class Facility]]
