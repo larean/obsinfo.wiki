@@ -108,11 +108,16 @@ JSON schema
 
 `</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/response_stages.schema.json>`_
 
+
+`</larean/obsinfo/blob/master/obsinfo/data/schemas/definitions.schema.json>`_
+
 ==============================
 Example
 ==============================
 
 Response stages part of a datalogger information file `</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/response_stages.schema.json>`_
+
+.. code-block:: yaml
 
  response_stages:
                 - $ref: "responses/CS5321_FIR1.stage.yaml#stage"
