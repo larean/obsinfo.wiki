@@ -96,8 +96,8 @@ Facility section in network information file `<https://github.com/larean/obsinfo
         reference_name: "INSU-IPGP"
         full_name: "INSU-IPGP OBS Park"
 
-============
-Navigation
-============
+===================
+Class Navigation
+===================
 
 [[Class Station]] \<\=\=
