@@ -76,6 +76,22 @@ Methods
 JSON schema
 ==============================
 
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/instrumentation.schema.json#equipment>`_
+
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/definitions.schema.json>`_
+
+
 ==============================
 Example
 ==============================
+
+Equipment section of instrumentation information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/instrumentation/SPOBS1.instrumentation.yaml>`_ :  
+
+.. code-block:: yaml
+
+ equipment:
+        model: "SPOBS1"
+        type: "Short Period Ocean Bottom Seismometer"
+        description: "LCHEAPO 2000 SPOBS, 2 channels, L-22 vertical geophone"
+        manufacturer: "Scripps Inst. Oceanography"
+        vendor: "Scripps Inst. Oceanography"
