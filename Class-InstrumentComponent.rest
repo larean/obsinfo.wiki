@@ -83,6 +83,23 @@ Methods
 JSON schema
 ==============================
 
+*None*
+
 ==============================
 Example
 ==============================
+
+*None*
+
+============
+Navigation
+============
+
+[[Class Instrument]] \<\=\=
+
+\=\=\> [[Class Sensor]]
+
+\=\=\> [[Class Preamplifier]]
+
+\=\=\> [[Class Datalogger]]
+           
