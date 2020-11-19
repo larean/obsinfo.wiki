@@ -76,7 +76,7 @@ Methods
 JSON schema
 ==============================
 
-`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/instrumentation.schema.json#equipment>`_
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/instrumentation.schema.json>`_
 
 `</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/definitions.schema.json>`_
 
