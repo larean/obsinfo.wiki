@@ -79,3 +79,11 @@ Example
 ==============================
 
 *None*
+
+==================
+Class Navigation
+==================
+
+[[Class Channel]] \<\=\=\> [[Class InstrumentComponent]]
+
+           
