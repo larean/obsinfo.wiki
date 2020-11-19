@@ -84,6 +84,22 @@ Methods
 JSON schema
 ==============================
 
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/network.schema.json>`_
+
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/definitions.schema.json>`_
+
 ==============================
 Example
 ==============================
+
+FSDN Network_info section in network information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/campaign/SPOBS.INSU-IPGP.network.yaml>`_
+
+.. code-block:: yaml
+
+ network_info:
+        code: "4G"
+        name: "Short period OBSs"
+        start_date: "2007-07-01"
+        end_date: "2025-12-31"
+        description: "Short period OBS network example"
+        comments: ["Lucky Strike Volcano, North Mid-Atlantic Ridge"]
