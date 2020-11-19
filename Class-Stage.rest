@@ -164,3 +164,11 @@ Stage information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Informati
         $ref: "FIR/CirrusLogic_CS5322_FIR3.filter.yaml#filter"
     extras:
         DBIRD_response_type : "THEORETICAL" 
+
+==================
+Class Navigation
+==================
+
+[[Class ResponseStages]] \<\=\=\> [[Class Filter]]
+
+           
