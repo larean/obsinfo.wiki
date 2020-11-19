@@ -97,3 +97,11 @@ Preamplifier innformation file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/I
             config_description: "1x gain"
             response_stages:
                 - $ref: "responses/INSU_BBOBS_gain1.0_theoretical.stage.yaml#stage"
+
+==================
+Class Navigation
+==================
+
+[[Class InstrumentComponent]] \<\=\=\> [[Class ResponseStages]]
+
+           
