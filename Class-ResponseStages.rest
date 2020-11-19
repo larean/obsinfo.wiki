@@ -106,6 +106,10 @@ Methods
 JSON schema
 ==============================
 
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/response_stages.schema.json>`_
+
 ==============================
 Example
 ==============================
+
+Response stages part of a datalogger information file `</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/response_stages.schema.json>`_
