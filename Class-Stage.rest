@@ -136,6 +136,35 @@ Methods
 JSON schema
 ==============================
 
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/stage.schema.json>`_
+
 ==============================
 Example
 ==============================
+
+Stage information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/instrumentation/dataloggers/responses/CS5321_FIR1.stage.yaml>`_ with ``filter`` elided. 
+
+.. code-block:: yaml
+
+ ---
+ format_version: "0.108"
+ revision: 
+    date: "2017-11-30"
+    authors: 
+        -   $ref: "../../authors/Wayne_Crawford.author.yaml#author"
+
+ notes:
+    - "From CS5321-22_F3.pdf"
+    
+ stage:
+    description : "DIGITIZER - CS5321 Delta-Sigma A/D converter" #  optionel
+    input_units : { name : "V", description: "Volts"}
+    output_units : { name : "counts", description: "Digital Counts"}
+    input_sample_rate : 256000
+    gain : 
+        frequency: 0
+        value: 1165084 #  counts/V
+    filter:
+        ...
+    extras:
+        DBIRD_response_type : "THEORETICAL" #  optionel
