@@ -12,15 +12,15 @@ Navigation
   • [[LocationBase| Class LocationBase]]
 
 • [[Station| Class Location]]
-  • [[Facility| Class Facility]]
 
+  • [[Facility| Class Facility]]
   • [[Instrumentation| Class Instrumentation]]
 
     • [[Channel| Class Channel]]
 
       • [[Instrument| Class Instrument]]
 
-        • I[[nstrumentComponent| Class InstrumentComponent]]
+        • [[InstrumentComponent| Class InstrumentComponent]]
 
           - [[Sensor| Class Sensor]] 
           - [[Preamplifier| Class Preamplifier]]
