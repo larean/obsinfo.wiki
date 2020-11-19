@@ -66,7 +66,19 @@ Methods
 JSON schema
 ==============================
 
+`<https://github.com/larean/obsinfo/blob/V0.108/obsinfo/data/schemas/filter.schema.json>`_
+
+`<https://github.com/larean/obsinfo/blob/V0.108/obsinfo/data/schemas/definitions.schema.json>`_
+
 ==============================
-Example
+ Example
 ==============================
 
+No existing file for this example.
+
+.. code-block:: yaml
+
+ 
+ filter:
+    type: "DIGITAL"
+    
