@@ -70,6 +70,9 @@ JSON schema
 
 `<https://github.com/larean/obsinfo/blob/V0.108/obsinfo/data/schemas/sensor.schema.json>`_
 
+
+`</larean/obsinfo/blob/master/obsinfo/data/schemas/definitions.schema.json>`_
+
 ==============================
 Example
 ==============================
