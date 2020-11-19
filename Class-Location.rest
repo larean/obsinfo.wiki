@@ -78,6 +78,35 @@ Methods
 JSON schema
 ==============================
 
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/network.schema.json>`_
+
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/definitions.schema.json>`_
+
 ==============================
 Example
 ==============================
+
+Facility section in network information file `<https://github.com/larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/campaign/SPOBS.INSU-IPGP.network.yaml>`_
+
+.. code-block:: yaml
+
+==============================
+JSON schema
+==============================
+
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/network.schema.json>`_
+
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/definitions.schema.json>`_
+
+==============================
+Example
+==============================
+
+Locations section in network information file `<https://github.com/larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/campaign/SPOBS.INSU-IPGP.network.yaml>`_
+
+.. code-block:: yaml
+
+ locations:
+                "00":
+                    base: {$ref: 'location_bases/SURFACE_DROP.location_base.yaml#location_base'}
+                    position: {lon: -32.32504, lat: 37.29744, elev: -2030}
