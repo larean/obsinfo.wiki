@@ -18,15 +18,11 @@ Navigation
 
     • [[Channel| Class Channel]]
 
-      • [[Instrument| Class Instrument]]
-
-        • [[InstrumentComponent| Class InstrumentComponent]]
-
           - [[Sensor| Class Sensor]] 
           - [[Preamplifier| Class Preamplifier]]
           - [[Datalogger| Class Datalogger]]
 
-         • [[ResponseStages| Class ResponseStages]]
+       • [[ResponseStages| Class ResponseStages]]
 
            • [[Stage| Class Stage]]
 
