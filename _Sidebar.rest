@@ -1,15 +1,17 @@
+::
+
 ==Navigation==
 
-=== Network ===
+[[Network|Class Network]]
 
-• FSDNNetworkInfo
+• [[FSDNNetworkInfo| Class Network]]
 
-• Location
-  • LocationBase
+• [[Location| Class Network]]
+  • [[LocationBase| Class Network]]
 
-• Station
-  • Facility
-  • Instrumentation
+• [[Station]]
+  • [[Facility]]
+  • [[Instrumentation]]
     • Channel
       • Instrument
         • Instrument_component
