@@ -122,6 +122,6 @@ Channels part of instrumentation information file `<https://github.com/larean/ob
 Navigation
 ============
 
-[[Class Instrument]] \<\=\=\> [[Class InstrumentComponent]]
+[[Class Instrument]] \<\=\=\> [[Class Instrument]]
 
            
