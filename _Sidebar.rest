@@ -27,3 +27,15 @@ Navigation
            • [[Stage| Class Stage]]
 
              • [[Filter| Class Filter]]
+
+----------
+Filters
+----------
+
+      - PolesZeros
+      - FIR
+      - Coefficients
+      - ResponseList 
+      - AD_Conversion 
+      - Analog 
+      - Digital
