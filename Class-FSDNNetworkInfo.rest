@@ -103,3 +103,10 @@ FSDN Network_info section in network information file `</larean/obsinfo/blob/V0.
         end_date: "2025-12-31"
         description: "Short period OBS network example"
         comments: ["Lucky Strike Volcano, North Mid-Atlantic Ridge"]
+
+===================
+Navigation
+===================
+
+[[Class Station]] \<\=\=
+
