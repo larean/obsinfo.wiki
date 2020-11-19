@@ -134,7 +134,7 @@ Example
 * Another example: `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/campaign/BBOBS.INSU-IPGP.network.yaml>`_
 
 ===================
-Navigation
+Class Navigation
 ===================
 
 \=\=\> [[Class Station]]
