@@ -122,3 +122,10 @@ Response stages part of a datalogger information file `</larean/obsinfo/blob/V0.
                 - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
                 - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
                 - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
+
+==================
+Class Navigation
+==================
+
+[[Class InstrumentComponent]] \<\=\=\> [[Class Stage]]
+           
