@@ -105,7 +105,7 @@ FSDN Network_info section in network information file `</larean/obsinfo/blob/V0.
         comments: ["Lucky Strike Volcano, North Mid-Atlantic Ridge"]
 
 ===================
-Navigation
+Class Navigation
 ===================
 
 [[Class Network]] \<\=\=
