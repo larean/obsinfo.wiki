@@ -119,3 +119,11 @@ From sensor information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Inf
     - "Sphere03-134, Sphere04-138, Sphere05-137, Sphere06-830, Sphere07-136,"
     - "Sphere08-829, Sphere09-826"
 
+==================
+Class Navigation
+==================
+
+[[Class InstrumentComponent]] \<\=\=\> [[Class ResponseStages]]
+
+           
+
