@@ -1,0 +1,89 @@
+===============
+ Description
+===============
+
+Seed Codes are defined by the FDSN to characterize [[channels|Class Channel]] according to their data sources and signal treatment characteristics.
+ 
+---------------------
+Python class:
+---------------------
+
+SeedCodes
+
+---------------------
+ YAML / JSON label:
+---------------------
+
+seed_codes
+
+------------------------------------------
+Corresponding StationXML structure
+------------------------------------------
+
+*Channel.code*
+
+
+==============================
+Object Hierarchy
+==============================
+
+-----------------------------------------
+Superclass
+-----------------------------------------
+
+*None*
+
+-----------------------------------------
+Subclasses
+-----------------------------------------
+
+*None*
+
+-----------------------------------------
+Relationships
+-----------------------------------------
+
+* Belongs to an [[Sensor|Class Sensor]]
+
+==============================
+Attributes
+==============================
+
+.. _band-code: http://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html#band-code
+.. _instrument-code: http://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html#source-and-subsource-codes
+.. _orientation-code: http://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html#source-and-subsource-codes
+
+
+======================== ================================== ============ ================= ================================== =================================================================
+        **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**            **Remarks**
+------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -----------------------------------------------------------------
+band_base                 string with restrictions (1 char)       Y           *None*           *None*                            For a complete explanation of codes, click on `band-code`_      
+------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -----------------------------------------------------------------
+instrumentCode            string with restrictions (1 char)       Y           *None*           *None*                            For a complete explanation of codes, click on `instrument-code`_
+------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -----------------------------------------------------------------
+orientationCode           string with restrictions (1 char)       N           *None*           *None*                            For a complete explanation of codes, click `orientation-code`_    
+                                                                                                                                 . See subsection *Geographic orientation subsource codes*                     
+======================== ================================== ============ ================= ================================== =================================================================
+
+==============================
+Methods
+==============================
+
+*None*
+ 
+==============================
+JSON schema
+==============================
+
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/sensor.schema.json>`_
+
+==============================
+Example
+==============================
+
+
+==================
+Class Navigation
+==================
+
+[[Class Sensor]] \<\=\=
