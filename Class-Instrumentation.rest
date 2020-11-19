@@ -118,4 +118,9 @@ YAML code for instrumentation information file `</larean/obsinfo/blob/V0.108/obs
          
         "4":
                ...
-           
+
+============
+Navigation
+============
+
+[[Class Station]] \<\=\=\> [[Class Channel]]
