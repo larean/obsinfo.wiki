@@ -90,6 +90,7 @@ JSON schema
 ==============================
 
 `</larean/obsinfo/blob/master/obsinfo/data/schemas/network.schema.json>`_
+
 `</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/definitions.schema.json>`_
 
 ==============================
