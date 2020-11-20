@@ -2,9 +2,13 @@
 Introduction
 ================
 
-Information files are written in YAML or JSON, mostly YAML. YAML is a markup language (despite some claim its acronym means "yaml aìn`t a markup language" that permits users to encode data in a structured format which can be shared, written and read by many applications using text files (rather than binary ones), a process known as *serialization* of data. It is one of the standard tools for this purpose, others being JSON and XML, which tend to be more verbose and harder to read and write. This tutorial will center on YAML, but it is readily translatable to JSON for users fluent in the use of that markup language, which can, at any rate, be learned `here <https://www.w3schools.com/js/js_json_intro.asp>`_. This is **not** a YAML tutorial. For people wanting to get acquianted with YAML, a number of resources are available, such as `this <https://www.tutorialspoint.com/yaml/index.htm>`_.
+Information files are written in YAML or JSON, mostly YAML. YAML is a markup language (despite some claim its acronym means "yaml aìn`t a markup language" that permits users to encode data in a structured format which can be shared, written and read by many applications using text files (rather than binary ones), a process known as *serialization* of data. It is one of the standard tools for this purpose, others being JSON and XML, which tend to be more verbose and harder to read and write. This tutorial will center on YAML, but it is readily translatable to JSON for users fluent in the use of that markup language, which can, at any rate, be learned `here <https://www.w3schools.com/js/js_json_intro.asp>`_. 
 
-Basic YAML syntax
+This is **not** a YAML tutorial. We freely mix required YAML syntax with best practices advocated for *obsinfo* and leave out many aspects of the language. For people wanting to get acquainted with YAML, a number of resources are available, such as `this <https://www.tutorialspoint.com/yaml/index.htm>`_.
+
+This page Again, it is 
+
+Basic YAML syntaxd
 ---------------------
 
 YAML files, as in the other markup languages mentioned, are structured hierarchically. The basic structure is the key-value pair, which permits to assign a value retrievable by key (and easily readable by a human user), such as:
@@ -24,7 +28,7 @@ Being hierarchical, these key-value pairs can be nested:
 
 *Space* indentation is used in YAML to nest key-value pairs. NEVER use tabs. As a convention, two spaces are used and all key-value pairs at the same level must be equally indented.
 
-YAML used three dashes "---" to separate different streams of data. Always put as the first line in your file the three dashes as a best practice.
+YAML uses three dashes "---" to separate different streams of data. Always put as the first line in your file the three dashes as a best practice. All YAML files such have a ``.yaml`` extension.
 
 YAML data types
 ---------------------
