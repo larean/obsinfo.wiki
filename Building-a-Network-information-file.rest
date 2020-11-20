@@ -1,5 +1,5 @@
 ==========================================
-Starting a network file including stations
+Building a network file including stations
 ==========================================
 
 Under the folder which will contain all your information files, create a folder called campaign or network. Network information files can be part of or referenced by a campaign information file, but since we are not dealing with campaigns in *obsinfo* we will start with a network file.
@@ -98,3 +98,5 @@ Stations have an optional start date and end date, which may differ from the net
 Stations contain ``instrumentations``, which are the actual devices which provide source data, signal processing and data logging. At the instrumentation level more detail is provided as a reference to a different file (this is not compulsory, but highly recommeended to structure the metadata and promote reuse of the same instrumentation in different networks/stations. 
 
 As usual in *obsinfo* information files, you can add comments as a list of strings and extras, which are key:value pairs that you wish to document but are not taken into account by the *obsinfo* syntax.
+
+[[Next page, Building an instrumentation information file | Building an instrumentation information file]]
