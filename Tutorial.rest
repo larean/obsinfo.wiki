@@ -49,7 +49,7 @@ Other data structures include lists and dictionaries. A list is simply an enumer
   - 5
   - 6
 
-Dictionaries are a collection of key-value pairs. They can either be indented, as above (``last_name``: "Presley" and ``first_name``: "Elvis" are actually elements of a dictionary value associated with the key ``artist_name``) or as enumerations enclosed in curly brackets, or, again, as dashes. The following are equivalent:
+Dictionaries are a collection of key-value pairs. They can either be indented, as above (``last_name``: "Presley" and ``first_name``: "Elvis" are actually elements of a dictionary value associated with the key ``artist_name``) or as enumerations enclosed in curly brackets, or, again, as dashes. As a side note, the curly brackets syntax makes YAML compatible with JSON. The following are equivalent:
 
 .. code-block:: yaml 
 
