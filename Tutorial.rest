@@ -8,7 +8,7 @@ This is **not** a YAML tutorial. We freely mix required YAML syntax with best pr
 
 This page Again, it is 
 
-Basic YAML syntaxd
+Basic YAML syntax
 ---------------------
 
 YAML files, as in the other markup languages mentioned, are structured hierarchically. The basic structure is the key-value pair, which permits to assign a value retrievable by key (and easily readable by a human user), such as:
