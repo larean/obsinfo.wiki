@@ -55,7 +55,7 @@ The following attribute is ``stations``:
             start_date: "2015-04-22T12:00:00Z"
             end_date: "2016-05-28T21:01:00Z"
             location_code: "00"
-            instruments:
+            instrumentations:
                 -
                     base:
                         $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
@@ -75,7 +75,7 @@ The following attribute is ``stations``:
             start_date: "2015-04-22T12:00:00Z"
             end_date: "2016-05-28T21:01:00Z"
             location_code: "00"
-            instruments:
+            instrumentations:
                 -
                     base:
                         $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
@@ -91,6 +91,8 @@ The following attribute is ``stations``:
                     end_sync_reference: "2016-05-28T20:59:00.32Z"
                     end_sync_instrument: "2016-05-28T20:59:01Z"
 
-Stations are identified by a four-character code, usually an acronym of the longer description. 
+Stations are identified by a four-character code, usually an acronym of the longer description. This code acts like a key, but be careful to surround it by quotes as it is not a part of the syntax.
+
+Stations have an optional start date and end date, which may differ from the network's. The other relevant fields are the locations, which can be several, the instrumentation, and, optionally, a processing attribute which specifies timing processing. If there are several locations, location_code specifies the one used for the station itself, which will include geolocalization as latitude and longitude. However, several locations can be specified. They help determine the channels and can refer to other geographical locations or not. If not, they're simply a resource to identify specific channels, along with the channel code. For the processing attribute, see [[processing| Processing]].  
 
 As usual in *obsinfo* information files, you can add comments as a list of strings and extras, which are key:value pairs that you wish to document but are not taken into account by the *obsinfo* syntax.
