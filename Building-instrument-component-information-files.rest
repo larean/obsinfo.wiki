@@ -13,11 +13,11 @@ Dataloggers also have a delay_correction key that will be explained later. Senso
 Sensor configuration definitions
 -----------------------------------
 
-This is a sensor configuration file with configuration definitions based on the submodel of a particular sensor which changed specifications starting with serial numbers 400 and upwards:
+This is a sensor configuration file with configuration definitions based on the submodel of a particular sensor which changed specifications starting with serial numbers 400 and upwards.
 
 .. code-block:: yaml
 
- --
+ ---
  format_version: "0.108"
  revision: 
     date: "2017-11-30"
@@ -189,6 +189,12 @@ As can be seen, configuration definitions labels are flexible and can suit any p
 Sensor and datalogger attributes
 ---------------------------------------
 
-* seed_codes in sensors is an attribute which characterizes a sensor by its FSDN-defined code, as explained `here `
+* ``seed_codes`` in ``sensor`` is an attribute which characterizes a sensor by its FSDN-defined code, as explained `here <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html>`_
 
-* delay_correction
+* ``delay_correction`` in ``datalogger`` is an attribute to correct the nominal delay in each ``stage`` (see and [[Class Stage]]). The way it works is the following:
+
+  * If it is absent, then the corresponding StationXML ``Correction`` attribute, at the Stage level, will be set to the ``Delay`` value corresponding to the Stage.
+
+  * If it is present then all `Correction`` attribute in Stage are set to zero, except for the last one, which is set to the ``delay_correction``  value. This includes the case where ``delay_correction`` is zero, i.e., when there is no correction at all.
+
+[[Next page, Building a stage information file | Building stage information files]]
