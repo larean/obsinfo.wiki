@@ -17,13 +17,13 @@ This is a sensor configuration file with configuration definitions based on the 
 
 .. code-block:: yaml
 
---
-format_version: "0.108"
-revision: 
+ --
+ format_version: "0.108"
+ revision: 
     date: "2017-11-30"
     authors: 
         - {$ref: "../../authors/Wayne_Crawford.author.yaml#author"}
-sensor:
+ sensor:
     equipment:
         model: "Trillium T240"
         type: "Broadband seismometer"
@@ -189,4 +189,6 @@ As can be seen, configuration definitions labels are flexible and can suit any p
 Sensor and datalogger attributes
 ---------------------------------------
 
+* seed_codes in sensors is an attribute which characterizes a sensor by its FSDN-defined code, as explained `here `
 
+* delay_correction
