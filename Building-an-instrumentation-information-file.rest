@@ -1,0 +1,70 @@
+=============================================================================
+Building an instrumentation information file with instrument components
+=============================================================================
+
+As seen in the last section, instrumentation are usually referred with ``$ref`` from a network / station information file. This is a best practice, but it is not mandatory. It does allow for easier reuse.
+
+The file starts as usual:
+
+.. code-block:: yaml
+
+ ---
+ format_version: "0.108"
+ revision: 
+    date: "2019-12-19"
+    authors:
+        - {$ref: "../authors/Wayne_Crawford.author.yaml#author"}
+        - {$ref: "../authors/Romuald_Daniel.author.yaml#author"}
+
+Then comes the instrumentation section, which has attributes facility, itself a ``$ref``, equipment, which details the manufacturer, model and serial number of the whole instrumentation (and which can be overridden for individual components), and the channels. A channel is the ensemble of the three instrument components, sensor, optionally a preamplifier and a datalogger, plus an orientation. Orientation codes are explained `here <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html#source-and-subsource-codes>`_ in the *Geographic orientation subsource codes* section.
+
+The das_channels are real channels in the instrumentation. They all have string labels, which are usually channel numbers. They must be in quotes as they are not keys in the *obsinfo* syntax. They must specify an orientation.
+
+To avoid duplication, a channel_template declares the common elements to all channels. **These can be added to or modified specifying a different configuration**. Configurations are defined at the instrument component level, but are *selected* at the station or instrumentation level. A ``selection`` specifies a configuration for each of the three instrument components in a channel: sensor, optional preamplifier and datalogger. 
+
+In this example, the channel_template define the three components as corresponding `$ref`` to the corresponding information files; unless overridden, they will be used for each and all channels. It also selects a default configuration for the datalogger. das_channels introduce different orientations () and possibly overrides the channel_template specified configuration. For example, in channel "3" we override the default preamplifier configuration that was specified in the channel_template selection attribute. Channel "4" not only overrides the configuration, but the entire preamplifier and sensor components.
+
+
+.. code-block:: yaml
+
+ instrumentation:
+    facility: {$ref: "../facilities/INSU-IPGP.facility_info.yaml#facility_info"}
+
+
+    equipment:
+        model: "BBOBS1"
+        type: "Broadband Ocean Bottom Seismometer"
+        description: "LCHEAPO 2000 BBOBS 2012-present" 
+        manufacturer: "Scripps Inst. Oceanography - INSU"
+        vendor: "Scripps Inst. Oceanography - UNSU"
+        
+    channel_template:
+        datalogger: {$ref: "dataloggers/LC2000.datalogger.yaml#datalogger"}
+        preamplifier:  
+            {$ref: "preamplifiers/LCHEAPO_BBOBS.preamplifier.yaml#preamplifier"}
+        sensor: {$ref: "sensors/NANOMETRICS_T240_SINGLESIDED.sensor.yaml#sensor"}    
+        
+        selections:
+            preamplifier_config: "0.225x"
+            
+    das_channels:
+        "1": {orientation_code: "2"}
+        "2": {orientation_code: "1"}
+        "3": 
+            orientation_code: "Z"
+            selections:
+               preamplifier_config: "1x"
+        "4":
+            orientation_code : "H"
+            preamplifier: {$ref: "preamplifiers/LCHEAPO_DPG.preamplifier.yaml#preamplifier"}
+            sensor: {$ref: "sensors/SIO_DPG.sensor.yaml#sensor"}
+
+
+
+
+
+
+
+
+
+
