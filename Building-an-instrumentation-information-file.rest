@@ -1,6 +1,6 @@
-=============================================================================
+
 Building an instrumentation information file with instrument components
-=============================================================================
+-------------------------------------------------------------------------
 
 As seen in the last section, instrumentation are usually referred with ``$ref`` from a network / station information file. This is a best practice, but it is not mandatory. It does allow for easier reuse.
 
