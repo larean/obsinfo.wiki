@@ -59,7 +59,8 @@ The following attribute is ``stations``:
                 -
                     base:
                         $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
-                    datalogger_config: "125sps"
+                    config_selections:
+                        datalogger_config: "125sps"
             locations:
                 "00":
                     base: {$ref: 'location_bases/SURFACE_DROP.location_base.yaml#location_base'}
@@ -79,7 +80,8 @@ The following attribute is ``stations``:
                 -
                     base:
                         $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
-                    datalogger_config: "125sps"
+                    config_selections:
+                        datalogger_config: "125sps"
             locations:
                 "00":
                     base: {$ref: 'location_bases/ACOUSTIC_SURVEY.location_base.yaml#location_base'}
@@ -97,7 +99,7 @@ Stations have an optional start date and end date, which may differ from the net
 
 Stations contain ``instrumentations``, which are the actual devices which provide source data, signal processing and data logging. Details for the instrumentation are provided in the key ``base``, which references a different file (this is not compulsory, but highly recommended to structure the metadata and promote reuse of the same instrumentation in different networks/stations. 
 
-The other attribute in ``instrumentations`` is called ``selections``. If present, it will select one of several possible configurations for the instrument components of a channel (more about this in the [[Next page, Building an instrumentation information file | Building instrumentation information files]]). This attribute can be specified in this network file or in the instrumentation file referred to by ``base``. If both are specified the one in the network file takes precedence.
+The other attribute in ``instrumentations`` is called ``config_selections``. If present, it will select one of several possible configurations for the instrument components of a channel (more about this in the [[Next page, Building an instrumentation information file | Building instrumentation information files]]). This attribute can be specified in this network file or in the instrumentation file referred to by ``base``. If both are specified the one in the network file takes precedence.
 
 As usual in *obsinfo* information files, you can add comments as a list of strings and extras, which are key:value pairs that you wish to document but are not taken into account by the *obsinfo* syntax.
 
