@@ -51,14 +51,18 @@ Relationships
 Attributes
 ==============================
 
+.. _Sensor: https://github.com/larean/obsinfo/wiki/Class-Sensor
+.. _Preamplifier: https://github.com/larean/obsinfo/wiki/Class-Preamplifier
+.. _Datalogger: https://github.com/larean/obsinfo/wiki/Class-Datalogger
+
 ======================== ================================== ============ ================= ========================== =============================================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**       **Remarks**
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-  sensor                           Sensor                          Y           *None*            Sensor  
+  sensor                           `Sensor`_                      Y           *None*            Sensor  
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-  preamprlifier                    Preamplifier                    N           *None*            Preamplifier  
+  preamprlifier                    `Preamplifier`_                N           *None*            Preamplifier  
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-  datalogger                       Datalogger                      Y           *None*            Datalogger                    
+  datalogger                       `Datalogger`_                  Y           *None*            Datalogger                    
 ======================== ================================== ============ ================= ========================== =============================================================
 
 
