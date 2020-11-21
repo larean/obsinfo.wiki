@@ -1,6 +1,6 @@
-----------------------------------
-Building stage information files 
-----------------------------------
+-----------------------------------------------------------
+Building a stage information file for different components 
+-----------------------------------------------------------
 
 An instrument component has an ordered list of stages. Each stage has certain signal treatment characteristics. Stages have some familiar attributes, aside from name and description, such asits gain, its input and output units, an input sample rate which can be translated into an output sample rate using the decimation factor, a nominal delay value, which expresses the time delay of its output compared to its input and a correction, which is discussed in the last page, as it depends on the datalogger attribute ``delay_correction``. It also has a date when it was calibrated last time. As mentioned before, stages must be ordered within a component. Their order in the whole instrumentation is given by fact that components are ordered as sensor-preamplifier-datalogger. A stage file is usually referred from an instrument component file.
 
