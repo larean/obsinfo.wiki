@@ -95,8 +95,10 @@ Stations are identified by a four-character code, usually an acronym of the long
 
 Stations have an optional start date and end date, which may differ from the network's. The other relevant fields are the locations, which can be several, the instrumentation, and, optionally, a processing attribute which specifies timing processing. If there are several locations, location_code specifies the one used for the station itself, which will include geolocalization as latitude and longitude. However, several locations can be specified. They help determine the channels and can refer to other geographical locations or not. If not, they're simply a resource to identify specific channels, along with the channel code. For the processing attribute, see [[processing| Processing]]. 
 
-Stations contain ``instrumentations``, which are the actual devices which provide source data, signal processing and data logging. At the instrumentation level more detail is provided as a reference to a different file (this is not compulsory, but highly recommeended to structure the metadata and promote reuse of the same instrumentation in different networks/stations. 
+Stations contain ``instrumentations``, which are the actual devices which provide source data, signal processing and data logging. Details for the instrumentation are provided in the key ``base``, which references a different file (this is not compulsory, but highly recommended to structure the metadata and promote reuse of the same instrumentation in different networks/stations. 
+
+The other attribute in ``instrumentations`` is called ``selections``. If present, it will select one of several possible configurations for the instrument components of a channel (more about this in the [[Next page, Building an instrumentation information file | Building instrumentation information files]]). This attribute can be specified in this network file or in the instrumentation file referred to by ``base``. If both are specified the one in the network file takes precedence.
 
 As usual in *obsinfo* information files, you can add comments as a list of strings and extras, which are key:value pairs that you wish to document but are not taken into account by the *obsinfo* syntax.
 
-[[Next page, Building an instrumentation information file | Building an instrumentation information file]]
+[[Next page, Building an instrumentation information file | Building instrumentation information files]]
