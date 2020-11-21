@@ -11,7 +11,7 @@ Information File Navigation
 
   • [[LocationBase| Class LocationBase]]
 
-• [[Station| Class Location]]
+• [[Station| Class Station]]
 
   • [[Facility| Class Facility]]
   • [[Instrumentation| Class Instrumentation]]
