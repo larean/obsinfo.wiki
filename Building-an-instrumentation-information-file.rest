@@ -16,7 +16,7 @@ The file starts as usual:
         - {$ref: "../authors/Wayne_Crawford.author.yaml#author"}
         - {$ref: "../authors/Romuald_Daniel.author.yaml#author"}
 
-Then comes the instrumentation section, which has attributes facility, itself a ``$ref``, equipment, which details the manufacturer, model and serial number of the whole instrumentation (and which can be overridden for individual components), and the channels. A channel is the ensemble of the three instrument components, sensor, optionally a preamplifier and a datalogger, plus an orientation. Orientation codes are explained `here <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html#source-and-subsource-codes>`_ in the *Geographic orientation subsource codes* section.
+Then comes the instrumentation section, which has attributes facility, itself a ``$ref``, equipment, which details the manufacturer, model and serial number of the whole instrumentation (and which can be overridden for individual components), and the channels. A channel is the ensemble of the three instrument components, sensor, optionally a preamplifier and a datalogger, plus an orientation. This ensemble is called an **Instrument**, which is a Python class but not a key in information files, and thus irrelevant here but for terminology. Orientation codes are explained `here <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html#source-and-subsource-codes>`_ in the *Geographic orientation subsource codes* section.
 
 The das_channels are real channels in the instrumentation. They all have string labels, which are usually channel numbers. They must be in quotes as they are not keys in the *obsinfo* syntax. They must specify an orientation.
 
