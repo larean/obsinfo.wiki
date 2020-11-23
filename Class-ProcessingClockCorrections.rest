@@ -45,7 +45,7 @@ Relationships
 
 * Is element of [[Network|Class Network]]
 * Is composed of [[LeapSecond|Class LeapSecond]]
-* Is composed of [[LinearDrift|Class LeLinearDriftapSecond]]
+* Is composed of [[LinearDrift|Class LinearDrift]]
 
 ==============================
 Attributes
