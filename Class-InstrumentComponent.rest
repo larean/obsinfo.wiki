@@ -4,6 +4,10 @@
 
 An [[Instrument|Class Instrument]] in *obsinfo* is broken down into three components: a [[Sensor|Class Sensor]], an optional [[Preamplifier|Class Preamplifier]] and a [[Datalogger|Class Datalogger]]. All of them are subclasses of this class, with some specialized attributes.
 
+What characterizes all components is that they have an *ordered^ list of response stages, along with different configuration definitions. The idea is to specify all regularly used configurations (you can always add more later). These different configuration override selected default attributes at the stage and filter level, or add new attributes to them. In turn, the information files at the instrumentation level select one particular configuration definition, and thus, one set of overrides and additions. Configurations are usually labeled with a code which specifies the main characteristic that changes in a particular set of configurations, such as sample rate or gain; in general, We present examples for three different ways to characterize configuration definitions.
+
+On the other hand, it is very important to realize that stages must be specified in order. The top level order is sensor - preamplifier - datalogger, but within these three components it is up to the user to make sure the stages are in the correct order, starting with the one closer to the sensor.
+
 The class InstrumentComponents does not appear explicitly in YAML or JASON files but it's part of the object model.
 
 ---------------------
