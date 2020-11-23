@@ -43,16 +43,11 @@ Subclasses
 Relationships
 -----------------------------------------
 
-* Is element of [[Network|Class Network]]
-* Is composed of [[LeapSecond|Class LeapSecond]]
-* Is composed of [[LinearDrift|Class LeLinearDriftapSecond]]
+* Is element of [[ProcessingClockCorrections|Class ProcessingClockCorrections]]
 
 ==============================
 Attributes
 ==============================
-
-.. _linear_drift: 
-.. _leap_second: 
 
 ======================== ================================== ============ ================= ================================== =============================================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**            **Remarks**
@@ -108,4 +103,4 @@ Processing section of network information file `</https://github.com/larean/obsi
                         end_sync_reference: "2016-05-27T14:00:00.2450"
                         end_sync_instrument: "22016-05-27T14:00:00"
 
-[[Class ProcessingClockDrift]] \<\=\=
+[[Class ProcessingClockCorrections]] \<\=\=
