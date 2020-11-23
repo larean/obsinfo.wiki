@@ -14,7 +14,7 @@ Stage
  YAML / JSON label:
 ---------------------
 
-Unnamed element of response_stages array.
+Unnamed element of response_stages array. The array itself has a label ``stages``
 
 ------------------------------------------
 Corresponding StationXML structure
