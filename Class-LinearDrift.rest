@@ -1,0 +1,111 @@
+===============
+ Description
+===============
+
+This class has no correlate in StationXML, but it is used for important documentation purposes in *obsinfo*, and thus is included as a comment in StationXML. It documents the addition or subtraction of leap seconds to the signal data, and any kind of clock drift. As is well known, OBS equipment does not have a GPS connection and its clock must be manually synchronized. 
+
+---------------------
+Python class:
+---------------------
+
+Processing
+
+---------------------
+ YAML / JSON label:
+---------------------
+
+processing: clock_corrections
+
+------------------------------------------
+Corresponding StationXML structure
+------------------------------------------
+
+*None*
+  XXXX What about ClockDrift????
+
+==============================
+Object Hierarchy
+==============================
+
+-----------------------------------------
+Superclass
+-----------------------------------------
+
+*None*
+
+-----------------------------------------
+Subclasses
+-----------------------------------------
+
+*None*
+
+-----------------------------------------
+Relationships
+-----------------------------------------
+
+* Is element of [[Network|Class Network]]
+* Is composed of [[LeapSecond|Class LeapSecond]]
+* Is composed of [[LinearDrift|Class LeLinearDriftapSecond]]
+
+==============================
+Attributes
+==============================
+
+.. _linear_drift: 
+.. _leap_second: 
+
+======================== ================================== ============ ================= ================================== =============================================================
+        **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**            **Remarks**
+------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -------------------------------------------------------------
+  time_base                  string                               Y           *None*                 *None*                      Time base of OBS  
+------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -------------------------------------------------------------
+  reference                  string                               Y           *None*                 *None*                      Reference used                       
+------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -------------------------------------------------------------
+ start_sync_reference        timestamp                            Y           *None*                 *None*              
+------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -------------------------------------------------------------
+  end_sync_instrument        timestamp                            Y           *None*                 *None* 
+------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -------------------------------------------------------------
+  end_sync_reference         timestamp                            Y           *None*                 *None*               
+======================== ================================== ============ ================= ================================== =============================================================
+
+==============================
+Calculated Attributes
+==============================
+
+======================== ================================== ============ ================= ================================== =============================================================
+
+        **Name**                   **Type**                
+------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -------------------------------------------------------------
+ start_sync_instrument       timestamp                            Y           *None*                 *None*  
+======================== ================================== ============ ================= ================================== =============================================================
+
+==============================
+Methods
+==============================
+
+*None*
+ 
+==============================
+JSON schema
+==============================
+
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/network.schema.json>`_
+
+`</larean/obsinfo/blob/master/obsinfo/data/schemas/definitions.schema.json>`_
+
+==============================
+Example
+==============================
+
+Processing section of network information file `</https://github.com/larean/obsinfo/blob/master/obsinfo/_examples/Information_Files/campaign/BBOBS.INSU-IPGP.network.yaml>`_ . 
+
+.. code-block:: yaml
+
+                    linear_drift:
+                        time_base: "Seascan MCXO, ~1e-8 nominal drift"
+                        reference: "GPS"
+                        start_sync_reference: "2015-04-23T11:20:00"
+                        end_sync_reference: "2016-05-27T14:00:00.2450"
+                        end_sync_instrument: "22016-05-27T14:00:00"
+
+[[Class ProcessingClockDrift]] \<\=\=
