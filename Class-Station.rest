@@ -111,7 +111,7 @@ Example
 ==============================
 
 
-* Part of network information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/campaign/SPOBS.INSU-IPGP.network.yaml>`_ corresponding to the stations, with an example of use of the anchor &LINEAR_CLOCK_DEFAULT:
+* Part of network information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/campaign/SPOBS.INSU-IPGP.network.yaml>`_ corresponding to the stations, with an example of use of the anchor &LINEAR_CLOCK_DEFAULT. The ``instrumentations`` parts are explained under [[Instrumentation|Class Instrumentation]].
 
 .. code-block:: yaml
 
@@ -129,12 +129,11 @@ Example
             start_date: "2015-04-22T12:00:00Z"
             end_date: "2016-05-28T21:01:00Z"
             location_code: "00"
-            instruments:
+            instrumentations:
                 -
                     base:
                         $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
                     datalogger_config: "125sps"
-                    serial_number: "20"
             locations:
                 "00":
                     base: {$ref: 'location_bases/SURFACE_DROP.location_base.yaml#location_base'}
@@ -155,7 +154,6 @@ Example
                     base:
                         $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
                     datalogger_config: "125sps"
-                    serial_number: "12"
             locations:
                 "00":
                     base: {$ref: 'location_bases/ACOUSTIC_SURVEY.location_base.yaml#location_base'}
