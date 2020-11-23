@@ -1,0 +1,111 @@
+===============
+ Description
+===============
+
+Leap second co
+
+---------------------
+Python class:
+---------------------
+
+LeapSecond
+
+---------------------
+ YAML / JSON label:
+---------------------
+
+leap_second
+
+------------------------------------------
+Corresponding StationXML structure
+------------------------------------------
+
+*None*
+
+==============================
+Object Hierarchy
+==============================
+
+-----------------------------------------
+Superclass
+-----------------------------------------
+
+*None*
+
+-----------------------------------------
+Subclasses
+-----------------------------------------
+
+*None*
+
+-----------------------------------------
+Relationships
+-----------------------------------------
+
+* Is element of [[ProcessingClockCorrections|Class ProcessingClockCorrections]]
+
+
+
+==============================
+Attributes
+==============================
+
+.. _Filter: https://github.com/larean/obsinfo/wiki/Class-Filter/
+.. _name: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#fir
+.. _Description: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response-stage-fir-description
+.. _InputUnits: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response-stage-fir-inputunits
+.. _OutputUnits: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response-stage-fir-outputunits
+.. _StageGain: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#stagegain-required
+.. _Frequency: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response-stage-stagegain-frequency
+.. _Value: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response-stage-stagegain-value
+.. _Factor: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#factor-required
+.. _InputSampleRate: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#inputsamplerate-required
+.. _Delay: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#delay-required
+
+======================== ================================== ============ ================= ================================== =============================================================
+        **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**            **Remarks**
+------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -------------------------------------------------------------
+  time                        timestamp                           Y           *None*               *None* 
+------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -------------------------------------------------------------
+  type                       string (1 char, + or -)              Y           *None*                                             A positive leapsecond is a 61 second minute, a negative one, a 59 sec. 
+------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -------------------------------------------------------------
+corrected_in_end_sync                    boolean                  Y           *None*            *None*
+------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -------------------------------------------------------------
+corrected_in_end_data                    boolean                  Y           *None*             
+======================== ================================== ============ ================= ================================== =============================================================
+
+==============================
+Methods
+==============================
+
+*None*
+ 
+==============================
+JSON schema
+==============================
+
+`</larean/obsinfo/blob/V0.108/obsinfo/data/schemas/stage.schema.json>`_
+
+
+`</larean/obsinfo/blob/master/obsinfo/data/schemas/definitions.schema.json>`_
+
+==============================
+Example
+==============================
+
+Section in network information file `</larean/obsinfo/blob/v0.108/obsinfo/_examples/Information_Files/campaign/LEAP_SECOND.INSU-IPGP.network.yaml>`_ . 
+
+.. code-block:: yaml
+
+ - clock_correct_leapsecond:
+                    time: "2016-12-31T23:59:60"
+                    type: "+"
+                    corrected_in_end_sync: True
+
+==================
+Class Navigation
+==================
+
+[[Class ProcessingClockCorrections]] \<\=\=
+
+           
