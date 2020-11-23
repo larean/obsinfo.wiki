@@ -47,8 +47,8 @@ Subclasses
 Relationships
 -----------------------------------------
 
-* Contains one or several [[Stages|Class Stages]]
-* Belongs to an [[Instrument Component|Class Instrument Component]]
+* Contains one or several [[Stages|Class Stage]]
+* Belongs to an [[Instrument Component|Class InstrumentComponent]]
 
 
 ==============================
