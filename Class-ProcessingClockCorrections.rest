@@ -14,7 +14,7 @@ Processing
  YAML / JSON label:
 ---------------------
 
-processing
+processing: clock_corrections
 
 ------------------------------------------
 Corresponding StationXML structure
@@ -47,22 +47,19 @@ Relationships
 * Is composed of [[LeapSecond|Class LeapSecond]]
 * Is composed of [[LinearDrift|Class LeLinearDriftapSecond]]
 
-
-
 ==============================
 Attributes
 ==============================
 
-.. _Filter: https://github.com/larean/obsinfo/wiki/Class-Filter/
-.. _name: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#fir
+.. _linear_drift: 
+.. _leap_second: 
 
 ======================== ================================== ============ ================= ================================== =============================================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**            **Remarks**
 ------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -------------------------------------------------------------
-  name                      string                                N           *None*         e.g. FIR. `name`_                   In StationXML this attribute is at the filter (PZ, Coeff, FIR, etc.) level.
+  linear_drift              `LinearDrift`_                        N           *None*                 *None*                       
 ------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -------------------------------------------------------------
-description               string                                  N           *None*        e.g. FIR. `Description`_             In StationXML this attribute is in the filter (PolesZeros, Coefficients, FIR, etc.) 
-    
+  leap_second               `LeapSecond`_                         N           *None*                 *None*                        
 ======================== ================================== ============ ================= ================================== =============================================================
 
 
@@ -84,33 +81,24 @@ JSON schema
 Example
 ==============================
 
-Network information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/instrumentation/dataloggers/responses/CS5321_FIR3.stage.yaml>`_ . 
+Processing section of network information file `</https://github.com/larean/obsinfo/blob/master/obsinfo/_examples/Information_Files/campaign/BBOBS.INSU-IPGP.network.yaml>`_ . 
 
 .. code-block:: yaml
 
- ---
- format_version: "0.108"
- revision: 
-    date: "2017-11-30"
-    authors: 
-        -   $ref: "../../authors/Wayne_Crawford.author.yaml#author"
+  processing:
+                - clock_corrections:
+                    linear_drift:
+                        time_base: "Seascan MCXO, ~1e-8 nominal drift"
+                        reference: "GPS"
+                        start_sync_instrument: 0
+                        start_sync_reference: "2015-04-23T11:20:00"
+                        end_sync_reference: "2016-05-27T14:00:00.2450"
+                        end_sync_instrument: "22016-05-27T14:00:00"
 
- notes: ["From CS5322_Filter.pdf"]
- stage:
-    decimation_factor : 2
-    gain :         {value: 1, frequency: 0}
-    input_units :  { name : "counts", description: "Digital Counts"}
+[[Class Network]] \<\=\=
 
-    description : "DECIMATION - CS5322 FIR3 (linear phase)" 
-    filter: 
-        $ref: "FIR/CirrusLogic_CS5322_FIR3.filter.yaml#filter"
-    extras:
-        DBIRD_response_type : "THEORETICAL" 
+=\=\> [[Class LinearDrift]]
 
-==================
-Class Navigation
-==================
-
-[[Class ResponseStages]] \<\=\=\> [[Class Filter]]
+=\=\> [[Class LeapSecond]]
 
            
