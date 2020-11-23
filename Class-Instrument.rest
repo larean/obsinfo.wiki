@@ -14,8 +14,8 @@ Instrument
  YAML / JSON label:
 ---------------------
 
-*None*
-   This is a virtual class. It is not reflected in information files. The attributes ``sensor``, ``preamplifier`` and ``datalogger`` are directly under ``channel``
+instrument or *None*
+   Conceptually, the three instrument components should be gathered under an instrument. However, since as shorthand, it is allowed to **omit** the instrument label and list the ``sensor``, ``preamplifier`` and ``datalogger`` components directly under ``channel``.
 
 ------------------------------------------
 Corresponding StationXML structure
