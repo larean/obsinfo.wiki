@@ -69,7 +69,7 @@ Attributes
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- ---------------------------------------------------------------------------------------------
   response_stages               `ResponseStages`_                  N           *None*           `Response`_               
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- ---------------------------------------------------------------------------------------------
-  configuration_default         string                             Y           *None*           *None*                     This is for *obsinfo* functionality only. No corresponding attribute in StationXML. Added to component description.
+  configuration_default         string                             Y           *None*           *None*                     Added as documentation to StationXML description at the component (sensor, etc.) level.
 ======================== ================================== ============ ================= ========================== =============================================================================================
 
 
