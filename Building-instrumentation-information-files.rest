@@ -20,7 +20,7 @@ Then comes the instrumentation section, which has attributes facility, itself a 
 
 The das_channels are real channels in the instrumentation. They all have string labels, which are usually channel numbers. They must be in quotes as they are not keys in the *obsinfo* syntax. They must specify an orientation.
 
-To avoid duplication, a channel_template declares the common elements to all channels. **These can be added to or modified specifying a different configuration**. Configurations are defined at the instrument component level, but are *selected* at the station or instrumentation level. A ``config_selections:`` specifies a configuration for each of the three instrument components in a channel: sensor, optional preamplifier and datalogger. 
+To avoid duplication, a channel_template declares the common elements to all channels. **These can be added to or modified specifying a different configuration**. Configurations are defined at the instrument component level, but are *selected* at the channel level. A ``config_selections:`` specifies a configuration for each of the three instrument components in a channel: sensor, optional preamplifier and datalogger. 
 
 In this example, the channel_template define the three components as corresponding `$ref`` to the corresponding information files; unless overridden, they will be used for each and all channels. It also selects a default configuration for the preamplifier. das_channels introduce different orientations and possibly overrides to the channel_template specified configuration. For example, in channel "3" we override the default preamplifier configuration that was specified in the channel_template config_selections attribute. Channel "4" not only overrides the configuration, but the entire preamplifier and sensor components.
 
@@ -58,6 +58,22 @@ In this example, the channel_template define the three components as correspondi
             orientation_code : "H"
             preamplifier: {$ref: "preamplifiers/LCHEAPO_DPG.preamplifier.yaml#preamplifier"}
             sensor: {$ref: "sensors/SIO_DPG.sensor.yaml#sensor"}
+
+Note: the more formal syntax for channels would be:
+
+.. code-block:: yaml
+
+ channel_template:
+     instrument:
+             datalogger: {$ref: "dataloggers/LC2000.datalogger.yaml#datalogger"}
+             preamplifier:  
+                  {$ref: "preamplifiers/LCHEAPO_BBOBS.preamplifier.yaml#preamplifier"}
+             sensor: {$ref: "sensors/NANOMETRICS_T240_SINGLESIDED.sensor.yaml#sensor"}    
+        
+      config_selections:
+            preamplifier_config: "0.225x"
+
+to conceptually separate instrument components from configuration selections, but as shorthand (and best practice) it is allowed to list the instrument components directly under channel.
 
 [[Next page, Building instrument component files|Building instrument component information files]]
 
