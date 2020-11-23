@@ -19,7 +19,7 @@ ResponseStages
  YAML / JSON label:
 ---------------------
 
-response_stages
+stages
 
 ------------------------------------------
 Corresponding StationXML structure
