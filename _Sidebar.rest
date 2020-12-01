@@ -54,7 +54,7 @@ Tutorial TOC
 ------------
 
 [[Tutorial]]
- * [[Building network information files]]
+ * [[Tutorial - Section III]]
  * [[Building instrumentation information files]]
  * [[Building instrument component information files]]
  * [[Building stage information files]]
