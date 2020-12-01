@@ -1,0 +1,140 @@
+==========================================
+Building a simple network file
+==========================================
+
+Fundamentals of an information file
+_____________________________________
+
+Under the folder which will contain all your information files, create a folder called ``network``. Network information files can be part of or referenced by a campaign information file, but since we are not dealing with campaigns in *obsinfo* we will start with a network file.
+
+Use your favourite text editor to create a network information file. Select as filename something meaningful, for example, single period OBS from INSU-IPGP would be SPOBS.INSU-IPGP. Then add the type of information file, ``network`` and the type of format, ``yaml``:
+
+.. code-block:: yaml
+
+  SPOBS.INSU-IPGP.network-yaml
+
+The file should start with the three dashes; the next line must specify the *obsinfo* version (required to know how to process the file). There are several optional fields which we will omit in this first exercise. It's a good idea, though, to include a revision with a date and an author.
+
+.. code-block:: yaml
+
+ ---
+ format_version: "0.108"
+ revision:
+    authors:
+        first_name: "Wayne"
+        last_name: "Crawford"
+        email: "crawford@ipgp.fr"
+    date: "2017-10-04"
+
+Alternatively, since the author is probably an information that will be repeated several times, this information can be stored in another file. Let's say we create a folder at the same level as ``network`` and  let's create a file ``Wayne_Crawford.author.yaml``. We put the three fields previously under the ``authors`` key in that file, so the file will look like:
+
+. code-block:: yaml
+
+ ---
+ format_version: "0.108"
+ authors:
+     first_name: "Wayne"
+     last_name: "Crawford"
+     email: "crawford@ipgp.fr"
+
+And then we reference the file with a ``$ref`` field in the original network file:
+
+ ---
+ format_version: "0.108"
+ revision:
+    authors:
+        - $ref: '../authors/Wayne_Crawford.author.yaml'
+    date: "2017-10-04"
+
+The effect of this, from the point of view of *obsinfo*, is to insert the contents of the `Wayne_Crawford.author.yaml`` file instead of the ``$ref`` line. Now, observe that if you do this the *totality* of the contents will be inserted. This is undesirable as it will cause a syntax error; the system expects to see the fields ``first_name``, ``last_name`` and ``email``, not the three dashes, the version, etc. The solution to this is using an *anchor*, which will only insert the contents of the field referenced by the anchor. In this case, the anchor should be the field ``authors``, so the final syntax is the following:
+
+ ---
+ format_version: "0.108"
+ revision:
+    authors:
+        - $ref: '../authors/Wayne_Crawford.author.yaml'
+    date: "2017-10-04"
+
+This will be regular practice to avoid repeating information. In fact, it is the heart of the *obsinfo* information file hierarchy.
+
+Network
+________
+
+The next field key starts with the actual information. It's ``network``. You may specify several attributes which are listed in the [[Class Network]], but let's stick to the absolutely fundamentals:
+
+.. code-block:: yaml
+
+ network:
+    facility:
+        reference_name: "INSU-IPGP"
+        full_name: "INSU-IPGP OBS Park"
+    campaign_ref_name: "SPOBS"
+    network_info:
+        code: "4G" #This is either an FDSN provided network code or "XX" if no such code exists.  
+        name: "Short period OBSs" #Use the FDSN name if applicable
+        start_date: "2007-07-01"
+        end_date: "2025-12-31"
+        description: "Short period OBS network example"
+
+For information on how to request a network code or use a temporary code, see this `link <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/network-codes.html>`_ .
+
+This section describes the network itself, with a reference to the campaign name and the description of the facility responsible.
+
+Stations belonging to the network are specified next. This could of course belong to a different file in a ``stations`` folder, but it is a best practice to leave the station information here to avoid excessive clog. 
+
+The following attribute is, therefore, ``stations``. We can specify several in the same format, but in order to keep the example simple we will only specify one. Stations are identified by a four-character code, usually an acronym of the longer description. This code acts like a key, but be careful to surround it by quotes as it is not a part of the syntax. Stations have an optional start date and end date, which may differ from the network's, as they may be deployed at different times. 
+
+The site is described as a text field, and a location code is specified too. More on locations later. 
+
+.. code-block:: yaml
+
+   stations:
+        "LSVW":
+            site: "Lucky Strike Volcano West"
+            start_date: "2015-04-22T12:00:00Z"
+            end_date: "2016-05-28T21:01:00Z"
+            location_code: "00"
+            instrumentations:
+
+                ...
+
+Instrumentations
+__________________
+
+Most importantly, stations must have instrumentations, which are where the actual devices which provide source data, signal processing and data logging are specified. The best practice is to specify these in a separate file, but they must be referenced here to make the link. The way to reference an instrumentation is the following:
+
+.. code-block:: yaml
+
+            instrumentations:
+                -
+                    base:
+                        $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
+                    config_selections:
+                        datalogger_config: "125sps"
+
+Note the lonely dash on a separate line. This works as an enumerator in YAML syntax: if there are several isntrumentations in an list they are separated by dashes. ``base`` is again an attribute that references a different file in a folder called ``instrumentation``. This is, again, best practice, as it will allow the reuse of instrumentations in several stations. The other field, ``config_selections``, which is again at the heart of the *obsinfo* paradigm and will be explained later.
+
+Locations
+___________
+
+Now let's go back to locations. There must be at least one location in the file. This is the position in geographical coordinates of the station, and is usually referred as location "00", which is the location_code of the station. Locations are specified as follows:
+
+.. code-block:: yaml
+
+            locations:
+                "00":
+                    base: {$ref: 'location_bases/SURFACE_DROP.location_base.yaml#location_base'}
+                    position: {lon: -32.32504, lat: 37.29744, elev: -2030}
+
+There is a base, which is again a referenced file in a different folder (as best practice). The folder here is not at the same level of the ``network`` folder, but rather under it. That's the meaning of the way the file is referenced as a *pathname*, which is, on the other hand, regular UNIX (POSIX) syntax (or Windows syntax with slashes instead of backslashes). Slashes are recommended for uniformity, so a file can migrate among different operation systems. Mac uses POSIX syntax, at any rate.
+
+However, there can be several locations. That's the reason we have a ``location_code`` to specify the location corresponding to the station itself. The rest of locations are used for channels, as will be seen shortly. Those channels may have different geographical coordinates, but, more importantly, this is the way in which we can distinguish channels among themselves.
+
+Configuration selections
+_________________________
+
+The other attribute in ``instrumentations`` is called ``config_selections``. If present, it will select one of several possible configurations for the instrument components of a channel (more about this in the [[Next page, Building an instrumentation information file | Building instrumentation information files]]). This attribute can be specified in this network file or in the instrumentation file referred to by ``base``. If both are specified the one in the network file takes precedence.
+
+As usual in *obsinfo* information files, you can add comments as a list of strings and extras, which are key:value pairs that you wish to document but are not taken into account by the *obsinfo* syntax.
+
+[[Next page, Building an instrumentation information file | Building instrumentation information files]]
