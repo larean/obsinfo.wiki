@@ -112,7 +112,7 @@ Most importantly, stations must have instrumentations, which are where the actua
                     config_selections:
                         datalogger_config: "125sps"
 
-Note the lonely dash on a separate line. This works as an enumerator in YAML syntax: if there are several isntrumentations in an list they are separated by dashes. ``base`` is again an attribute that references a different file in a folder called ``instrumentation``. This is, again, best practice, as it will allow the reuse of instrumentations in several stations. The other field, ``config_selections``, which is again at the heart of the *obsinfo* paradigm and will be explained later.
+Note the lonely dash on a separate line. This works as an enumerator in YAML syntax: if there are several isntrumentations in an list they are separated by dashes. ``base`` is again an attribute that references a different file in a folder called ``instrumentation``. This is, again, best practice, as it will allow the reuse of instrumentations in several stations. The other field, ``config_selections``, which is again at the heart of the *obsinfo* paradigm, will be explained later.
 
 Locations
 ___________
@@ -135,6 +135,6 @@ _________________________
 
 The other attribute in ``instrumentations`` is called ``config_selections``. If present, it will select one of several possible configurations for the instrument components of a channel (more about this in the [[Next page, Building an instrumentation information file | Building instrumentation information files]]). This attribute can be specified in this network file or in the instrumentation file referred to by ``base``. If both are specified the one in the network file takes precedence.
 
-As usual in *obsinfo* information files, you can add comments as a list of strings and extras, which are key:value pairs that you wish to document but are not taken into account by the *obsinfo* syntax.
+Configurations are what makes *obsinfo* so flexible. We can specify several different configurations for the same components, and then select them at the instrumentation (or channel) level. This allows components to be regarded almost as virtual descriptions which, when a particular configuration is selected, are instantiated into a specific, actual component. Thus instrumentation files can be authentic libraries with little changes, while the changes of configuration are specified for each station in a network in a specific campaign.
 
 [[Next page, Building an instrumentation information file | Building instrumentation information files]]
