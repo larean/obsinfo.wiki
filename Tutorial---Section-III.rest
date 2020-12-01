@@ -65,7 +65,7 @@ This will be regular practice to avoid repeating information. In fact, it is the
 Network
 ________
 
-The next field key starts with the actual information. It's ``network``. You may specify several attributes which are listed in the [[Class Network]], but let's stick to the absolutely fundamentals:
+The next field key starts with the actual information. It's ``network``. You may specify several attributes which are listed in the [[Class Network]], but let's stick to the absolute fundamentals:
 
 .. code-block:: yaml
 
@@ -73,7 +73,9 @@ The next field key starts with the actual information. It's ``network``. You may
     facility:
         reference_name: "INSU-IPGP"
         full_name: "INSU-IPGP OBS Park"
+    
     campaign_ref_name: "SPOBS"
+    
     network_info:
         code: "4G" #This is either an FDSN provided network code or "XX" if no such code exists.  
         name: "Short period OBSs" #Use the FDSN name if applicable
@@ -83,7 +85,10 @@ The next field key starts with the actual information. It's ``network``. You may
 
 For information on how to request a network code or use a temporary code, see this `link <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/network-codes.html>`_ .
 
-This section describes the network itself, with a reference to the campaign name and the description of the facility responsible.
+This section describes the network itself in ``network_info``. It also adds a reference to the campaign name and the description of the facility (the institution responsible), which has in turn a reference (short) name and a long name.
+
+Stations
+---------------
 
 Stations belonging to the network are specified next. This could of course belong to a different file in a ``stations`` folder, but it is a best practice to leave the station information here to avoid excessive clog. 
 
@@ -133,6 +138,8 @@ Now let's go back to locations. There must be at least one location in the file.
 
 There is a base, which is again a referenced file in a different folder (as best practice). The folder here is not at the same level of the ``network`` folder, but rather under it. That's the meaning of the way the file is referenced as a *pathname*, which is, on the other hand, regular UNIX (POSIX) syntax (or Windows syntax with slashes instead of backslashes). Slashes are recommended for uniformity, so a file can migrate among different operation systems. Mac uses POSIX syntax, at any rate.
 
+Observe the difference between a list and a dictionary. List items are separated by dashes, dictionaries need a key/value pair. Instrumentations is a list. Locations is a dictionary.
+
 However, there can be several locations. That's the reason we have a ``location_code`` to specify the location corresponding to the station itself. The rest of locations are used for channels, as will be seen shortly. Those channels may have different geographical coordinates, but, more importantly, this is the way in which we can distinguish channels among themselves.
 
 Configuration selections
@@ -150,7 +157,7 @@ _____________________
 This is an actual network information file with the above information and some optional fields which have not been described. Note the additions:
 
 1) Addition of a second station
-2) Use of yaml_anchors to avoid repeating information *in the same file*
+2) Use of yaml_anchors to avoid repeating information *in the same file*  
 3) Comments field in ``network_info``
 4) Processing field in ``stations``. For more information on this, see [[Class Processing]]
 
@@ -175,6 +182,7 @@ This is an actual network information file with the above information and some o
     facility:
         reference_name: "INSU-IPGP"
         full_name: "INSU-IPGP OBS Park"
+
     campaign_ref_name: "SPOBS"
 
     network_info:
@@ -230,6 +238,6 @@ This is an actual network information file with the above information and some o
                     end_sync_instrument: "2016-05-28T20:59:01Z"
 
 
-As usual in *obsinfo* information files, you can always add ``comments`` as a list of strings, and ``extras``, which are key:value pairs that you wish to document but are not taken into account by the *obsinfo* syntax.
+In all *obsinfo* information files, you can always add ``comments`` as a list of strings, and ``extras``, which are key:value pairs that you wish to document but are not taken into account by the *obsinfo* syntax.
 
 [[Next page, Building an instrumentation information file | Building instrumentation information files]]
