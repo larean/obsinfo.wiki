@@ -1,5 +1,5 @@
 ======================================================
-Building a simple instrumentation information file
+Building a simple instrumentation file with channels
 ======================================================
 
 As seen in the last section, instrumentation are usually referred to with ``$ref`` from a network / station information file. This is a best practice, but it is not mandatory. It does allow for easier reuse.
