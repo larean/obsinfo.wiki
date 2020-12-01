@@ -28,7 +28,7 @@ The file should start with the three dashes; the next line must specify the *obs
 
 Alternatively, since the author is probably an information that will be repeated several times, this information can be stored in another file. Let's say we create a folder at the same level as ``network`` and  let's create a file ``Wayne_Crawford.author.yaml``. We put the three fields previously under the ``authors`` key in that file, so the file will look like:
 
-. code-block:: yaml
+.. code-block:: yaml
 
  ---
  format_version: "0.108"
@@ -39,6 +39,8 @@ Alternatively, since the author is probably an information that will be repeated
 
 And then we reference the file with a ``$ref`` field in the original network file:
 
+.. code-block:: yaml
+
  ---
  format_version: "0.108"
  revision:
@@ -47,6 +49,9 @@ And then we reference the file with a ``$ref`` field in the original network fil
     date: "2017-10-04"
 
 The effect of this, from the point of view of *obsinfo*, is to insert the contents of the `Wayne_Crawford.author.yaml`` file instead of the ``$ref`` line. Now, observe that if you do this the *totality* of the contents will be inserted. This is undesirable as it will cause a syntax error; the system expects to see the fields ``first_name``, ``last_name`` and ``email``, not the three dashes, the version, etc. The solution to this is using an *anchor*, which will only insert the contents of the field referenced by the anchor. In this case, the anchor should be the field ``authors``, so the final syntax is the following:
+
+.. code-block:: yaml
+
 
  ---
  format_version: "0.108"
