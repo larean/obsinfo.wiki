@@ -240,4 +240,4 @@ This is an actual network information file with the above information and some o
 
 In all *obsinfo* information files, you can always add ``comments`` as a list of strings, and ``extras``, which are key:value pairs that you wish to document but are not taken into account by the *obsinfo* syntax.
 
-[[Next page, Building an instrumentation information file | Building instrumentation information files]]
+[[Next page, Section III - Building a simple instrumentation file | Tutorial - Section III]]
