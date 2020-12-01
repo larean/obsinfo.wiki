@@ -54,8 +54,8 @@ Tutorial TOC
 ------------
 
 [[Tutorial]]
- * [[Tutorial - Section III]]
- * [[Building instrumentation information files]]
+ * [[III - Building network files | Tutorial - Section III]]
+ * [[IV - Building instrumentation files | Tutorial - Section IV]]
  * [[Building instrument component information files]]
  * [[Building stage information files]]
  * [[Building filter information files]]
