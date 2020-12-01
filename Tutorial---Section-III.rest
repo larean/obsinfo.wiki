@@ -142,4 +142,94 @@ The other attribute in ``instrumentations`` is called ``config_selections``. If 
 
 Configurations are what makes *obsinfo* so flexible. We can specify several different configurations for the same components, and then select them at the instrumentation (or channel) level. This allows components to be regarded almost as virtual descriptions which, when a particular configuration is selected, are instantiated into a specific, actual component. Thus instrumentation files can be authentic libraries with little changes, while the changes of configuration are specified for each station in a network in a specific campaign.
 
+Complete example
+_____________________
+
+*You can skip this section in a first reading.*
+
+This is an actual network information file with the above information and some optional fields which have not been described. Note the additions:
+
+1) Addition of a second station
+2) Use of yaml_anchors to avoid repeating information *in the same file*
+3) Comments field in ``network_info``
+4) Processing field in ``stations``. For more information on this, see [[Class Processing]]
+
+.. code-block:: yaml
+
+ ---
+ format_version: "0.108"
+
+ yaml_anchors:
+    obs_clock_correction_linear_defaults: &LINEAR_CLOCK_DEFAULTS
+        time_base: "Seascan MCXO, ~1e-8 nominal drift"
+        reference: "GPS"
+        start_sync_instrument: 0
+
+ revision:
+    authors:
+        - $ref: '../authors/Wayne_Crawford.author.yaml#author'
+    date: "2017-10-04"
+
+ network:
+
+    facility:
+        reference_name: "INSU-IPGP"
+        full_name: "INSU-IPGP OBS Park"
+    campaign_ref_name: "SPOBS"
+
+    network_info:
+        code: "4G" #This is an FSDN provided network code.  
+        name: "Short period OBSs"
+        start_date: "2007-07-01"
+        end_date: "2025-12-31"
+        description: "Short period OBS network example"
+        comments: ["Lucky Strike Volcano, North Mid-Atlantic Ridge"]
+
+   stations:
+        "LSVW":
+            site: "Lucky Strike Volcano West"
+            start_date: "2015-04-22T12:00:00Z"
+            end_date: "2016-05-28T21:01:00Z"
+            location_code: "00"
+            instrumentations:
+                -
+                    base:
+                        $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
+                    config_selections:
+                        datalogger_config: "125sps"
+            locations:
+                "00":
+                    base: {$ref: 'location_bases/SURFACE_DROP.location_base.yaml#location_base'}
+                    position: {lon: -32.32504, lat: 37.29744, elev: -2030}
+            processing:
+                - clock_correction_linear_drift:
+                    <<: *LINEAR_CLOCK_DEFAULTS
+                    start_sync_reference: "2015-04-21T21:06:00Z"
+                    end_sync_reference: "2016-05-28T20:59:00.32Z"
+                    end_sync_instrument: "2016-05-28T20:59:03Z"
+        "LSVE":
+            site: "Lucky Strike Volcano East"
+            start_date: "2015-04-22T12:00:00Z"
+            end_date: "2016-05-28T21:01:00Z"
+            location_code: "00"
+            instrumentations:
+                -
+                    base:
+                        $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
+                    config_selections:
+                        datalogger_config: "125sps"
+            locations:
+                "00":
+                    base: {$ref: 'location_bases/ACOUSTIC_SURVEY.location_base.yaml#location_base'}
+                    position: {lon: -32.02504, lat: 37.25744, elev: -2130}
+            processing:
+                - clock_correct_linear_drift:
+                    <<: *LINEAR_CLOCK_DEFAULTS
+                    start_sync_reference: "2015-04-21T21:06:00Z"
+                    end_sync_reference: "2016-05-28T20:59:00.32Z"
+                    end_sync_instrument: "2016-05-28T20:59:01Z"
+
+
+As usual in *obsinfo* information files, you can always add ``comments`` as a list of strings, and ``extras``, which are key:value pairs that you wish to document but are not taken into account by the *obsinfo* syntax.
+
 [[Next page, Building an instrumentation information file | Building instrumentation information files]]
