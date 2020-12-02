@@ -1,29 +1,4 @@
- ---
- format_version: "<STRING>"
- revision:
-    authors: # Reference to file or fields of an authors file
-    date: # yyyy/mm/dd
-
- [yaml_anchors:]
- [notes:]
-
- network:
-    facility:
-        reference_name: "<STRING>" 
-        [full_name: "<STRING>" ]
-    campaign_ref_name: "<STRING>"
-    network_info:
-        code: "<STRING>"
-        name: "<STRING>"
-        start_date: # yyyy/mm/dd
-        end_date: # yyyy/mm/dd
-        description: "<STRING>"
-        "<LABEL>":
-            site: "<STRING>"
-                -
-                    base: # Reference to file in the form {$ref: '<PATHNAME>'}
-
-.. code-block:: yaml
+.. code-block:: yaml 
 
  ---
  format_version: "<STRING>"
@@ -40,11 +15,11 @@
     equipment:
         type: "<STRING>"
         description: "<STRING>"
-        manufacturer: "<STRING>"
-        vendor: "<STRING>"
-        model: "<STRING>"
-        serial_number: "<STRING>"
-        calibration_date: "
+        [manufacturer: "<STRING>"]
+        [vendor: "<STRING>"]
+        [model: "<STRING>"]
+        [serial_number: "<STRING>"]
+        [calibration_date: #Specify date and time as yyyy-mm-22Thh:mm:ss]        
         
     channel_template:
         datalogger: # Reference to file in the form {$ref: '<PATHNAME>'}
@@ -52,20 +27,22 @@
         sensor: # Reference to file in the form {$ref: '<PATHNAME>'}
 
         config_selections:
-            datalogger: "<STRING>"
-            preamplifier: "<STRING>"
-            sensor: "<STRING>"
+            [datalogger: "<STRING>"]
+            [preamplifier: "<STRING>"]
+            [sensor: "<STRING>"]
 
             
     das_channels:
         "<LABEL>": 
-            orientation_code: "Z"
-            datalogger: # Reference to file in the form {$ref: '<PATHNAME>'}
-            preamplifier: # Reference to file in the form {$ref: '<PATHNAME>'}
-            sensor:# Reference to file in the form {$ref: '<PATHNAME>'}
+            orientation_code: "<STRING>" #FSDN defined
+            [datalogger: # Reference to file in the form {$ref: '<PATHNAME>'}]
+            [preamplifier: # Reference to file in the form {$ref: '<PATHNAME>'}]
+            [sensor:# Reference to file in the form {$ref: '<PATHNAME>'}]
             
-            config_selections:
-               datalogger: "<STRING>"
-               preamplifier: "<STRING>"
-               sensor: #"<STRING>"
+            config_selections:]
+               datalogger: "<STRING>"]
+               preamplifier: "<STRING>"]
+               sensor: #"<STRING>"]
 
+
+ [extras: <KEY> : <VALUE>]
