@@ -1,0 +1,38 @@
+.. code-block:: yaml
+
+---
+format_version: "<STRING>"
+[yaml_anchors:
+revision:
+    authors: # Reference to file or fields of an authors file
+    date: #dd/mm/yy
+network:
+    facility:
+        reference_name: "<STRING>" 
+        [full_name:]
+    campaign_ref_name: "<STRING>"
+    network_info:
+        $ref: "EMSO-MOMAR.network_info.yaml#network_info"
+    stations:
+        "<LABEL>":
+            site: "<STRING>"
+            [start_date:] #Specify date and time as yyyy-mm-22Thh:mm:ss
+            [end_date:] #Specify date and time as yyyy-mm-22Thh:mm:ss
+            location_code: "<STRING>"
+            instrumentations:
+                -
+                    base: # Reference to file in the form {$ref: '<PATHNAME>'}
+                    datalogger_config: "<LABEL>"
+            locations:
+                "<LABEL>":
+                    base: # Reference to file in the form {$ref: '<PATHNAME>'}
+                    position: {lon: <NUM.deg>, lat: <NUM.deg>, elev: <NUM.m>}
+            [processing:
+                - clock_corrections:
+                    linear_drift:
+                        time_base: 
+                        reference: 
+                        start_sync_reference: #Specify date and time as yyyy-mm-22Thh:mm:ss.mmmm
+                        end_sync_reference: "#Specify date and time as yyyy-mm-22Thh:mm:ss.mmmm
+                        end_sync_instrument: #Specify date and time as yyyy-mm-22Thh:mm:ss.mmmm
+        
