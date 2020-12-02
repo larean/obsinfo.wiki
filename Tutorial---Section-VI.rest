@@ -111,4 +111,4 @@ As can be seen, configuration definition labels are flexible and can suit any pu
 
 Next we will see stages and filters in more detail.
 
-[[Next page: Building stage information files| Tutorial - Section VI]]
+[[Next page: Building stage information files| Tutorial - Section VII]]
