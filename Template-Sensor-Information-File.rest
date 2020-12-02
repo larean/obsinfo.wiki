@@ -1,38 +1,65 @@
+code: "<STRING>"
+        name: "<STRING>"
+        start_date: # yyyy/mm/dd
+        end_date: # yyyy/mm/dd
+        description: "<STRING>"
+        [comments: - "<STRING>"]                                                                     
+    stations:
+        "<LABEL>":
+            site: "<STRING>"
+            [start_date:] #Specify date and time as yyyy-mm-22Thh:mm:ss
+            [end_date:] #Specify date and time as yyyy-mm-22Thh:mm:ss
+            location_code: "<STRING>"
+            instrumentations:
+                -
+                    base: # Reference to file in the form {$ref: '<PATHNAME>'}
+                    [config_selections:
+                        [datalogger: "<LABEL>"]
+
+
+
 .. code-block:: yaml
 
  ---
- format_version: "0.108"
+ format_version: "<STRING>"
  revision: 
-    date: "2017-11-30"
+    date: # yyyy/mm/dd
     authors: 
         - {$ref: "../../authors/Wayne_Crawford.author.yaml#author"}
 
  sensor:
     equipment:
-        model: "Trillium T240"
-        type: "Broadband seismometer"
-        description: "Trillium T240 seismometer, single-sided connection"
-        manufacturer: "Nanometrics, Inc"
-        vendor: "Nanometrics, Inc"
+        model: "<STRING>"
+        type: "<STRING>"
+        description: "<STRING>"
+        manufacturer: "<STRING>"
+        vendor: "<STRING>"
         
     seed_codes:
-        band_base: "
-        instrument: "
+        band_base: "<STRING>" # Defined by FSDN 
+        instrument: "<STRING>" # Defined by FSDN 
         orientation:
-            "Z": {azimuth.deg: [0, 0],    dip.deg: [-90, 0]}
-            "1": {azimuth.deg: [0, 180],  dip.deg: [0, 0]}
-            "2": {azimuth.deg: [90, 180], dip.deg: [0, 0]}
+            "<LABEL>": {azimuth.deg: [<NUM>,<NUM>]    dip.deg: [<NUM>, <NUM>]}
 
     response_stages:
-            
-    configuration_default: 
+            - # Reference to file in the form {$ref: '<PATHNAME>'}
+
+    configuration_default: "<LABEL>"
     
     configuration_definitions:
-        "" :
-            equipment:
-              
+        "<LABEL>" :
+            [equipment:
+               [model: "<STRING>"]
+               [type: "<STRING>"]
+               [description: "<STRING>"]
+               [manufacturer: "<STRING>"]
+               [vendor: "<STRING>"] 
+               [serial_number: "<STRING>"]
+               [calibration_date: #Specify date and time as yyyy-mm-22Thh:mm:ss]] 
+
             response_stages:
-              
+                 - # Reference to file in the form {$ref: '<PATHNAME>'}
+               
         
- notes: 
-    - 
+ [notes: 
+    - ]
