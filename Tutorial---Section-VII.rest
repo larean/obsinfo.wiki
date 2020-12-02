@@ -1,0 +1,99 @@
+============================================================
+Building a stage information file with different filters
+============================================================
+
+Conceptually, stages are each of an electronic block diagram "boxes". They are usually implemented as a single printed circuit connected to the instrument bus. An instrument component has an ordered list of stages. Each stage has certain signal treatment characteristics. 
+
+It is important to note that, since stages are chained,
+
+* Output units of stage and input units of the next stage must match.
+* In digital stages, the output sample rate of one stage must match the input sample rate of the next one.
+
+Both conditions are checked by *obsinfo*.
+
+In the current implementation, all stages have one, and exactly one filter associated. This may seem a little strange, as some stages are not properly filters, but rather analog and digital amplifiers (they only increment gain) or ADCs, analog-digital converters. This is idiosyncratic. It seems StationXML does not allow stages that are not some sort of filter. Therefore, as will be seen, these stages are implemented as filters in *obsinfo*.
+
+Let's profit from this to see what a stage with a very simple "filter" in the above sense looks like. This is a stage for a preamplifier. It is analog and only has a gain. with no other processing. We have a specification of input and output units and a gain, composed of a value and a frequency where that gain value is measured. It has an associated "filter" of type ANALOG. All these are required fields. We also have an optional description, which is nonetheless recommended.
+
+.. code-block:: yaml
+
+ ---
+ format_version: "0.108"
+ stage:
+    description : "PREAMPLIFIER: BBOBS 0.225x"
+    input_units : {name: "V", description: "VOLTS"}
+    output_units : {name: "V", description: "VOLTS"}
+    gain : {value : 0.225, frequency: 0}
+    filter :
+        type : "ANALOG"
+    extras:
+        DBIRD_response_type : "THEORETICAL" 
+
+Next we can see another pseudo-filter, an analog to digital converter used as the first stage of a datalogger:
+
+.. code-block:: yaml
+
+ ---
+ format_version: "0.108"
+ revision: 
+    date: "2017-11-30"
+    authors: 
+        -   $ref: "../../authors/Wayne_Crawford.author.yaml#author"
+
+ notes:
+    - "From CS5321-22_F3.pdf"
+    
+ stage:
+    description : "DIGITIZER - CS5321 Delta-Sigma A/D converter" #  optional
+    input_units : { name : "V", description: "Volts"}
+    output_units : { name : "counts", description: "Digital Counts"}
+    input_sample_rate : 256000
+    decimation_factor : 8
+    gain : 
+        frequency: 0
+        value: 1165084 #  counts/V
+    filter:
+        type : "AD_CONVERSION"
+        input_full_scale : 9 #  9 V pp
+        output_full_scale : 10485760 #  4FFFFF@Vref and B00000@-Vref
+    extras:
+        DBIRD_response_type : "THEORETICAL" #  optional
+
+Although it is obvious that the input is analog, we specify an ``input_sample_rate`` in agreement with StationXML specifications. The output rate can easily be obtained from this and the ``decimation_factor`` by division. In the example, the output sample rate will be 32000 sps. For the time being, we will ignore the other fields in ``filter``, which will be discussed in the next section.
+
+Note the use of the ``extras`` and ``notes``attributes, which will be processed as comments in StationXML. Other optional attributes don't appear here to keep the discussion simple but can be readily consulted in the corresponding [[Class Stage]]. However, there are three attributes that should be noticed.
+
+delay, offset and correction attributes
+----------------------------------------
+
+As mentioned in the last section, digital stages can have an ``offset``, which specifies how many pulses are skipped from the beginning of the signal. It also has a ``delay``. If this is not specified but ``offset`` is, ``delay`` is calculated as the division of offset by input sample rate. Otherwise, if both are specified, their specified values are kept untouched.
+
+``correction`` is calculated as mentioned in the past section from the datalogger field delay_correction, so it should *never* be specified by the user.
+
+We see in this example a stage without ``input_sample_rate`` but with ``decimation_rate`` which can be used to decimate any rate in half. This is precisely the stage FIR3 that was used in the previous page as a datalogger stage example. The other thing worth noting is the reference to a filter file (which is a FIR type filter) in the folder FIR
+
+.. code-block:: yaml
+
+ ---
+ format_version: "0.108"
+ revision: 
+    date: "2017-11-30"
+    authors: 
+        -   $ref: "../../authors/Wayne_Crawford.author.yaml#author"
+
+ notes: ["From CS5322_Filter.pdf"]
+
+ stage:
+    decimation_factor : 2
+    gain :         {value: 1, frequency: 0}
+    input_units :  { name : "counts", description: "Digital Counts"}
+    offset: 50
+
+    description : "DECIMATION - CS5322 FIR3 (linear phase)" 
+    filter: 
+        $ref: "FIR/CirrusLogic_CS5322_FIR3.filter.yaml#filter"
+    extras:
+        DBIRD_response_type : "THEORETICAL" 
+
+
+[[Next page, Building a filter information file | Tutorial - Section VIII ]]
