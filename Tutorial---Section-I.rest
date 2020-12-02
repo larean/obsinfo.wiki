@@ -6,7 +6,6 @@ Information files are written in YAML or JSON, mostly YAML. YAML is a markup lan
 
 This is **not** a YAML tutorial. We freely mix required YAML syntax with best practices advocated for *obsinfo* and leave out many aspects of the language. For people wanting to get acquainted with YAML, a number of resources are available, such as `this <https://www.tutorialspoint.com/yaml/index.htm>`_.
 
-This page Again, it is 
 
 Basic YAML syntax
 ---------------------
