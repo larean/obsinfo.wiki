@@ -94,9 +94,4 @@ A FIR filter can be specified by a symmetry and a set of numerator coefficients 
         - 0.00292969
         - 2.44141E-4
 
-==================
-Conclusion
-==================
-
-This finishes our tutorial. For more detailed information please review the [[Class hierarchy|Class Network]] where attributes are described in detail and some optional attributes that were not discussed here for the sake of brevity are explained.
-
+[[Next page: Conclusion | Tutorial Section IX]]
