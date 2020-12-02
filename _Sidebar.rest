@@ -54,6 +54,7 @@ Tutorial TOC
 ------------
 
 [[Tutorial]]
+ * [[II - Information file structure | Tutorial - Section II]]
  * [[III - Building network files | Tutorial - Section III]]
  * [[IV - Building instrumentation files | Tutorial - Section IV]]
  * [[V - Building component files (sensor and preamplifier) | Tutorial - Section V]]
