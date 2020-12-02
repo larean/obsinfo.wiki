@@ -1,0 +1,385 @@
+----------------------------------------------------------
+Building instrument component files with response stages
+----------------------------------------------------------
+
+Sensor, preamplifier and datalogger are all instrument components. While InstrumentComponent is not a key in information files, it is a class in Python used to inherit attributes and methods to all three component classes. All instrument components share the same attributes and sensor and datalogger add one each on their own. Components in an instrument are always understood to come in the same order, and are processed in that order: first the sensor, then possibly a preamplifier, usually analog, and then the datalogger.
+
+What characterizes all components is that they have an ordered list of response stages. While the order of the components themselves is predetermined, the order of the stages *must* be specified. The order of all stages is then determined as sensor stage 1, sensor state 2,..., preamplifier stage 1, preamplifier stage 2,..., datalogger stage 1, datalogger stage 2,...
+
+A simple sensor component
+----------------------------
+
+A sensor is, as it is well-known, any kind of transducer that senses a seismic signal and transduces it to an electrical signal,typically an analog one.
+
+Let's see an example of a sensor component.
+
+.. code-block:: yaml
+
+ ---
+ format_version: "0.108"
+ revision: 
+    date: "2017-11-30"
+    authors: 
+        - {$ref: "../../authors/Wayne_Crawford.author.yaml#author"}
+ sensor:
+    equipment:
+        model: "Trillium T240"
+        type: "Broadband seismometer"
+        description: "Trillium T240 seismometer, single-sided connection"
+        manufacturer: "Nanometrics, Inc"
+        vendor: "Nanometrics, Inc"
+        
+We have an equipment section, just as the instrumentation level, as sensors can have different manufacturers from the rest of the equipment. The description allows to add enough detail so we can identify this sensor. Then we have the seed codes section. Seed codes are coded descriptions of such elements as the band base, the instrument type and the orientation. The codes of the first two follow the FSDN standard, as explained `here <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html>`_ .
+
+.. code-block:: yaml
+
+    seed_codes:
+        band_base: "B"
+        instrument: "H"
+        orientation:
+            "Z": {azimuth.deg: [0, 0],    dip.deg: [-90, 0]}
+            "1": {azimuth.deg: [0, 180],  dip.deg: [0, 0]}
+            "2": {azimuth.deg: [90, 180], dip.deg: [0, 0]}
+
+Seed codes are only present in sensors. No other component has them.
+
+Stages
+-------
+
+Now, let's take a look at the next section, response stages. As is readily seen in the example, ``response_stages`` are a list of stages. Being a list, individual stages have no label or key, which would  make them dictionary items rather than list items. As they are not referenced elsewhere, this simplifies the syntax. In this case, we only include a single stage, as a reference to a stage file, which is the recommended best practice. Stages are found in a stage folder.
+
+.. code-block:: yaml
+
+    response_stages
+         - $ref: "stages/Trillium_T240_SN1-399-singlesided_theoretical.stage.yaml#stage"
+
+Response stages are used in all three components. This ends the presentation of a simple sensor file. But the important part of components, their flexibility, lies ahead.
+
+Configuration definitions
+------------------------------
+
+This is the place where the full power of *obsinfo* manifests itself. The application allows several configuration definitions to coexist in any component file. This means that we can have a virtual sensor or datalogger which can potentially have any number of configurations, so we can form a library of component files. Only when they are added to an instrument (or, if you like to think it that way, to a channel), will one particular configuration be "instantiated" and a real component will be described by the file. This occurs with the field ``configuration_selections`` in the instrumentation file. That value selects one configuration among all the configuration definitions. But we also allow a default configuration, so if no configuration is selected at the channel level, this will be the actual configuration selected. Let's modify our simple sensor file adding configurations:
+
+.. code-block:: yaml
+
+  ---
+  format_version: "0.108"
+  revision: 
+    date: "2017-11-30"
+    authors: 
+        - {$ref: "../../authors/Wayne_Crawford.author.yaml#author"}
+  sensor:
+    equipment:
+        model: "Trillium T240"
+        type: "Broadband seismometer"
+        description: "Trillium T240 seismometer, single-sided connection"
+        manufacturer: "Nanometrics, Inc"
+        vendor: "Nanometrics, Inc"
+        
+    seed_codes:
+        band_base: "B"
+        instrument: "H"
+        orientation:
+            "Z": {azimuth.deg: [0, 0],    dip.deg: [-90, 0]}
+            "1": {azimuth.deg: [0, 180],  dip.deg: [0, 0]}
+            "2": {azimuth.deg: [90, 180], dip.deg: [0, 0]}
+            
+    configuration_default: "SINGLE-SIDED_SN1-399"
+    
+    configuration_definitions:
+        "SINGLE-SIDED_SN1-399" :
+            equipment:
+                description: "negative shorted to ground, serial numbers 1-399"
+            response_stages:
+                -$ref: "responses/Trillium_T240_SN1-399-singlesided_theoretical.stage.yaml#stage"
+        "SINGLE-SIDED_SN400plus" :
+            equipment:
+                description: "negative shorted to ground, serial numbers 400+"
+            response_stages:
+                -$ref: "responses/Trillium_T240_SN400-singlesided_theoretical.stage.yaml#stage"
+
+This file requires a lot of commentary. Let's start with the resulting configuration. Note that we have added two configuration definitions, which are specified as a dictionary (i.e. they have labels, key/value pairs),"SINGLE-SIDED_SN1-399" and "SINGLE-SIDED_SN400plus". This is a real example in which a component has different behaviour depending on its serial number (below or above 400), which calls for two differently configured stages. If no sensor configuration is selected in the instrumentation file, the result would be to use the default configuration, so the file above would be the same as this:
+
+.. code-block:: yaml
+
+ ---
+  format_version: "0.108"
+  revision: 
+    date: "2017-11-30"
+    authors: 
+        - {$ref: "../../authors/Wayne_Crawford.author.yaml#author"}
+
+  sensor:
+    equipment:
+        model: "Trillium T240"
+        type: "Broadband seismometer"
+        description: "Trillium T240 seismometer, single-sided connection negative shorted to ground, serial numbers 1-399"
+        manufacturer: "Nanometrics, Inc"
+        vendor: "Nanometrics, Inc"
+        
+    seed_codes:
+        band_base: "B"
+        instrument: "H"
+        orientation:
+            "Z": {azimuth.deg: [0, 0],    dip.deg: [-90, 0]}
+            "1": {azimuth.deg: [0, 180],  dip.deg: [0, 0]}
+            "2": {azimuth.deg: [90, 180], dip.deg: [0, 0]}
+            
+    response_stages:
+        -$ref: "responses/Trillium_T240_SN1-399-singlesided_theoretical.stage.yaml#stage"
+     
+``response_stages`` is added from the default configuration definition. No surprises here. But look at what happened in ``description``. We didn't override the existing description, we *concatenated* the new one to the old one. This is an exception to the way all other fields behave. The idea is to be more specific about the description according to the configuration. This could possibly be achieved with YAML anchors, but unfortunately YAML does not concatenate strings, so we need to do it this way, with an exception to the general overriding rule. 
+
+Now, if we had selected configuration "SINGLE-SIDED_SN400plus" in the instrumentation file (in the ``config_selections`` section), the result would be:
+
+.. code-block:: yaml
+
+ ---
+  format_version: "0.108"
+  revision: 
+    date: "2017-11-30"
+    authors: 
+        - {$ref: "../../authors/Wayne_Crawford.author.yaml#author"}
+
+  sensor:
+    equipment:
+        model: "Trillium T240"
+        type: "Broadband seismometer"
+        description: "Trillium T240 seismometer, single-sided connection negative shorted to ground, serial numbers 400+"
+        manufacturer: "Nanometrics, Inc"
+        vendor: "Nanometrics, Inc"
+        
+    seed_codes:
+        band_base: "B"
+        instrument: "H"
+        orientation:
+            "Z": {azimuth.deg: [0, 0],    dip.deg: [-90, 0]}
+            "1": {azimuth.deg: [0, 180],  dip.deg: [0, 0]}
+            "2": {azimuth.deg: [90, 180], dip.deg: [0, 0]}
+            
+    response_stages:
+        - $ref: "responses/Trillium_T240_SN400-singlesided_theoretical.stage.yaml#stage"
+
+ 
+At any rate, the philosophy is to have all these configurations added to the component file from the start, so we don't change the file much; but, of course, if needs be, you can add more configurations anytime. 
+
+Notes and extras
+-----------------
+
+This file is complex, so it's a good place to talk about notes and extras. These are optional fields in any information file. In this case, there is information about this sensor that we would like to keep. Namely, note the serial number of the instrument is not specified. This is because we have actually several sensors with different serial numbers, enclosed in spheres. This is actually an "octopus" sensor. How do we convey that information. There are two ways. One is in a list of notes at the end of the file:
+
+.. code-block:: yaml
+
+ notes: 
+    - "INSU-IPGP OBS park sphere sensor pairs are: Sphere01-133, Sphere02-132,"
+    - "Sphere03-134, Sphere04-138, Sphere05-137, Sphere06-830, Sphere07-136,"
+    - "Sphere08-829, Sphere09-826"
+
+This associates serial numbers to the spheres. The other YAML syntax for lists is possible too:
+
+
+.. code-block:: yaml
+
+notes: ["INSU-IPGP OBS park sphere sensor pairs are: Sphere01-133, Sphere02-132,", 
+        "Sphere03-134, Sphere04-138, Sphere05-137, Sphere06-830, Sphere07-136,", 
+        "Sphere08-829, Sphere09-826"]
+
+Or we can use the ``extras`` dictionary. They are equivalent. ``notes`` is a list, ``extras`` is a dictionary.
+
+.. code-block:: yaml
+
+ notes: ["INSU-IPGP OBS park sphere sensor pairs are: Sphere01-133, Sphere02-132,"]
+
+ extras: 
+        "Sphere03": "134", "Sphere04": "138", "Sphere05": "137", "Sphere06": "830", "Sphere07":"136", 
+        "Sphere08": "829", "Sphere09": "826"
+
+Complete example sensor file
+------------------------------
+
+.. code-block:: yaml
+
+  ---
+  format_version: "0.108"
+  revision: 
+    date: "2017-11-30"
+    authors: 
+        - {$ref: "../../authors/Wayne_Crawford.author.yaml#author"}
+  sensor:
+    equipment:
+        model: "Trillium T240"
+        type: "Broadband seismometer"
+        description: "Trillium T240 seismometer, single-sided connection"
+        manufacturer: "Nanometrics, Inc"
+        vendor: "Nanometrics, Inc"
+        
+    seed_codes:
+        band_base: "B"
+        instrument: "H"
+        orientation:
+            "Z": {azimuth.deg: [0, 0],    dip.deg: [-90, 0]}
+            "1": {azimuth.deg: [0, 180],  dip.deg: [0, 0]}
+            "2": {azimuth.deg: [90, 180], dip.deg: [0, 0]}
+            
+    configuration_default: "SINGLE-SIDED_SN1-399"
+    
+    configuration_definitions:
+        "SINGLE-SIDED_SN1-399" :
+            equipment:
+                description: "negative shorted to ground, serial numbers 1-399"
+            response_stages:
+                -$ref: "responses/Trillium_T240_SN1-399-singlesided_theoretical.stage.yaml#stage"
+        "SINGLE-SIDED_SN400plus" :
+            equipment:
+                description: "negative shorted to ground, serial numbers 400+"
+            response_stages:
+                -$ref: "responses/Trillium_T240_SN400-singlesided_theoretical.stage.yaml#stage"
+    
+ notes: 
+    - "INSU-IPGP OBS park sphere sensor pairs are: Sphere01-133, Sphere02-132,"
+    - "Sphere03-134, Sphere04-138, Sphere05-137, Sphere06-830, Sphere07-136,"
+    - "Sphere08-829, Sphere09-826"
+
+
+Preamplifier configuration definitions
+-------------------------------------------
+
+Preamplifiers are, in fact, the simplest components. They only have ``equipment``, ``response_stages``, ``configuration_default`` and ``configuration_definitions``, already explained above. Thus, we limit ourselves to showing an example, noting the the configuration definitions are based on gain, not serial number as in the sensor example before. Remember that labels for configuration definitions are totally arbitrary, so you can make your own choice as to how to characterise the configurations.
+
+.. code-block:: yaml
+
+ ---
+ format_version: "0.108"
+ revision: 
+    date: "2017-11-30"
+    authors: 
+        -   $ref: "../../authors/Wayne_Crawford.author.yaml#author"
+        
+ preamplifier:
+    equipment:
+        model: "BBOBS-GAIN"
+        type: "Analog gain card"
+        description: "INSU BBOBS gain card"
+        manufacturer: "SIO or IPGP"
+        vendor: ~
+        
+    configuration_default: "1x"
+ 
+    configuration_definitions:
+        "0.225x":
+            config_description: "0.225x gain"
+            response_stages:
+                - $ref: "responses/INSU_BBOBS_gain0.225_theoretical.stage.yaml#stage"
+        "1x":
+            config_description: "1x gain"
+            response_stages:
+                - $ref: "responses/INSU_BBOBS_gain1.0_theoretical.stage.yaml#stage"
+
+Datalogger configuration definitions
+---------------------------------------
+
+Dataloggers are the components used to record the data treated by the instrument stages before.
+
+This is a datalogger configuration file with configuration definitions based on sample rate:
+
+.. code-block:: yaml
+
+ ---
+ format_version: "0.108"
+ revision: 
+    date: "2019-12-20"
+    authors: 
+        - $ref: '../../authors/Wayne_Crawford.author.yaml#author'
+ notes: 
+    - "Delay correction is hard-coded to 29 samples in LCHEAPO software"
+    
+ datalogger:
+    equipment:
+        model: "CS5321/22"
+        type: "delta-sigma A/D converter + digital filter"
+        description: "CS5321/22 delta-sigma A/D converter + FIR digital filter"
+        manufacturer: "Cirrus Logic"
+        vendor: "various"
+    configuration_default: "125 sps"
+
+    configuration_definitions:
+        "62.5sps":
+            config_description: "62.5 sps"
+            sample_rate: 62.5
+            delay_correction: 0.464
+            response_stages:
+                - $ref: "responses/CS5321_FIR1.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
+        "125sps":
+            config_description: "125 sps"
+            sample_rate: 125
+            delay_correction: 0.232
+            response_stages:
+                - $ref: "responses/CS5321_FIR1.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
+        "250sps":
+            config_description: "250 sps"
+            sample_rate: 250
+            delay_correction: 0.116
+            response_stages:
+                - $ref: "responses/CS5321_FIR1.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
+        "500sps":
+            config_description: "500 sps"
+            sample_rate: 500
+            delay_correction: 0.058
+            response_stages:
+                - $ref: "responses/CS5321_FIR1.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
+        "1000sps":
+            config_description: "1000 sps"
+            sample_rate: 1000
+            delay_correction: 0.029
+            response_stages:
+                - $ref: "responses/CS5321_FIR1.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+                - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
+
+As can be seen, configuration definitions labels are flexible and can suit any purpose imagined by the user. The best practice is to keep them short, explicit and consistent among different selectable configurations in the same group.
+
+Sensor and datalogger attributes
+---------------------------------------
+
+* ``seed_codes`` in ``sensor`` is an attribute which characterizes a sensor by its FSDN-defined code, as explained `here <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html>`_
+
+* ``delay_correction`` in ``datalogger`` is an attribute to correct the nominal delay in each ``stage`` (see and [[Class Stage]]). The way it works is the following:
+
+  * If it is absent, then the corresponding StationXML ``Correction`` attribute, at the Stage level, will be set to the ``Delay`` value corresponding to the Stage.
+
+  * If it is present then all `Correction`` attribute in Stage are set to zero, except for the last one, which is set to the ``delay_correction``  value. This includes the case where ``delay_correction`` is zero, i.e., when there is no correction at all.
+
+[[Next page, Building a stage information file | Building stage information files]]
