@@ -62,3 +62,6 @@ Tutorial TOC
  * [[VI - Building datalogger files  | Tutorial - Section VI ]]
  * [[VII - Building stage files  | Tutorial - Section VII ]]
  * [[VIII - Building filter files  | Tutorial - Section VIII ]]
+ * [[IX - Conclusion  | Tutorial Section IX ]]
+
+ 
