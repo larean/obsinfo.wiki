@@ -123,4 +123,4 @@ The effect of the anchor is to replace "*LINEAR_CLOCK_DEFAULTS" by its definitio
 
 This allows for code reuse without needing an external file as in ``$ref``.
 
-[[Next page, Building a network information file | Building a network information file]], discusses how to start creating *obsinfo* information files.
+[[Next page, Information File Structure | Tutorial - Section II ]], discusses how to start creating *obsinfo* information files.
