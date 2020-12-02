@@ -1,12 +1,16 @@
+
 .. code-block:: yaml
 
----
-format_version: "<STRING>"
-[yaml_anchors:
-revision:
+ ---
+ format_version: "<STRING>"
+ revision:
     authors: # Reference to file or fields of an authors file
     date: #dd/mm/yy
-network:
+
+ [yaml_anchors:]
+ [notes:]
+
+ network:
     facility:
         reference_name: "<STRING>" 
         [full_name:]
@@ -35,4 +39,6 @@ network:
                         start_sync_reference: #Specify date and time as yyyy-mm-22Thh:mm:ss.mmmm
                         end_sync_reference: "#Specify date and time as yyyy-mm-22Thh:mm:ss.mmmm
                         end_sync_instrument: #Specify date and time as yyyy-mm-22Thh:mm:ss.mmmm
+ 
+ [extras:]
         
