@@ -58,5 +58,5 @@ Tutorial TOC
  * [[IV - Building instrumentation files | Tutorial - Section IV]]
  * [[V - Building component files (sensor and preamplifier) | Tutorial - Section V]]
  * [[VI - Building datalogger files  | Tutorial - Section VI ]]
- * [[VII - Building datalogger files  | Tutorial - Section VII ]]
- * [[VIII - Building datalogger files  | Tutorial - Section VIII ]]
+ * [[VII - Building stage files  | Tutorial - Section VII ]]
+ * [[VIII - Building filter files  | Tutorial - Section VIII ]]
