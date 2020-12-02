@@ -72,9 +72,6 @@ There are 6 main file types:
 |                           | stages                | manufacturer    | calibrations  |
 +---------------------------+-----------------------+-----------------+---------------+
 
-**response_stages** and **filter** files are optional, as the information can be included in *instrument_components*, 
-but are very much recommended to simplify the input of repeated elements in **instrument_components** files.
-
 Only the **campaign** and **network** files are OBS-specific.
 The **instrumentation** files and their subfiles could be replaced by existing
 standards such as RESP files or the NRL (Nominal Response Library), but obsinfo provides 
@@ -91,12 +88,12 @@ It is recommended to arrange the information files in a file hierarchy such as t
 ::
 
 /authors (contains files used in headers of other information files)
-/campaign (includes campaign and network files)
-/instrumentation/sensors
+/network (includes campaign and network files)
+/instrumentation
 /instrumentation/sensors
 /instrumentation/preamplifiers
 /instrumentation/dataloggers
-[instrumentation_componenent]/stages/
+[instrumentation_componenent]/stages
 [instrumentation_componenent]/stages/filters
 
 where [instrumentation_componenent] = sensors, preamplifiers or dataloggers.
