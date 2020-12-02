@@ -88,7 +88,7 @@ It is recommended to arrange the information files in a file hierarchy such as t
 ::
 
 /authors (contains files used in headers of other information files)
-/network (includes campaign and network files)
+/network 
 /instrumentation
 /instrumentation/sensors
 /instrumentation/preamplifiers
@@ -210,7 +210,7 @@ Contains example information files and scripts:
 
 - ``_examples/Information_Files`` contains a complete set of information files
 
-  * ``.../campaigns`` contains **network** and **campaign**  files
+  * ``.../network`` contains **network**  files
 
   * ``.../instrumentation`` contains **instrumentation**,
     **instrument_components**, **response** and **filter** files.
