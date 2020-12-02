@@ -7,12 +7,12 @@ As pointed out in the last section, all stages have an associated filter, even i
 * [[PolesZeros| Class PolesZeros]] - Any kind of digital filter specified by its poles and its zeros. Use this for Laplace transforms and IIR filters.
 
 * [[FIR| Class FIR]] - Finite Input Response digital filter
-* [[Coefficients| Class FCoefficientsR]] - A FIR expressed with coefficients of transfer function
+* [[Coefficients| Class Coefficients]] - A FIR expressed with coefficients of transfer function
 * [[ResponseList| Class ResponseList]] - A digital filter with all responses expressed as frequency, amplitude and phase.
 
 Others are not properly filters:
 
-* [[AD_Conversion| Class ADConversion ]] - Analog to digital conversion stage
+* [[AD_Conversion| Class AD_Conversion ]] - Analog to digital conversion stage
 * [[ANALOG| Class Analog]] - gain only analog stage-
 * [[DIGITAL| Class Digital]]  gain only digital stage
  
