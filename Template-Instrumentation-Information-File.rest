@@ -1,38 +1,71 @@
+ ---
+ format_version: "<STRING>"
+ revision:
+    authors: # Reference to file or fields of an authors file
+    date: # yyyy/mm/dd
+
+ [yaml_anchors:]
+ [notes:]
+
+ network:
+    facility:
+        reference_name: "<STRING>" 
+        [full_name: "<STRING>" ]
+    campaign_ref_name: "<STRING>"
+    network_info:
+        code: "<STRING>"
+        name: "<STRING>"
+        start_date: # yyyy/mm/dd
+        end_date: # yyyy/mm/dd
+        description: "<STRING>"
+        "<LABEL>":
+            site: "<STRING>"
+                -
+                    base: # Reference to file in the form {$ref: '<PATHNAME>'}
+
 .. code-block:: yaml
 
  ---
- format_version: 
- revision: 
-    date: "2019-12-19"
-    authors:
-        - {$ref: "../authors/Wayne_Crawford.author.yaml#author"}
-        - {$ref: "../authors/Romuald_Daniel.author.yaml#author"}
+ format_version: "<STRING>"
+ revision:
+    authors: # Reference to file or fields of an authors file
+    date: # yyyy/mm/dd
+
+ [yaml_anchors:]
+ [notes:]
  
  instrumentation:
-    facility: # 
+    facility: # Reference to file in the form {$ref: '<PATHNAME>'}
+
     equipment:
-        model: "
-        type: "
-        description: " 
-        manufacturer: "
-        vendor: "
+        type: "<STRING>"
+        description: "<STRING>"
+        manufacturer: "<STRING>"
+        vendor: "<STRING>"
+        model: "<STRING>"
+        serial_number: "<STRING>"
+        calibration_date: "
         
     channel_template:
-        datalogger: 
-        preamplifier:  
-        sensor: 
+        datalogger: # Reference to file in the form {$ref: '<PATHNAME>'}
+        preamplifier:  # Reference to file in the form {$ref: '<PATHNAME>'}
+        sensor: # Reference to file in the form {$ref: '<PATHNAME>'}
 
         config_selections:
-            preamplifier: "
+            datalogger: "<STRING>"
+            preamplifier: "<STRING>"
+            sensor: "<STRING>"
+
             
     das_channels:
-        "": 
+        "<LABEL>": 
             orientation_code: "Z"
-            datalogger:
-            preamplifier: 
-            sensor:
-            selections:
-               datalogger:
-               preamplifier: 
-               sensor:
+            datalogger: # Reference to file in the form {$ref: '<PATHNAME>'}
+            preamplifier: # Reference to file in the form {$ref: '<PATHNAME>'}
+            sensor:# Reference to file in the form {$ref: '<PATHNAME>'}
+            
+            config_selections:
+               datalogger: "<STRING>"
+               preamplifier: "<STRING>"
+               sensor: #"<STRING>"
 
