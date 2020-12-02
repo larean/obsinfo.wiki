@@ -1,6 +1,6 @@
-----------------------------------------------------------
-Building instrument component files with response stages
-----------------------------------------------------------
+------------------------------------------------------------------------------------
+Building instrument component files with response stages: sensors and preamplifiers
+------------------------------------------------------------------------------------
 
 Sensor, preamplifier and datalogger are all instrument components. While InstrumentComponent is not a key in information files, it is a class in Python used to inherit attributes and methods to all three component classes. All instrument components share the same attributes and sensor and datalogger add one each on their own. Components in an instrument are always understood to come in the same order, and are processed in that order: first the sensor, then possibly a preamplifier, usually analog, and then the datalogger.
 
@@ -275,111 +275,6 @@ Preamplifiers are, in fact, the simplest components. They only have ``equipment`
             response_stages:
                 - $ref: "responses/INSU_BBOBS_gain1.0_theoretical.stage.yaml#stage"
 
-Datalogger configuration definitions
----------------------------------------
+In the next section we will see how to configure a datalogger information file.
 
-Dataloggers are the components used to record the data treated by the instrument stages before.
-
-This is a datalogger configuration file with configuration definitions based on sample rate:
-
-.. code-block:: yaml
-
- ---
- format_version: "0.108"
- revision: 
-    date: "2019-12-20"
-    authors: 
-        - $ref: '../../authors/Wayne_Crawford.author.yaml#author'
- notes: 
-    - "Delay correction is hard-coded to 29 samples in LCHEAPO software"
-    
- datalogger:
-    equipment:
-        model: "CS5321/22"
-        type: "delta-sigma A/D converter + digital filter"
-        description: "CS5321/22 delta-sigma A/D converter + FIR digital filter"
-        manufacturer: "Cirrus Logic"
-        vendor: "various"
-    configuration_default: "125 sps"
-
-    configuration_definitions:
-        "62.5sps":
-            config_description: "62.5 sps"
-            sample_rate: 62.5
-            delay_correction: 0.464
-            response_stages:
-                - $ref: "responses/CS5321_FIR1.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
-        "125sps":
-            config_description: "125 sps"
-            sample_rate: 125
-            delay_correction: 0.232
-            response_stages:
-                - $ref: "responses/CS5321_FIR1.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
-        "250sps":
-            config_description: "250 sps"
-            sample_rate: 250
-            delay_correction: 0.116
-            response_stages:
-                - $ref: "responses/CS5321_FIR1.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
-        "500sps":
-            config_description: "500 sps"
-            sample_rate: 500
-            delay_correction: 0.058
-            response_stages:
-                - $ref: "responses/CS5321_FIR1.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
-        "1000sps":
-            config_description: "1000 sps"
-            sample_rate: 1000
-            delay_correction: 0.029
-            response_stages:
-                - $ref: "responses/CS5321_FIR1.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
-                - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
-
-As can be seen, configuration definitions labels are flexible and can suit any purpose imagined by the user. The best practice is to keep them short, explicit and consistent among different selectable configurations in the same group.
-
-Sensor and datalogger attributes
----------------------------------------
-
-* ``seed_codes`` in ``sensor`` is an attribute which characterizes a sensor by its FSDN-defined code, as explained `here <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html>`_
-
-* ``delay_correction`` in ``datalogger`` is an attribute to correct the nominal delay in each ``stage`` (see and [[Class Stage]]). The way it works is the following:
-
-  * If it is absent, then the corresponding StationXML ``Correction`` attribute, at the Stage level, will be set to the ``Delay`` value corresponding to the Stage.
-
-  * If it is present then all `Correction`` attribute in Stage are set to zero, except for the last one, which is set to the ``delay_correction``  value. This includes the case where ``delay_correction`` is zero, i.e., when there is no correction at all.
-
-[[Next page, Building a stage information file | Building stage information files]]
+[[Next page, Building a datalogger information file | Tutorial - Section VI ]]
