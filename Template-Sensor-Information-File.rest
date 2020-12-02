@@ -1,13 +1,13 @@
 .. code-block:: yaml
 
----
-format_version: "0.108"
-revision: 
+ ---
+ format_version: "0.108"
+ revision: 
     date: "2017-11-30"
     authors: 
         - {$ref: "../../authors/Wayne_Crawford.author.yaml#author"}
 
-sensor:
+ sensor:
     equipment:
         model: "Trillium T240"
         type: "Broadband seismometer"
@@ -34,5 +34,5 @@ sensor:
             response_stages:
               
         
-notes: 
+ notes: 
     - 
