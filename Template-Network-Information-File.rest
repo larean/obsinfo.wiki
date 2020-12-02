@@ -5,7 +5,7 @@
  format_version: "<STRING>"
  revision:
     authors: # Reference to file or fields of an authors file
-    date: #dd/mm/yy
+    date: # yyyy/mm/dd
 
  [yaml_anchors:]
  [notes:]
@@ -13,10 +13,15 @@
  network:
     facility:
         reference_name: "<STRING>" 
-        [full_name:]
+        [full_name: "<STRING>" ]
     campaign_ref_name: "<STRING>"
     network_info:
-        $ref: "EMSO-MOMAR.network_info.yaml#network_info"
+        code: "<STRING>"
+        name: "<STRING>"
+        start_date: # yyyy/mm/dd
+        end_date: # yyyy/mm/dd
+        description: "<STRING>"
+        [comments: - "<STRING>"]                                                                     
     stations:
         "<LABEL>":
             site: "<STRING>"
@@ -26,19 +31,31 @@
             instrumentations:
                 -
                     base: # Reference to file in the form {$ref: '<PATHNAME>'}
-                    datalogger_config: "<LABEL>"
+                    [config_selections:
+                        [datalogger: "<LABEL>"]
+                        [preamplifier: "<LABEL>"]
+                        [sensor: "<LABEL>"]]
             locations:
                 "<LABEL>":
                     base: # Reference to file in the form {$ref: '<PATHNAME>'}
                     position: {lon: <NUM.deg>, lat: <NUM.deg>, elev: <NUM.m>}
             [processing:
                 - clock_corrections:
-                    linear_drift:
-                        time_base: 
-                        reference: 
+                   [linear_drift:
+                        time_base: "<STRING>"
+                        reference: "<STRING>"
                         start_sync_reference: #Specify date and time as yyyy-mm-22Thh:mm:ss.mmmm
                         end_sync_reference: "#Specify date and time as yyyy-mm-22Thh:mm:ss.mmmm
-                        end_sync_instrument: #Specify date and time as yyyy-mm-22Thh:mm:ss.mmmm
+                        end_sync_instrument: #Specify date and time as yyyy-mm-22Thh:mm:ss.mmmm]
+                   [leap_second: 
+                        time: #Specify date and time as yyyy-mm-22Thh:mm:ss
+                        type :  "+" or "-"
+                        description: "<STRING>"
+                        corrected_in_end_sync: <BOOL> 
+                        corrected_in_data:  <BOOL>
+            [comments: - ]
+            [notes: - ]
+            [extras: <KEY> : <VALUE>]          
  
- [extras:]
+ [extras: <KEY> : <VALUE>]
         
