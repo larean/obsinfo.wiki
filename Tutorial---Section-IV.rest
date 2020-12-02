@@ -252,4 +252,4 @@ This is a real file. The order of the fields may change from the examples above.
 
 
 
-[[Next page, Building instrument component files|Building instrument component information files]]
+[[Next page, Building instrument component files| Tutorial - Section V ]]
