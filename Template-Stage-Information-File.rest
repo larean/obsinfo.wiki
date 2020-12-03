@@ -1,0 +1,23 @@
+.. code-block:: yaml
+
+  ---
+ format_version: "<STRING>"
+ revision:
+    authors: # Reference to file or fields of an authors file
+    date: # yyyy/mm/dd
+
+ [yaml_anchors:]
+ [notes: - ]
+
+ stage:
+    description :  "<STRING>"
+    input_units :  # Reference to file or fields of an authors file
+    output_units : # Reference to file or fields of an authors file
+    gain : 
+       value: <NUM>
+       frequency: <NUM>
+    filter:
+       # Reference to file or fields of an authors file
+    delay: <NUM>    
+
+ [extras: <KEY> : <VALUE>]
