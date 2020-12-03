@@ -33,8 +33,8 @@
                [serial_number: "<STRING>"]
                [calibration_date: #Specify date and time as yyyy-mm-22Thh:mm:ss]] 
 
-            response_stages:
-                 - # Reference to file in the form {$ref: '<PATHNAME>'}
+            [response_stages:
+                 - # Reference to file in the form {$ref: '<PATHNAME>'}]
                
         
  [notes: 
