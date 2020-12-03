@@ -239,7 +239,7 @@ system is in prerelease:
 - MAINTENANCE increments when the code changes or the file structure changes
   in a **backwards-compatible** way
 
-Current version: v0.107
+Current version: v0.108
 
 #####################
 Resources
