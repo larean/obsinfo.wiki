@@ -38,9 +38,6 @@
             [response_stages:
                  - # Reference to file in the form {$ref: '<PATHNAME>'}]
                
-        
- [notes: 
-    - ]
 
  [extras: <KEY> : <VALUE>]
 
