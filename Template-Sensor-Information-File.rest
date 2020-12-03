@@ -20,7 +20,7 @@
     seed_codes:
         band_base: "<STRING>" # Defined by FSDN 
         instrument: "<STRING>" # Defined by FSDN 
-        orientation:
+        orientation: # Can have several orientations
             "<LABEL>": {azimuth.deg: [<NUM>,<NUM>]    dip.deg: [<NUM>, <NUM>]}
 
     response_stages:
@@ -38,6 +38,12 @@
                [vendor: "<STRING>"] 
                [serial_number: "<STRING>"]
                [calibration_date: #Specify date and time as yyyy-mm-22Thh:mm:ss]] 
+
+            [seed_codes:
+               [band_base: "<STRING>"] # Defined by FSDN 
+               [instrument: "<STRING>"] # Defined by FSDN 
+               [orientation:
+                   "<LABEL>": {azimuth.deg: [<NUM>,<NUM>]    dip.deg: [<NUM>, <NUM>]}]]
 
             response_stages:
                  - # Reference to file in the form {$ref: '<PATHNAME>'}
