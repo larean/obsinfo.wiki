@@ -1,6 +1,6 @@
 .. code-block:: yaml
 
-  ---
+ ---
  format_version: "<STRING>"
  revision:
     authors: # Reference to file or fields of an authors file
