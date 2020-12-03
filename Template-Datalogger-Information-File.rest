@@ -1,0 +1,47 @@
+.. code-block:: yaml
+
+ ---
+ format_version: "<STRING>"
+ revision: 
+    date: # yyyy/mm/dd
+    authors: 
+        - {$ref: "../../authors/Wayne_Crawford.author.yaml#author"}
+
+ preamplifier:
+    equipment:
+        type: "<STRING>"
+        description: "<STRING>"
+        [manufacturer: "<STRING>"]
+        [vendor: "<STRING>"]
+        [model: "<STRING>"]
+        [serial_number: "<STRING>"]
+        [calibration_date: #Specify date and time as yyyy-mm-22Thh:mm:ss] 
+        
+    response_stages:
+            - # Reference to file in the form {$ref: '<PATHNAME>'}
+
+    [delay_correction: <NUM>]
+
+    configuration_default: "<LABEL>"
+    
+    configuration_definitions:
+        "<LABEL>" :
+            [equipment:
+               [model: "<STRING>"]
+               [type: "<STRING>"]
+               [description: "<STRING>"]
+               [manufacturer: "<STRING>"]
+               [vendor: "<STRING>"] 
+               [serial_number: "<STRING>"]
+               [calibration_date: #Specify date and time as yyyy-mm-22Thh:mm:ss]] 
+
+            [delay_correction: <NUM>]
+           
+            [response_stages:
+                 - # Reference to file in the form {$ref: '<PATHNAME>'}]
+               
+        
+ [notes: 
+    - ]
+
+ [extras: <KEY> : <VALUE>]
