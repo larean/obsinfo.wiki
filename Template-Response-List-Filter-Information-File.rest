@@ -1,4 +1,4 @@
-. code-block:: yaml
+.. code-block:: yaml
 
  ---
  format_version: "<STRING>"
