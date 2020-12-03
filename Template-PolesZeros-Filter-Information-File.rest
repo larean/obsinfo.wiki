@@ -13,8 +13,8 @@
     type: "PolesZeros"
     transfer_function_type: "LAPLACE (RADIANS/SECOND)" or "LAPLACE (RADIANS/SECOND)" or "Z-TRANSFORM"
     zeros :
-        -   [<NUM>, <NUM>] 
+        -   [<NUM>, <NUM>] # Complex number
     poles :
-        -   [<NUM>, <NUM>]   
+        -   [<NUM>, <NUM>] # Complex number  
 
  [extras: <KEY> : <VALUE>]
