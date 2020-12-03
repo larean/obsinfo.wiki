@@ -7,7 +7,7 @@
     authors: 
         - {$ref: "../../authors/Wayne_Crawford.author.yaml#author"}
 
- preamplifier:
+ datalogger:
     equipment:
         type: "<STRING>"
         description: "<STRING>"
