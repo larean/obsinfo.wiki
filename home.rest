@@ -130,8 +130,8 @@ Examples:
 * ``TI_ADS1281_FIR1.stage.yml`` is a stage with a Texas Instruments FIR filter nested in it, in YAML format. 
 * ``BBOBS.INSU-IPGP.network.json`` is a network of broad-band stations deployed by INSU IPGP, in JSON format.  
 
-There are three resources to look up the exact syntax for each information file. One is the `Tutorial`_ which takes you step by step building a
-typical hierarchy of information files. The different [[Class|Class Networrk]] pages have a complete explanation of all the attributes in the class. Unless otherwise noted, attributes in the file have the same syntax as attributes in the class. The third resource is the formal syntax of the file, which is a JSON schema, which is always referenced in the Class page.
+There are three resources to look up the exact syntax for each information file. One is the [[Tutorial| Tutorial - Section I]] which takes you step by step building a
+typical hierarchy of information files. The different [[Class|Class Network]] pages have a complete explanation of all the attributes in the class. Unless otherwise noted, attributes in the file have the same syntax as attributes in the class. The third resource is the formal syntax of the file, which is a JSON schema, which is always referenced in the Class page.
 
 File Metadata
 =================
@@ -245,9 +245,11 @@ Current version: v0.107
 Resources
 #####################
 
-[[Tutorial]]
+[[Tutorial | Tutorial - Section I]]
 
 [[Class Reference Pages|Class Network]]
+
+[[Information File Templates |File Templates]]
 
 For the YAML specification, see `YAML`_ . For a tutorial, see `YAML Tutorial <https://www.tutorialspoint.com/yaml/index.htm>`_
 
