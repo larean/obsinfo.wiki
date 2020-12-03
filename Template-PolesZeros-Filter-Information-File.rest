@@ -1,0 +1,20 @@
+.. code-block:: yaml
+
+ ---
+ format_version: "<STRING>"
+ revision:
+    authors: # Reference to file or fields of an authors file
+    date: # yyyy/mm/dd
+
+ [yaml_anchors:]
+ [notes: - ]
+
+ filter:
+    type: "PolesZeros"
+    transfer_function_type: "LAPLACE (RADIANS/SECOND)" or "LAPLACE (RADIANS/SECOND)" or "Z-TRANSFORM"
+    zeros :
+        -   [<NUM>, <NUM>] 
+    poles :
+        -   [<NUM>, <NUM>]   
+
+ [extras: <KEY> : <VALUE>]
