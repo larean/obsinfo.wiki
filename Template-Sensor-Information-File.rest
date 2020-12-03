@@ -45,8 +45,8 @@
                [orientation:
                    "<LABEL>": {azimuth.deg: [<NUM>,<NUM>]    dip.deg: [<NUM>, <NUM>]}]]
 
-            response_stages:
-                 - # Reference to file in the form {$ref: '<PATHNAME>'}
+            [response_stages:
+                 - # Reference to file in the form {$ref: '<PATHNAME>'}]
                
         
  [notes: 
