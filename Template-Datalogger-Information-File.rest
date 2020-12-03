@@ -2,10 +2,12 @@
 
  ---
  format_version: "<STRING>"
- revision: 
+ revision:
+    authors: # Reference to file or fields of an authors file
     date: # yyyy/mm/dd
-    authors: 
-        - {$ref: "../../authors/Wayne_Crawford.author.yaml#author"}
+
+ [yaml_anchors:]
+ [notes: - ]
 
  datalogger:
     equipment:
@@ -41,7 +43,4 @@
                  - # Reference to file in the form {$ref: '<PATHNAME>'}]
                
         
- [notes: 
-    - ]
-
  [extras: <KEY> : <VALUE>]
