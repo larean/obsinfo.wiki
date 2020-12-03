@@ -11,7 +11,7 @@
 
  filter:
     type: "PolesZeros"
-    transfer_function_type: "LAPLACE (RADIANS/SECOND)" or "LAPLACE (RADIANS/SECOND)" or "Z-TRANSFORM"
+    transfer_function_type: "LAPLACE (RADIANS/SECOND)" or "LAPLACE (RADIANS/SECOND)" or "DIGITAL (Z-TRANSFORM)"
     zeros :
         -   [<NUM>, <NUM>] # Complex number
     poles :
