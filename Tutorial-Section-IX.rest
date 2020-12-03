@@ -13,6 +13,8 @@ As a summary, remember *obsinfo* strives for reuse and flexibility.
 #. Make extensive use of configuration_definitions to avoid duplicating the same components with little variations
 #. Remember: ``channel_template`` preferrably for complete substitutions of a component or of a default configuration. ``config_selection`` for changing the list of response_stages, filter parameters, equipment fields.
 
+[[File templates]] are available to help you start writing your information files.
+
 
 ==================
 Conclusion
