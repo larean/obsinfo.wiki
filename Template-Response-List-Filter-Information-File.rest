@@ -1,0 +1,16 @@
+. code-block:: yaml
+
+ ---
+ format_version: "<STRING>"
+ revision:
+    authors: # Reference to file or fields of an authors file
+    date: # yyyy/mm/dd
+
+ [yaml_anchors:]
+ [notes: - ]
+
+ filter:
+    type : "ResponseList"
+    elements : [[ <NUM>, <NUM>, <NUM> ], ... ] # Frequency, amplitude. phase 
+
+ [extras: <KEY> : <VALUE>]
