@@ -10,7 +10,8 @@
  [notes: - ]
 
  filter:
-    type: "PolesZeros"
+    type: "PolesZeros"  
+    [offset: <NUM>]
     transfer_function_type: "LAPLACE (RADIANS/SECOND)" or "LAPLACE (HERTZ)" or "DIGITAL (Z-TRANSFORM)"
     zeros :
         -   [<NUM>, <NUM>] # Complex number
