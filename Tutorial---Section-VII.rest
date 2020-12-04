@@ -66,7 +66,9 @@ Note the use of the ``extras`` and ``notes``attributes, which will be processed 
 delay, offset and correction attributes
 ----------------------------------------
 
-As mentioned in the last section, digital stages can have an ``offset``, which specifies how many pulses are skipped from the beginning of the signal. It also has a ``delay``. If this is not specified but ``offset`` is, ``delay`` is calculated as the division of offset by input sample rate. Otherwise, if both are specified, their specified values are kept untouched.
+Digital filters can have an ``offset``, which specifies how many pulses are skipped from the beginning of the signal. This is specified at the filter level. 
+
+At the stage level, we have an attribute called ``delay``. If it is not specified but ``offset`` is in the associated filter, ``delay`` is calculated as the division of offset by input sample rate. Otherwise, if both are specified, their specified values are kept untouched.
 
 ``correction`` is calculated as mentioned in the past section from the datalogger field delay_correction, so it should *never* be specified by the user.
 
