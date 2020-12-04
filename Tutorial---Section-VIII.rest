@@ -18,6 +18,8 @@ Others are not properly filters:
  
 For more details on each one go to their corresponding Class pages. Here are some examples on how to express different filters (for examples of ANALOG and AD_Conversion, see last section).
 
+All filters have a type, which is specified in the list above, and digital ones have an ``offset``, which is the number of pulses to be skipped at the start of the signal input. ``offset`` is used to calculate delay, as explained in the last section.
+
 PolesZeros
 --------------
 
