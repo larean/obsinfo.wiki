@@ -11,6 +11,7 @@
 
  filter:
     type : "AD_CONVERSION"
+    [offset: <NUM>]
     input_full_scale : <NUM> #  = VREFP - VREFN
     output_full_scale : <NUM> 
       
