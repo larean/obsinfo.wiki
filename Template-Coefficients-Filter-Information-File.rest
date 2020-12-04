@@ -11,6 +11,7 @@
 
  filter:
     type: "Coefficients"
+    [offset: <NUM>]
     numerator coefficients:
         - <NUM>
    denominator coefficients:
