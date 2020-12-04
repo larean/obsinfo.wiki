@@ -58,6 +58,7 @@ A PolesZeros digital filter (as defined in the field ``type``) specifies a trans
         - [-5800,          -0]
         - [-4300,        4400]
         - [-4300,       -4400]
+    offset: 0
        
  notes:
     - poles et zeros d'un Trillium T240 no de serie 400+
@@ -81,6 +82,7 @@ A FIR filter can be specified by a symmetry and a set of numerator coefficients 
  filter:
     type: "FIR"
     symmetry: "NONE"
+    offset: 6
     coefficients:
         - 2.44141E-4
         - 0.00292969
