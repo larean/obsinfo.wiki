@@ -11,6 +11,7 @@
 
  filter:
     type: "FIR"
+    [offset: <NUM>]
     symmetry: "EVEN", "ODD" or "NONE"
     coefficients:
         - <NUM>
