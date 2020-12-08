@@ -83,16 +83,17 @@ The next field key starts with the actual information. It's ``network``. You may
         end_date: "2025-12-31"
         description: "Short period OBS network example"
 
-For information on how to request a network code or use a temporary code, see this `link <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/network-codes.html>`_ .
-
 This section describes the network itself in ``network_info``. It also adds a reference to the campaign name and the description of the facility (the institution responsible), which has in turn a reference (short) name and a long name.
+
+If the network has been declared to the FDSN, the information in ``network_info`` should correspond to the values of the FSDN site. For information on how to request a network code or use a temporary code, see this `link <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/network-codes.html>`_ .
+
 
 Stations
 ---------------
 
 Stations belonging to the network are specified next. This could of course belong to a different file in a ``stations`` folder, but it is a best practice to leave the station information here to avoid excessive clog. 
 
-The following attribute is, therefore, ``stations``. We can specify several in the same format, but in order to keep the example simple we will only specify one. Stations are identified by a four-character code, usually an acronym of the longer description. This code acts like a key, but be careful to surround it by quotes as it is not a part of the syntax. Stations have an optional start date and end date, which may differ from the network's, as they may be deployed at different times. 
+The following attribute is, therefore, ``stations``. We can specify several in the same format, but in order to keep the example simple we will only specify one. Stations are identified by a one to five character code, which can be an acronym of the longer description, although the content of the field is completely arbitrary. This code acts like a key, but be careful to surround it by quotes as it is not a part of the syntax. Stations have an optional start date and end date, which may differ from the network's, as they may be deployed at different times. 
 
 The site is described as a text field, and a location code is specified too. More on locations later. 
 
@@ -136,7 +137,7 @@ Now let's go back to locations. There must be at least one location in the file.
                     base: {$ref: 'location_bases/SURFACE_DROP.location_base.yaml#location_base'}
                     position: {lon: -32.32504, lat: 37.29744, elev: -2030}
 
-There is a base, which is again a referenced file in a different folder (as best practice). The folder here is not at the same level of the ``network`` folder, but rather under it. That's the meaning of the way the file is referenced as a *pathname*, which is, on the other hand, regular UNIX (POSIX) syntax (or Windows syntax with slashes instead of backslashes). Slashes are recommended for uniformity, so a file can migrate among different operation systems. Mac uses POSIX syntax, at any rate.
+There is a base, which is again a referenced file in a different folder (as best practice). The syntax shown here will be common to all the file references in *obsinfo* information files. The folder here is not at the same level of the ``network`` folder, but rather under it. That's the meaning of the way the file is referenced as a *pathname*, which is, on the other hand, regular POSIX syntax. Use of slashes (/) instead of Windows backslashes (\) are recommended for uniformity, so a file can be migrated among different operation systems. It should be noted Mac uses POSIX syntax. However, if you use backslashes, *obsinfo* will understand them.
 
 Observe the difference between a list and a dictionary. List items are separated by dashes, dictionaries need a key/value pair. Instrumentations is a list. Locations is a dictionary.
 
@@ -238,6 +239,8 @@ This is an actual network information file with the above information and some o
                     end_sync_instrument: "2016-05-28T20:59:01Z"
 
 
-In all *obsinfo* information files, you can always add ``comments`` as a list of strings, and ``extras``, which are key:value pairs that you wish to document but are not taken into account by the *obsinfo* syntax.
+In all *obsinfo* information files, you can always add ``notes`` as a list of strings. Notes are not reflected in the output StationXML file. They only serve documentation purposes within the information file. On the other hand, ``comments`` can only be added in selected places which correspond to the places in a StationXML file which admit comments. They will be copied into the StationXML output.
+
+You can also add ``extras``, which are key:value pairs that you wish to document but are not taken into account by the *obsinfo* syntax. When possible, they will be added as comments to the output StationXML file.
 
 [[Next page, Section III - Building a simple instrumentation file | Tutorial - Section III]]
