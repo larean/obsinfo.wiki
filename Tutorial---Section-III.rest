@@ -57,7 +57,7 @@ The effect of this, from the point of view of *obsinfo*, is to insert the conten
  format_version: "0.108"
  revision:
     authors:
-        - $ref: '../authors/Wayne_Crawford.author.yaml'
+        - $ref: '../authors/Wayne_Crawford.author.yaml#authors'
     date: "2017-10-04"
 
 This will be regular practice to avoid repeating information. In fact, it is the heart of the *obsinfo* information file hierarchy.
