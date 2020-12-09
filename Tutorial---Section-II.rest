@@ -76,7 +76,7 @@ where
 
  **\<obsinfo file type\>** is one of ``campaign``, ``network``, ``instrumentation``, ``sensor``, ``preamplifier``, ``datalogger``, ``stage``, ``filter``
 
- **\<file format\>** is one of ``yml``, ``yaml`` or ``json``.
+ **\<file format\>** is one of ``yaml`` or ``json``.
 
 
 Examples:
