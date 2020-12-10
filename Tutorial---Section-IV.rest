@@ -58,7 +58,9 @@ However, to avoid duplication, a ``channel_template`` section is used to declare
         "1": {orientation_code: "2"}
         "2": {orientation_code: "1"} 
 
-This code specifies two channels as a dictionary of das_channels. Each channel specifies the ``orientaiton_code`` only. Again, these are real, physical channels. But the ``channel_template`` specifies three instrument components as part of a ``instrument``: ```sensor``, ``preamplifier`` and `datalogger``. The preamplifier is optional. All three files reference a "component" information file in folders under the current one. All fields in the ``channel_template`` are applied to each one of the ``das_channels`` *unless* the DAS channel already has one of those components. In other words, fields in the ``das_channels`` override fields in the ``channel_template``. So this is the same as typing:
+This code specifies two channels as a dictionary of das_channels. Each channel specifies the ``orientaiton_code`` and an ``instrument``. The orientation_code is the third character in the SEED code identification, and thus must follow FDSN standards. 
+
+Again, these are real, physical channels. But the ``channel_template`` specifies three instrument components as part of a ``instrument``: ```sensor``, ``preamplifier`` and `datalogger``. The preamplifier is optional. All three files reference a "component" information file in folders under the current one. All fields in the ``channel_template`` are applied to each one of the ``das_channels`` *unless* the DAS channel already has one of those components. In other words, fields in the ``das_channels`` override fields in the ``channel_template``. So this is the same as typing:
 
 .. code-block:: yaml
 
@@ -90,9 +92,11 @@ Now, if a DAS channel specifies any of the fields in the ``channel_template`` it
 
 
         "4":
+            
             orientation_code : "H"
-            preamplifier: {$ref: "preamplifiers/LCHEAPO_DPG.preamplifier.yaml#preamplifier"}
-            sensor: {$ref: "sensors/SIO_DPG.sensor.yaml#sensor"}
+            instrument:
+                preamplifier: {$ref: "preamplifiers/LCHEAPO_DPG.preamplifier.yaml#preamplifier"}
+                sensor: {$ref: "sensors/SIO_DPG.sensor.yaml#sensor"}
 
 Then, assuming the same ``channel_template`` field as above, the result of channel 4 would be:
 
