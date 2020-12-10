@@ -54,7 +54,7 @@ Attributes
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
  sample_rate                      number                           Y           *None*            *None*    
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
- polarity                 string with values "+" and "-"           Y           *None*            *None*                 "+" = counts increase when the input voltage increases.
+ polarity                 string with values "+" and "-"           Y           *None*            *None*                 "+" = counts increase when the input voltage increase, "-" otherwise.
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
  delay_correction                 number                           N           *None*            *None*                   This is used by *obsinfo* to calculate StationXML correction for each stage. 
                                                                                                                           If None, correction = delay; if not None, correction for each stage is 0 except the last,
@@ -108,6 +108,7 @@ Datalogger information file `<https://github.com/larean/obsinfo/blob/V0.108/obsi
             config_description: "62.5 sps"
             sample_rate: 62.5
             delay_correction: 0.464
+            polarity: "+"
             response_stages:
                 - $ref: "responses/CS5321_FIR1.stage.yaml#stage"
                 - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
