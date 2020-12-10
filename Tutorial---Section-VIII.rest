@@ -98,4 +98,42 @@ A FIR filter can be specified by a symmetry and a set of numerator coefficients 
         - 0.00292969
         - 2.44141E-4
 
+ANALOG and DIGITAL
+-------------------
+
+Analog and digital "filters" are stages that basically amplify the signal, whether analog or digital, with the gain specified, as usual, at the stage level. Analog filters can invert the polarity, so this needs to be specified with a ``polarity`` attribute. 
+
+.. code-block:: yaml
+   
+ ---
+ format_version: "0.108"
+ revision: 
+    date: "2017-11-30"
+    authors: 
+        -   $ref: "../../authors/Wayne_Crawford.author.yaml#author"
+
+ filter:
+    type: "ANALOG"
+    polarity: "-"
+
+
+ANALOG to DIGITAL Converter
+---------------------------
+
+This is another type of pseudo-filter which has the input voltage range and the output voltage range as attributes:
+
+.. code-block:: yaml
+   
+ ---
+ format_version: "0.108"
+ revision: 
+    date: "2017-11-30"
+    authors: 
+        -   $ref: "../../authors/Wayne_Crawford.author.yaml#author"
+
+ filter:
+    type: "AD_CONVERSION"
+    input_full_scale : 9 #  9 V pp
+    output_full_scale : 10485760 #  4FFFFF@Vref and B00000@-Vref
+
 [[Next page: Conclusion | Tutorial Section IX]]
