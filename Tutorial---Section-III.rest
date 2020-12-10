@@ -85,7 +85,7 @@ The next field key starts with the actual information. It's ``network``. You may
 
 This section describes the network itself in ``network_info``. It also adds a reference to the campaign name and the description of the facility (the institution responsible), which has in turn a reference (short) name and a long name.
 
-If the network has been declared to the FDSN, the information in ``network_info`` should correspond to the values of the FSDN site. For information on how to request a network code or use a temporary code, see this `link <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/network-codes.html>`_ .
+If the network has been declared to the FDSN, the information in ``network_info`` should correspond to the values of the FDSN site. For information on how to request a network code or use a temporary code, see this `link <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/network-codes.html>`_ .
 
 
 Stations
@@ -187,7 +187,7 @@ This is an actual network information file with the above information and some o
     campaign_ref_name: "SPOBS"
 
     network_info:
-        code: "4G" #This is an FSDN provided network code.  
+        code: "4G" #This is an FDSN provided network code.  
         name: "Short period OBSs"
         start_date: "2007-07-01"
         end_date: "2025-12-31"
