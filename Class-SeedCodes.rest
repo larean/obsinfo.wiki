@@ -57,13 +57,16 @@ Attributes
 ======================== ================================== ============ ================= ================================== =================================================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**            **Remarks**
 ------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -----------------------------------------------------------------
-band_base                 string with restrictions (1 char)       Y           *None*           *None*                            For a complete explanation of codes, click on `band-code`_      
+band_base                 string with restrictions (1 char)       Y           *None*           *None*                            For a complete explanation of codes, click on `band-code`_  .
+                                                                                                                                 Called band code in the new FDSN nomenclature.    
 ------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -----------------------------------------------------------------
-instrument_code           string with restrictions (1 char)       Y           *None*           *None*                            For a complete explanation of codes, click on `instrument-code`_
+instrument_code           string with restrictions (1 char)       Y           *None*           *None*                            For a complete explanation of codes, click on `instrument-code`_ .
+                                                                                                                                 Called source in the new FDSN nomenclature.
 ------------------------ ---------------------------------- ------------ ----------------- ---------------------------------- -----------------------------------------------------------------
-orientation_code          string with restrictions (1 char)       N           *None*           *None*                            For a complete explanation of codes, click `orientation-code`_    
-                                                                                                                                 See subsection *Geographic orientation subsource codes*
-                                                                                                                                 This code is assigned at the channel level.                   
+orientation_code          string with restrictions (1 char)       N           *None*           *None*                            For a complete explanation of codes, click `orientation-code`_ .   
+                                                                                                                                 See subsection *Geographic orientation subsource codes*.
+                                                                                                                                 This code is assigned at the channel level.
+                                                                                                                                 Called subsource orientation code  in the new FDSN nomenclature.                   
 ======================== ================================== ============ ================= ================================== =================================================================
 
 ==============================
