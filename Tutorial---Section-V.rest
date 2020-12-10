@@ -29,7 +29,7 @@ Let's see an example of a sensor component.
         manufacturer: "Nanometrics, Inc"
         vendor: "Nanometrics, Inc"
         
-We have an equipment section, just as the instrumentation level, as sensors can have different manufacturers from the rest of the equipment. The description allows to add enough detail so we can identify this sensor. Then we have the seed codes section. Seed codes are coded descriptions of such elements as the band base, the instrument type and the orientation. The codes of the first two follow the FSDN standard, as explained `here <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html>`_ .
+We have an equipment section, just as the instrumentation level, as sensors can have different manufacturers from the rest of the equipment. The description allows to add enough detail so we can identify this sensor. Then we have the seed codes section. Seed codes are coded descriptions of such elements as the band base, the instrument type and the orientation. The codes of the first two follow the FDSN standard, as explained `here <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html>`_ .
 
 .. code-block:: yaml
 
