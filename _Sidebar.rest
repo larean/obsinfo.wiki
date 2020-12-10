@@ -5,7 +5,7 @@ Information File Navigation
 
 [[Network|Class Network]]
 
-• [[FSDNNetworkInfo| Class FSDNNetworkInfo]]
+• [[FDSNNetworkInfo| Class FDSNNetworkInfo]]
 
 • [[Location| Class Location]]
 
