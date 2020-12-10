@@ -257,4 +257,4 @@ For the JSON specification, see `JSON`_ . For a tutorial, see `JSON Tutorial <ht
 
 For the JREF notation, see `JREF Notation <https://tools.ietf.org/id/draft-pbryan-zyp-json-ref-03.html>`_
 
-For the StationXML reference, see `FSDN StationXML Reference <http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#>`_
+For the StationXML reference, see `FDSN StationXML Reference <http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#>`_
