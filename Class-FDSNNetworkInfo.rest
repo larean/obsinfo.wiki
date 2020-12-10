@@ -2,7 +2,7 @@
  Description
 ===============
 
-FSDN network contains specifications compatible with the FSDN standards to describe the [[Network|Class Network]]
+FDSN network contains specifications compatible with the FDSN standards to describe the [[Network|Class Network]]
 
 ---------------------
 Python class:
@@ -60,7 +60,7 @@ Attributes
 ======================== ================================== ============ ================= =============================== =============================================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**          **Remarks**
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------- -------------------------------------------------------------
-  code                             string                          Y           *None*             `code`_                     Codes are assigned by FSDN according to this `process`_
+  code                             string                          Y           *None*             `code`_                     Codes are assigned by FDSN according to this `process`_
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------- -------------------------------------------------------------
   name                             string                          Y           *None*            *None*                       Will be added as a `Comment `_                   
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------- -------------------------------------------------------------
@@ -92,7 +92,7 @@ JSON schema
 Example
 ==============================
 
-FSDN Network_info section in network information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/campaign/SPOBS.INSU-IPGP.network.yaml>`_
+FDSN Network_info section in network information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/campaign/SPOBS.INSU-IPGP.network.yaml>`_
 
 .. code-block:: yaml
 
