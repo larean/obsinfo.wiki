@@ -105,10 +105,7 @@ From sensor information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Inf
     seed_codes:
         band_base: "B"
         instrument: "H"
-        orientation:
-            "Z": {azimuth.deg: [0, 0],    dip.deg: [-90, 0]}
-            "1": {azimuth.deg: [0, 180],  dip.deg: [0, 0]}
-            "2": {azimuth.deg: [90, 180], dip.deg: [0, 0]}
+    polarity: "+"    
             
     configuration_default: "SINGLE-SIDED_SN1-399"
     
