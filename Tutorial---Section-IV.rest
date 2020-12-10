@@ -39,7 +39,7 @@ which has attributes facility, itself a ``$ref``, equipment, which details infor
 Channels and channel templates
 -------------------------------
 
-Channels are the most relevant part of the instrumentation. A channel is the ensemble of the three instrument components: sensor, optionally a preamplifier and a datalogger: plus an orientation. This ensemble is called an **Instrument**. Orientation codes are explained `here <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html#source-and-subsource-codes>`_ in the *Geographic orientation subsource codes* section. They are dictated by FSDN standards.
+Channels are the most relevant part of the instrumentation. A channel is the ensemble of the three instrument components: sensor, optionally a preamplifier and a datalogger: plus an orientation. This ensemble is called an **Instrument**. Orientation codes are explained `here <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html#source-and-subsource-codes>`_ in the *Geographic orientation subsource codes* section. They are dictated by FDSN standards.
 
 The ``das_channels`` are the real channels in the instrumentation. They all have string labels, which are usually channel numbers. These must be in quotes as they are not keys in the *obsinfo* syntax. They must specify an orientation.
 
@@ -58,7 +58,7 @@ However, to avoid duplication, a ``channel_template`` section is used to declare
         "1": {orientation_code: "2"}
         "2": {orientation_code: "1"} 
 
-This code specifies two channels as a dictionary of das_channels. Each channel specifies the ``orientaiton_code`` and an ``instrument``. The orientation_code is the third character in the SEED code identification, and thus must follow FDSN standards. 
+This code specifies two channels as a dictionary of das_channels. Each channel specifies the ``orientaiton_code`` and an ``instrument``. The orientation_code will become the third character in the SEED code identification (see [[Seed Codes|Class SeedCodes]], and thus must follow FDSN standards. 
 
 Again, these are real, physical channels. But the ``channel_template`` specifies three instrument components as part of a ``instrument``: ```sensor``, ``preamplifier`` and `datalogger``. The preamplifier is optional. All three files reference a "component" information file in folders under the current one. All fields in the ``channel_template`` are applied to each one of the ``das_channels`` *unless* the DAS channel already has one of those components. In other words, fields in the ``das_channels`` override fields in the ``channel_template``. So this is the same as typing:
 
