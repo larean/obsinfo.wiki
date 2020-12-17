@@ -70,7 +70,7 @@ YAML is case sensitive. In *obsinfo* we only use keys in lower case with words s
 Code reuse
 ------------
 
-The $ref special variable is used in *obsinfo* to allow the inclusion of the content of another file in the current YAML file:
+The $ref special variable, a JSON feature, is used in *obsinfo* to allow the inclusion of the content of another file in the current YAML file:
 
 .. code-block:: yaml 
 
@@ -80,7 +80,17 @@ The $ref special variable is used in *obsinfo* to allow the inclusion of the con
         - $ref: "Wayne_Crawford.author.yaml#author"
 
 In this example, only the part corresponding to the key ``author`` will be included.
-Note that a file can be totally included by omitting the ``#author`` anchor. 
+Note that a file can be totally included by omitting the ``#author`` anchor. $ref references will totally override all other keys at their level. For example, if we had another field at the ``authors`` level:
+
+.. code-block:: yaml 
+
+ revision: 
+    date: "2018-06-01"
+    authors:
+        - $ref: "Alfred_Wegener.author.yaml#author"
+        email: Alfred_Wegenerd@yahoo.de
+
+the email field will disappear in the final result. Contrast this with YAML anchors, to be discussed next.
 
 YAML anchors
 ---------------------
