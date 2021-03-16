@@ -63,8 +63,8 @@ Attributes
   base                          `LocationBase`_                    N           *None*            *None*                  Individual fields of base in Station attribute. See `LocationBase`_ for details.   
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
   position:                           Position                      Y           *None*           *None*           
-    * latitude                          number                      Y           *None*           `Latitude`_                  
-    * longitude                         number                      Y           *None*           `Longitude`_                  
+    * latitude                          number                      Y           *None*           `Latitude`_            Expressed in degrees/min/sec/fractions of sec.
+    * longitude                         number                      Y           *None*           `Longitude`_           Expressed in degrees/min/sec/fractions of sec.
 ======================== ================================== ============ ================= ========================== =============================================================
 
 
