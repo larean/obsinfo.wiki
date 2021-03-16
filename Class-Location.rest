@@ -117,4 +117,4 @@ Class Navigation
 
 [[Class Station]] \<\=\=\> [[Class Instrumentation]]
 
-\=\=\> [[Class Facility]]
+\=\=\> [[Class LocationBase]]
