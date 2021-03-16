@@ -2,7 +2,7 @@
  Description
 ===============
 
-LocationBase specifies parameters specific to a type of location.
+Facility specifies the operator of the network, corresponding to the operator field in StationXML. It is also copied to the operator field in station in StationXML.
 
 ---------------------
 Python class:
@@ -21,7 +21,7 @@ Corresponding StationXML structure
 ------------------------------------------
 
 Operator
- Individual attributes in this calls belong to the Station attributes.
+ Both in Network and Station.
 
 ==============================
 Object Hierarchy
@@ -43,7 +43,7 @@ Subclasses
 Relationships
 -----------------------------------------
 
-* Is part of a [[Location|Class Location]]
+* Is part of a [[Network|Class Network]]
 
 ==============================
 Attributes
@@ -58,9 +58,11 @@ Attributes
 ======================== ================================== ============ ================= =============================== =============================================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**          **Remarks**
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------- -------------------------------------------------------------
-  reference_name                   string                          Y           *None*        Operator. `Agency`_               Operating agency
+  reference_name                   string                          Y           *None*        Operator. `Agency`_               Operating agency abbreviation
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------- -------------------------------------------------------------
-  full_name                        number                          Y           *None*       Operator.Contact. `Name`_          Contact name
+  full_name                        number                          Y           *None*       Operator.Contact. `Name`_          Operating agency full name, used in contact name
+------------------------ ---------------------------------- ------------ ----------------- ------------------------------- -------------------------------------------------------------
+  contact_name                        number                       Y           *None*       Operator.Contact. `Name`_      
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------- -------------------------------------------------------------
   email                            email                           Y           *None*      Operator.Contact. `Email`_ 
 ------------------------ ---------------------------------- ------------ ----------------- ------------------------------- -------------------------------------------------------------
