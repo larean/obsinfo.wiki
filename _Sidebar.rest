@@ -7,13 +7,14 @@ Information File Navigation
 
 • [[FDSNNetworkInfo| Class FDSNNetworkInfo]]
 
-• [[Location| Class Location]]
+  • [[Facility| Class Facility]]
 
-  • [[LocationBase| Class LocationBase]]
 
 • [[Station| Class Station]]
 
-  • [[Facility| Class Facility]]
+  • [[Location| Class Location]]
+
+    • [[LocationBase| Class LocationBase]]
 
   • [[ProcessingClockCorrections| Class ProcessingClockCorrections]]
 
