@@ -2,7 +2,7 @@
  Description
 ===============
 
-FDSN network contains specifications compatible with the FDSN standards to describe the [[Network|Class Network]]
+FDSN network contains specifications compatible with the FDSN standards to describe the [[Network|Class Network]]. This class is not actually implemented as such in the Python code, its attributes are assigned in the __init__() method of the Network class.
 
 ---------------------
 Python class:
