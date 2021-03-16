@@ -15,8 +15,6 @@ Information File Navigation
 
   • [[Facility| Class Facility]]
 
-    • [[FacilityBase| Class FacilityBase]]
-
   • [[ProcessingClockCorrections| Class ProcessingClockCorrections]]
 
     • [[LinearDrift| Class LinearDrift]]
