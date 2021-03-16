@@ -7,7 +7,7 @@ Information File Navigation
 
 • [[FDSNNetworkInfo| Class FDSNNetworkInfo]]
 
-  • [[Facility| Class Facility]]
+• [[Facility| Class Facility]]
 
 
 • [[Station| Class Station]]
