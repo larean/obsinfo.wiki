@@ -51,7 +51,7 @@ Relationships
 Attributes
 ==============================
 
-.. _LocationBase: 
+.. _LocationBase: https://github.com/larean/obsinfo/wiki/Class-LocationBase
 .. _Latitude: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#latitude-required
 .. _Longitude: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#longitude-required
 
@@ -115,6 +115,6 @@ Locations section in network information file `<https://github.com/larean/obsinf
 Class Navigation
 ===================
 
-[[Class Network]] \<\=\=\> [[Class Instrumentation]]
+[[Class Station]] \<\=\=\> [[Class Instrumentation]]
 
 \=\=\> [[Class Facility]]
