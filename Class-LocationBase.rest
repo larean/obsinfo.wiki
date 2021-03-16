@@ -56,8 +56,9 @@ Attributes
 ======================== ================================== ============ ================= ========================== =============================================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**       **Remarks**
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
-  uncertainties            dictionary of {lat: number,             Y           *None*         In latitude/longitude        In meters. As uncertainties.m in YANL / JSON
-                           lon:number, elev: number}
+  uncertainties            dictionary of {lat: number,             Y           *None*       Included in latitude,          In meters. As uncertainties.m in YANL / JSON
+                           lon:number, elev: number}                                        longitude and elevation
+                                                                                            (see Class Location)
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------   
   depth                            number                          Y           *None*            *None*                     In meters. As depth.m in YANL / JSON
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
