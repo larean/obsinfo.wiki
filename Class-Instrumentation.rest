@@ -6,8 +6,6 @@ An OBS instrumentation is an ensemble of [[instruments|Class Instrument]] associ
 
 Channels in the instrumentation all have string labels, which are usually channel numbers. They must specify an orientation. Default chann properties can be specified with a label "*". These properties are common to all channels *unless* overridden by attributes present in specific channels. For example, if a sensor **X**  appears under the label "*" but a sensor **Y**  appears under the label "2" then for channel 2  the selected sensor will be **Y**. If a preamplifier **Z**  is specified under the label "*" and no preamplifier is specified under the label "2", then channel 2 will have preamplifier **Z**. All attributes can be specified under the default label.
 
-config_selections: specifies a configuration for each of the three instrument components in a channel: sensor, optional preamplifier and datalogger.
-
 ---------------------
 Python class:
 ---------------------
