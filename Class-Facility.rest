@@ -102,4 +102,5 @@ Facility section in network information file `<https://github.com/larean/obsinfo
 Class Navigation
 ===================
 
-[[Class Station]] \<\=\=
+[[Class Network]] \<\=\=
+[[Class Instrumentation]] \<\=\=
