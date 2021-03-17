@@ -21,19 +21,21 @@
         [serial_number: "<STRING>"]
         [calibration_dates: - <DATE>...]  #Specify date and time as yyyy-mm-22Thh:mm:ss        
         
-    channel_template:
-        datalogger: # Reference to file in the form {$ref: '<PATHNAME>'}
-        preamplifier:  # Reference to file in the form {$ref: '<PATHNAME>'}
-        sensor: # Reference to file in the form {$ref: '<PATHNAME>'}
-
+        
         config_selections:
             [datalogger: "<STRING>"]
             [preamplifier: "<STRING>"]
             [sensor: "<STRING>"]
 
             
-    das_channels:
-        "<LABEL>": 
+    channels:
+       "*":
+            datalogger: # Reference to file in the form {$ref: '<PATHNAME>'}
+            preamplifier:  # Reference to file in the form {$ref: '<PATHNAME>'}
+            sensor: # Reference to file in the form {$ref: '<PATHNAME>'}
+ 
+
+       "<LABEL>": 
             orientation_code: "<STRING>" #FSDN defined
             [datalogger: # Reference to file in the form {$ref: '<PATHNAME>'}]
             [preamplifier: # Reference to file in the form {$ref: '<PATHNAME>'}]
