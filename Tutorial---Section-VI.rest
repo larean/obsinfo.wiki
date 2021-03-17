@@ -14,10 +14,6 @@ All stages can have nominal delays, but these delays sometimes need to be correc
 
 #. ``delay_correction`` **is** specified in the datalogger information file. Then, the corresponding ``correction`` attribute in each stage for all components is set to zero, *except* for the last stage (which is of course the last datalogger stage), which is set to the ``delay_correction``  value, thus becoming the total correction value.
 
-**polarity**
-
-Most dataloggers counts increase when the input voltage increases, but some decrease counts. This is indicated by the attribute ``polarity``, which is "+" in the former case and "-" in the latter.
-
 Aside from this,  the rest of the attributes have been discussed in the last section.
 
 
@@ -46,9 +42,7 @@ The code below is a real datalogger configuration file. We see that this example
         description: "CS5321/22 delta-sigma A/D converter + FIR digital filter"
         manufacturer: "Cirrus Logic"
         vendor: "various"
-    
-   polarity: "+"
-
+  
     configuration_default: "125 sps"
 
     configuration_definitions:
