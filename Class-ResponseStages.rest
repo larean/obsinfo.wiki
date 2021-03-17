@@ -71,14 +71,17 @@ Calculated Attributes
 These attributes do not exist in the YAML/JSON file. They are or may be calculated programmatically to feed corresponding values in the StationXML file or for other purposes.
 
 .. _Number: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#stage
-.. _Value: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response-instrumentsensitivity-value
+.. _InstrumentSensitivity: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#response-instrumentsensitivity
 
 ======================== ================================== ================= ================================ =======================================================================================================================================================================================================================================
         **Name**                   **Type**                  **Default**      **Equivalent StationXML**          **Remarks**
 ------------------------ ---------------------------------- ----------------- -------------------------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 number                         number                          *None*           Stage. `Number`_                 Calculated depending on position 
 ------------------------ ---------------------------------- ----------------- -------------------------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-sensitivity                   number                          *None*           InstrumentSensitivity. `Value`_   Calculated with obspy.obspy_Sensitivity using gain.frequency of first stage as reference frequency. 
+sensitivity                   number                          *None*           `InstrumentSensitivity`_          Calculated with obspy.obspy_Sensitivity using gain.frequency of first stage as reference frequency 
+                                                                                                                 and then recalculated with frequency out of sensitivity calculation.
+------------------------ ---------------------------------- ----------------- -------------------------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+total_sample_rate             number                          *None*           *None*                            Calculated as sum of stage sample rates in order to validate against declared sample_rate. 
 ======================== ================================== ================= ================================ =======================================================================================================================================================================================================================================
 
 ==============================
