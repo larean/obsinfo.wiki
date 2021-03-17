@@ -4,7 +4,7 @@
 
 An OBS channel is an [[Instrument|Class Instrument]] plus an orientation. An [[Instrumentation|Class Instrumentation] complex consists of one or several channels, each one implementing the signal processing of an instrument.
 
-Actual channels all have string labels, which are usually channel numbers. They must specify an orientation. The particular label "*" is not an actual channel, but a default. If
+Actual channels all have string labels, which are usually channel numbers. They must specify an orientation. Default chann properties can be specified with a label "*". This is not an actual channel. These properties are common to all channels *unless* overridden by attributes present in specific channels. For example, if a sensor **X**  appears under the label "*" but a sensor **Y**  appears under the label "2" then for channel 2  the selected sensor will be **Y**. If a preamplifier **Z**  is specified under the label "*" and no preamplifier is specified under the label "2", then channel 2 will have preamplifier **Z**. All attributes can be specified under the default label.
 
 Configurations are defined at the instrument component level, but are selected at the channel level. A configuration selection attribute specifies a configuration for each of the three instrument components in a channel: sensor, preamplifier and datalogger. They are the attributes sensor_configuration, preamplifier_configuration and datalogger_configuration, respectively.
 
