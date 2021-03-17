@@ -57,7 +57,7 @@ Attributes
 .. _Operator: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#station-operator
 .. _Location: https://github.com/larean/obsinfo/wiki/Class-Location
 .. _Instrumentation: https://github.com/larean/obsinfo/wiki/Class-Instrumentation
-.. _Processing: https://github.com/larean/obsinfo/wiki/Class-Processing
+.. _ProcessingClockCorrections: https://github.com/larean/obsinfo/wiki/Class-ProcessingClockCorrections
 .. _Description: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#station-description
 .. _alternateCode: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#station
 .. _Equipment: https://github.com/larean/obsinfo/wiki/Class-Equipment
@@ -80,7 +80,7 @@ Attributes
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
   instrumentation                `Instrumentation`_                                     Y           *None*            *None*                   This is mostly contained in attribute Channel in StationXML
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
-  processing                      `Processing`_                                         N           *None*            `Description`_                  Will appear appended to Description in StationXML
+  processing                      `ProcessingClockCorrections`_                         N           *None*            `Description`_                  Will appear appended to Description in StationXML
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
   restricted_state        List of values: "open", "closed", "partial", "unknown"        N         "unknown"            *None* 
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
@@ -171,4 +171,4 @@ Class Navigation
 
 \=\=\> [[Class Location]]
 
-\=\=\> [[Class Processing]]
+\=\=\> [[Class ProcessingClockCorrections]]
