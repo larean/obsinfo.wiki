@@ -70,6 +70,7 @@ Attributes
   instrument                           `Instrument`_                   Y           *None*            *None*                                 Attributes of instrument in Channel in StationXML
 ---------------------------- ---------------------------------- ------------ ----------------- ------------------------------------------- --------------------------------------------------------------------------------------------------
   orientation:                          Orientation                    Y           *None*            *None*
+    * orientation_code           List of values: X,Y,Z,1,2,3,H         Y           *None*            Channel. `Azimuth`_                     0.0 ≤ Azimuth < 360.0 in degrees                       
     * azimuth                           number                         Y           *None*            Channel. `Azimuth`_                     0.0 ≤ Azimuth < 360.0 in degrees                       
     * dip                               number                         Y           *None*            Channel. `Dip`_                         -90.0 ≤ Dip ≤ 90.0 in degrees
 ---------------------------- ---------------------------------- ------------ ----------------- ------------------------------------------- --------------------------------------------------------------------------------------------------
