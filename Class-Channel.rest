@@ -122,7 +122,7 @@ Channels part of instrumentation information file `<https://github.com/larean/ob
         "1": {orientation_code: {"2": {azimuth.deg: [90, 0]}}}
         "2": {orientation_code: {"1": {azimuth.deg: [90, 0]}}}
         "3": 
-            orientation_code: {"Z":  {azimuth.deg: [0, 0], dip.deg: [-90, 0]}}
+            orientation_code: "Z"
             preamplifier_configuration: "1x"
         "4":
             orientation_code : {"H": {azimuth.deg: [0,0], dip.deg: [90,0]}}
