@@ -36,9 +36,10 @@ We have an equipment section, just as the instrumentation level, as sensors can 
     seed_codes:
         band_base: "B"
         instrument: "H"
-    polarity: "-"
     
-Seed codes are only present in sensors. No other component has them. Seed codes are based on an FDSN standard and consist of three characters. The first specifies the band_base, the second the instrument type. A third one, orientation, with azimuth and dip, is specified at the channel level. However, the orientation is a characteristic of the sensor and must be specified here. The value of ``polarity`` should be "+" if an upward motion or a pressure increase results in a positive voltage, and "-" otherwise.
+Seed codes are only present in sensors. No other component has them. Seed codes are based on an FDSN standard and consist of three characters. The first specifies the band_base, the second the instrument type. A third one, orientation, with azimuth and dip, is specified at the channel level. However, the orientation is a characteristic of the sensor and must be specified here. 
+
+The value of ``polarity`` should be "+" if an upward motion or a pressure increase results in a positive voltage, and "-" otherwise.
 
 Stages
 -------
@@ -76,10 +77,6 @@ This is the place where the full power of *obsinfo* manifests itself. The applic
     seed_codes:
         band_base: "B"
         instrument: "H"
-        orientation:
-            "Z": {azimuth.deg: [0, 0],    dip.deg: [-90, 0]}
-            "1": {azimuth.deg: [0, 180],  dip.deg: [0, 0]}
-            "2": {azimuth.deg: [90, 180], dip.deg: [0, 0]}
             
     configuration_default: "SINGLE-SIDED_SN1-399"
     
@@ -117,11 +114,7 @@ This file requires a lot of commentary. Let's start with the resulting configura
     seed_codes:
         band_base: "B"
         instrument: "H"
-        orientation:
-            "Z": {azimuth.deg: [0, 0],    dip.deg: [-90, 0]}
-            "1": {azimuth.deg: [0, 180],  dip.deg: [0, 0]}
-            "2": {azimuth.deg: [90, 180], dip.deg: [0, 0]}
-            
+
     response_stages:
         -$ref: "responses/Trillium_T240_SN1-399-singlesided_theoretical.stage.yaml#stage"
      
@@ -149,11 +142,7 @@ Now, if we had selected configuration "SINGLE-SIDED_SN400plus" in the instrument
     seed_codes:
         band_base: "B"
         instrument: "H"
-        orientation:
-            "Z": {azimuth.deg: [0, 0],    dip.deg: [-90, 0]}
-            "1": {azimuth.deg: [0, 180],  dip.deg: [0, 0]}
-            "2": {azimuth.deg: [90, 180], dip.deg: [0, 0]}
-            
+
     response_stages:
         - $ref: "responses/Trillium_T240_SN400-singlesided_theoretical.stage.yaml#stage"
 
@@ -213,11 +202,7 @@ Complete example sensor file
     seed_codes:
         band_base: "B"
         instrument: "H"
-        orientation:
-            "Z": {azimuth.deg: [0, 0],    dip.deg: [-90, 0]}
-            "1": {azimuth.deg: [0, 180],  dip.deg: [0, 0]}
-            "2": {azimuth.deg: [90, 180], dip.deg: [0, 0]}
-            
+       
     configuration_default: "SINGLE-SIDED_SN1-399"
     
     configuration_definitions:
