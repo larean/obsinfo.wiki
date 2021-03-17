@@ -105,19 +105,18 @@ The site is described as a text field, and a location code is specified too. Mor
             start_date: "2015-04-22T12:00:00Z"
             end_date: "2016-05-28T21:01:00Z"
             location_code: "00"
-            instrumentations:
+            instrumentation:
 
                 ...
 
-Instrumentations
+Instrumentation
 __________________
 
-Most importantly, stations must have instrumentations, which are where the actual devices which provide source data, signal processing and data logging are specified. The best practice is to specify these in a separate file, but they must be referenced here to make the link. The way to reference an instrumentation is the following:
+Most importantly, stations must have an instrumentation, which is where the actual devices which provide source data, signal processing and data logging are specified. The best practice is to specify these in a separate file, but they must be referenced here to make the link. The way to reference an instrumentation is the following:
 
 .. code-block:: yaml
 
-            instrumentations:
-                -
+            instrumentation:
                     base:
                         $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
                     config_selections:
@@ -139,14 +138,14 @@ Now let's go back to locations. There must be at least one location in the file.
 
 There is a base, which is again a referenced file in a different folder (as best practice). The syntax shown here will be common to all the file references in *obsinfo* information files. The folder here is not at the same level of the ``network`` folder, but rather under it. That's the meaning of the way the file is referenced as a *pathname*, which is, on the other hand, regular POSIX syntax. Use of slashes (/) instead of Windows backslashes (\) are recommended for uniformity, so a file can be migrated among different operation systems. It should be noted Mac uses POSIX syntax. However, if you use backslashes, *obsinfo* will understand them.
 
-Observe the difference between a list and a dictionary. List items are separated by dashes, dictionaries need a key/value pair. Instrumentations is a list. Locations is a dictionary.
+Observe the difference between a list and a dictionary. List items are separated by dashes, dictionaries need a key/value pair. Authors is a list. Locations is a dictionary.
 
 However, there can be several locations. That's the reason we have a ``location_code`` to specify the location corresponding to the station itself. The rest of locations are used for channels, as will be seen shortly. Those channels may have different geographical coordinates, but, more importantly, this is the way in which we can distinguish channels among themselves.
 
 Configuration selections
 _________________________
 
-The other attribute in ``instrumentations`` is called ``config_selections``. If present, it will select one of several possible configurations for the instrument components of a channel (more about this in the [[Next page, Building an instrumentation information file | Building instrumentation information files]]). This attribute can be specified in this network file or in the instrumentation file referred to by ``base``. If both are specified the one in the network file takes precedence.
+The other attributes in ``instrumentation`` are the configuration selections``. If present, they will select one of several possible configurations for the instrument components of a channel (more about this in the [[Next page, Building an instrumentation information file | Building instrumentation information files]]). These attributes can be specified in this network file or in the instrumentation file referred to by ``base``. If both are specified the one in the network file takes precedence.
 
 Configurations are what makes *obsinfo* so flexible. We can specify several different configurations for the same components, and then select them at the instrumentation (or channel) level. This allows components to be regarded almost as virtual descriptions which, when a particular configuration is selected, are instantiated into a specific, actual component. Thus instrumentation files can be authentic libraries with little changes, while the changes of configuration are specified for each station in a network in a specific campaign.
 
@@ -200,12 +199,10 @@ This is an actual network information file with the above information and some o
             start_date: "2015-04-22T12:00:00Z"
             end_date: "2016-05-28T21:01:00Z"
             location_code: "00"
-            instrumentations:
-                -
+            instrumentation:
                     base:
                         $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
-                    config_selections:
-                        datalogger_config: "125sps"
+                    datalogger_configuration: "125sps"
             locations:
                 "00":
                     base: {$ref: 'location_bases/SURFACE_DROP.location_base.yaml#location_base'}
@@ -221,12 +218,10 @@ This is an actual network information file with the above information and some o
             start_date: "2015-04-22T12:00:00Z"
             end_date: "2016-05-28T21:01:00Z"
             location_code: "00"
-            instrumentations:
-                -
+            instrumentation:
                     base:
                         $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
-                    config_selections:
-                        datalogger_config: "125sps"
+                        datalogger_configuration: "125sps"
             locations:
                 "00":
                     base: {$ref: 'location_bases/ACOUSTIC_SURVEY.location_base.yaml#location_base'}
