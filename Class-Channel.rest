@@ -4,9 +4,9 @@
 
 An OBS channel is an [[Instrument|Class Instrument]] plus an orientation. An [[Instrumentation|Class Instrumentation] complex consists of one or several channels, each one implementing the signal processing of an instrument.
 
-The das_channels are the real channels in the instrumentation. They all have string labels, which are usually channel numbers. They must specify an orientation.
+The channels all have string labels, which are usually channel numbers. They must specify an orientation.
 
-To avoid duplication, a channel_template declares the common elements to all channels. These can be added to or modified specifying a different configuration. Configurations are defined at the instrument component level, but are selected at the channel level. A config_selections: specifies a configuration for each of the three instrument components in a channel: sensor, optional preamplifier and datalogger.
+Configurations are defined at the instrument component level, but are selected at the channel level. A configuration selection attribute specifies a configuration for each of the three instrument components in a channel: sensor, preamplifier and datalogger. They are the attributes sensor_configuration, preamplifier_configuration and datalogger_configuration, respectively.
 
 ---------------------
 Python class:
