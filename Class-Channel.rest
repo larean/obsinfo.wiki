@@ -86,9 +86,6 @@ Attributes
   datalogger_configuration              string                         N            *None*           *None*                                For *obsinfo* use only. This selects one of the configurations defined in the instrument components.              
 ============================ ================================== ============ ================= =========================================== ==================================================================================================
 
-Orientation Codes
---------------------
-
 Orientation codes are a FSDN standard. By convention, if the orientation code is **X**, **Y** or **Z**, these represent the regular coordinates in space following the right-hand rule, within five degrees of the actual directions. So **X** corresponds to an azimuth of 0º and a dip of 0º, **Y** corresponds to an azimuth of 90º and a dip of 0º, and **Z** corresponds to an azimuth of 0º and a dip of -90º (the positive **Z** direction is towards the bottom). However, if **1**, **2** or **3** are specified, these represent three linearly independent directions but not necessarily coincidental with the regular coordinates, so an azimuth and a dip _must_ be specified. The same is true of the **H** (hydrophone) code.
 
 
