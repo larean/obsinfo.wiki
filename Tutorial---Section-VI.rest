@@ -53,7 +53,6 @@ The code below is a real datalogger configuration file. We see that this example
 
     configuration_definitions:
         "62.5sps":
-            config_description: "62.5 sps"
             sample_rate: 62.5
             delay_correction: 0.464
             response_stages:
@@ -68,7 +67,6 @@ The code below is a real datalogger configuration file. We see that this example
                 - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
                 - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
         "125sps":
-            config_description: "125 sps"
             sample_rate: 125
             delay_correction: 0.232
             response_stages:
@@ -82,7 +80,6 @@ The code below is a real datalogger configuration file. We see that this example
                 - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
                 - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
         "250sps":
-            config_description: "250 sps"
             sample_rate: 250
             delay_correction: 0.116
             response_stages:
@@ -95,7 +92,6 @@ The code below is a real datalogger configuration file. We see that this example
                 - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
                 - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
         "500sps":
-            config_description: "500 sps"
             sample_rate: 500
             delay_correction: 0.058
             response_stages:
@@ -107,7 +103,6 @@ The code below is a real datalogger configuration file. We see that this example
                 - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
                 - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
         "1000sps":
-            config_description: "1000 sps"
             sample_rate: 1000
             delay_correction: 0.029
             response_stages:
