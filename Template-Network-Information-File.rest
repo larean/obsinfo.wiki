@@ -14,6 +14,13 @@
     facility:
         reference_name: "<STRING>" 
         [full_name: "<STRING>" ]
+        [contact_name: 
+            first_name: "<STRING>"
+            last_name: "<STRING>"
+        ]
+        [phone_number: <PHONE>]
+        email: <EMAIL>
+        website: [phone_number: <PHONE>]
     campaign_ref_name: "<STRING>"
     network_info:
         code: "<STRING>"
@@ -28,8 +35,7 @@
             [start_date:] #Specify date and time as yyyy-mm-22Thh:mm:ss
             [end_date:] #Specify date and time as yyyy-mm-22Thh:mm:ss
             location_code: "<STRING>"
-            instrumentations:
-                -
+            instrumentation:
                     base: # Reference to file in the form {$ref: '<PATHNAME>'}
                     [config_selections:
                         [datalogger: "<LABEL>"]
