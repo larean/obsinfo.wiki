@@ -18,6 +18,7 @@
        frequency: <NUM>
     filter:
        # Reference to file or fields of an authors file
-    delay: <NUM>    
-
+    [delay: <NUM>]
+    [polarity: "+" OR "-"]
+        
  [extras: <KEY> : <VALUE>]
