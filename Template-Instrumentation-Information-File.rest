@@ -19,7 +19,7 @@
         [vendor: "<STRING>"]
         [model: "<STRING>"]
         [serial_number: "<STRING>"]
-        [calibration_date: #Specify date and time as yyyy-mm-22Thh:mm:ss]        
+        [calibration_dates: - <DATE>...]  #Specify date and time as yyyy-mm-22Thh:mm:ss        
         
     channel_template:
         datalogger: # Reference to file in the form {$ref: '<PATHNAME>'}
