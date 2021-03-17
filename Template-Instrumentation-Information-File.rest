@@ -23,32 +23,27 @@
         
         
         config_selections:
-            [datalogger: "<STRING>"]
-            [preamplifier: "<STRING>"]
-            [sensor: "<STRING>"]
-
+        
             
     channels:
        "*":
             datalogger: # Reference to file in the form {$ref: '<PATHNAME>'}
             preamplifier:  # Reference to file in the form {$ref: '<PATHNAME>'}
             sensor: # Reference to file in the form {$ref: '<PATHNAME>'}
- 
+            [datalogger_configuration: "<STRING>"]
+            [preamplifier_configuration: "<STRING>"]
+            [sensor_configuration: "<STRING>"]
 
        "<LABEL>": 
             orientation_code: "<STRING>" #FSDN defined
             [datalogger: # Reference to file in the form {$ref: '<PATHNAME>'}]
             [preamplifier: # Reference to file in the form {$ref: '<PATHNAME>'}]
             [sensor:# Reference to file in the form {$ref: '<PATHNAME>'}]
-            
-            [config_selections:]
-               datalogger: "<STRING>"]
-               preamplifier: "<STRING>"]
-               sensor: #"<STRING>"]
-    
+            [datalogger_configuration: "<STRING>"]
+            [preamplifier_configuration: "<STRING>"]
+            [sensor_configuration: "<STRING>"]
+
     channel_modificationss:
          "<LABEL>": <All possible attributes under channel, in hierarchical order> 
-
-
 
  [extras: <KEY> : <VALUE>]
