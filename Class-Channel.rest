@@ -18,8 +18,9 @@ Channel
  YAML / JSON label:
 ---------------------
 
-* DAS_channel
-* channel_template
+* channels
+* "*"
+* Particular string labels for each channel
 
 Channels are part of the instrumentation information file.
 
@@ -109,15 +110,15 @@ Channels part of instrumentation information file `<https://github.com/larean/ob
 
 .. code-block:: yaml
 
- channel_template:
-        datalogger: {$ref: "dataloggers/LC2000.datalogger.yaml#datalogger"}
-        preamplifier:  
-            {$ref: "preamplifiers/LCHEAPO_BBOBS.preamplifier.yaml#preamplifier"}
-        sensor: {$ref: "sensors/NANOMETRICS_T240_SINGLESIDED.sensor.yaml#sensor"}    
+    channels:
+        "*":
+            datalogger: {$ref: "dataloggers/LC2000.datalogger.yaml#datalogger"}
+            preamplifier:  
+                {$ref: "preamplifiers/LCHEAPO_BBOBS.preamplifier.yaml#preamplifier"}
+            sensor: {$ref: "sensors/NANOMETRICS_T240_SINGLESIDED.sensor.yaml#sensor"}    
         
-        preamplifier_configuration: "0.225x"
-            
-    das_channels:
+            preamplifier_configuration: "0.225x"
+     
         "1": {orientation_code: {"2": {azimuth.deg: [90, 0]}}}
         "2": {orientation_code: {"1": {azimuth.deg: [90, 0]}}}
         "3": 
