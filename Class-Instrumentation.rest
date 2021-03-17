@@ -4,9 +4,9 @@
 
 An OBS instrumentation is an ensemble of [[instruments|Class Instrument]] associated with specific [[channels|Class Channel]] constitute a physical unity that will be launched and recovered as a unit. While *obsinfo* is concerned only with the signal processing aspects of the instrumentation, an OBS instrumentation also includes the physical parts of the OBS frame, ballast elements, recovery devices, communication and power supply.
 
-The das_channels are the real channels in the instrumentation. They all have string labels, which are usually channel numbers. They must specify an orientation.
+Channels in the instrumentation all have string labels, which are usually channel numbers. They must specify an orientation. Default chann properties can be specified with a label "*". These properties are common to all channels *unless* overridden by attributes present in specific channels. For example, if a sensor **X**  appears under the label "*" but a sensor **Y**  appears under the label "2" then for channel 2  the selected sensor will be **Y**. If a preamplifier **Z**  is specified under the label "*" and no preamplifier is specified under the label "2", then channel 2 will have preamplifier **Z**. All attributes can be specified under the default label.
 
-To avoid duplication, a channel_template declares the common elements to all channels. These can be added to or modified specifying a different configuration. Configurations are defined at the instrument component level, but are selected at the channel level. A config_selections: specifies a configuration for each of the three instrument components in a channel: sensor, optional preamplifier and datalogger.
+config_selections: specifies a configuration for each of the three instrument components in a channel: sensor, optional preamplifier and datalogger.
 
 ---------------------
 Python class:
@@ -62,11 +62,11 @@ Attributes
 ======================== ================================== ============ ================= ============================= =============================================================
         **Name**                   **Type**                 **Required**    **Default**    **Equivalent StationXML**           **Remarks**
 ------------------------ ---------------------------------- ------------ ----------------- ----------------------------- -------------------------------------------------------------
-  das_channel                     Array of `Channel`_              Y           *None*            Channel            
------------------------- ---------------------------------- ------------ ----------------- ----------------------------- -------------------------------------------------------------
-  channel_template                `Channel`_                       Y           *None*            *None*
------------------------- ---------------------------------- ------------ ----------------- ----------------------------- -------------------------------------------------------------
   equipment                       `Equipment`_                     Y           *None*            *None*                    
+------------------------ ---------------------------------- ------------ ----------------- ----------------------------- -------------------------------------------------------------
+  channels                        Array of `Channel`_              Y           *None*            Channel            
+------------------------ ---------------------------------- ------------ ----------------- ----------------------------- -------------------------------------------------------------
+  channel_modifications           Array of `Channel`_              Y           *None*            Channel 
 ======================== ================================== ============ ================= ============================= =============================================================
 
 
