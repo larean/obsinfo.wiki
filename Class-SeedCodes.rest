@@ -66,7 +66,8 @@ instrument_code           string with restrictions (1 char)       Y           *N
 orientation_code          string with restrictions (1 char)       N           *None*           *None*                            For a complete explanation of codes, click `orientation-code`_ .   
                                                                                                                                  See subsection *Geographic orientation subsource codes*.
                                                                                                                                  This code is assigned at the channel level.
-                                                                                                                                 Called subsource orientation code  in the new FDSN nomenclature.                   
+                                                                                                                                 Called subsource orientation code  in the new FDSN nomenclature.
+                                                                                                                                 While part of the seed code, it is assigned at the channel level.                   
 ======================== ================================== ============ ================= ================================== =================================================================
 
 ==============================
