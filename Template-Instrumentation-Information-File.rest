@@ -45,6 +45,10 @@
                datalogger: "<STRING>"]
                preamplifier: "<STRING>"]
                sensor: #"<STRING>"]
+    
+    channel_modificationss:
+         "<LABEL>": <All possible attributes under channel, in hierarchical order> 
+
 
 
  [extras: <KEY> : <VALUE>]
