@@ -37,10 +37,9 @@
             location_code: "<STRING>"
             instrumentation:
                     base: # Reference to file in the form {$ref: '<PATHNAME>'}
-                    [config_selections:
-                        [datalogger: "<LABEL>"]
-                        [preamplifier: "<LABEL>"]
-                        [sensor: "<LABEL>"]]
+                    [datalogger_configuration: "<LABEL>"]
+                    [preamplifier_configuration: "<LABEL>"]
+                    [sensor_configuration: "<LABEL>"]]
             locations:
                 "<LABEL>":
                     base: # Reference to file in the form {$ref: '<PATHNAME>'}
