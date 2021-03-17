@@ -86,11 +86,9 @@ Attributes
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
   comments                        string                                                N           *None*            `Comment`_
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
-  start_date                       date                                                 Y           *None*            `startDate`_             All three instrument components have these dates. They're the same for all the station.
-                                                                                                                                              Not required in StationXML.                                                                
+  start_date                       date                                                 N           *None*            `startDate`_             All three instrument components have these dates. They're the same for all the station.                                                                                                        
 ------------------------ -------------------------------------------------------- ------------- -------------- ----------------------------- ----------------------------------------------------------------------------------------
-  end_date                         date                                                 Y           *None*            `endDate`_               All three instrument components have these dates. They're the same for all the station.
-                                                                                                                                              Not required in StationXML.                                                                    
+  end_date                         date                                                 N           *None*            `endDate`_               All three instrument components have these dates. They're the same for all the station.                                                                    
 ======================== ======================================================== ============= ============== ============================= ========================================================================================
 
 
