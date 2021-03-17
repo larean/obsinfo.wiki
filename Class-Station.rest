@@ -57,7 +57,7 @@ Attributes
 .. _Operator: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#station-operator
 .. _Location: https://github.com/larean/obsinfo/wiki/Class-Location
 .. _Instrumentation: https://github.com/larean/obsinfo/wiki/Class-Instrumentation
-.. _Processing: https://github.com/larean/obsinfo/wiki/Class-Instrumentation
+.. _Processing: https://github.com/larean/obsinfo/wiki/Class-Processing
 .. _Description: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#station-description
 .. _alternateCode: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#station
 .. _Equipment: https://github.com/larean/obsinfo/wiki/Class-Equipment
