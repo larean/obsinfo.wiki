@@ -75,10 +75,13 @@ Attributes
 ---------------------------- ---------------------------------- ------------ ----------------- ------------------------------------------- --------------------------------------------------------------------------------------------------
   location_code                        string                          Y           *None*           `locationCode`_                           See `LocationBase`_ for details of how location codes are used.
 ---------------------------- ---------------------------------- ------------ ----------------- ------------------------------------------- --------------------------------------------------------------------------------------------------
-  sensor_configuration                  string                         N            *None*           `startDate`_                               string---------------------------- ---------------------------------- ------------ ----------------- ------------------------------------------- --------------------------------------------------------------------------------------------------
- preamplifier_configuration              string                         N            *None*             `endDate`_                               string 
+  sensor_configuration                  string                         N            *None*           *None*                                 For *obsinfo* use only. This selects one of the configurations defined in the instrument components.
+      
 ---------------------------- ---------------------------------- ------------ ----------------- ------------------------------------------- --------------------------------------------------------------------------------------------------
-  datalogger_configuration              string                         N            *None*             `endDate`_                               For *obsinfo* use only. This selects one of the configurations defined in the instrument components.              
+ preamplifier_configuration              string                        N            *None*           *None*                                 For *obsinfo* use only. This selects one of the configurations defined in the instrument components.
+                                            
+---------------------------- ---------------------------------- ------------ ----------------- ------------------------------------------- --------------------------------------------------------------------------------------------------
+  datalogger_configuration              string                         N            *None*           *None*                                For *obsinfo* use only. This selects one of the configurations defined in the instrument components.              
 ============================ ================================== ============ ================= =========================================== ==================================================================================================
 
 
