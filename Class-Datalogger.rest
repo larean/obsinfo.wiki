@@ -54,8 +54,6 @@ Attributes
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
  sample_rate                      number                           Y           *None*            *None*    
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
- polarity                 string with values "+" and "-"           Y           *None*            *None*                 "+" = counts increase when the input voltage increase, "-" otherwise.
------------------------- ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
  delay_correction                 number                           N           *None*            *None*                   This is used by *obsinfo* to calculate StationXML correction for each stage. 
                                                                                                                           If None, correction = delay; if not None, correction for each stage is 0 except the last,
                                                                                                                           which is de value of delay_correction.                    
