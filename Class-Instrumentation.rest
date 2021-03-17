@@ -106,12 +106,11 @@ YAML code for instrumentation information file `</larean/obsinfo/blob/V0.108/obs
         description: "LCHEAPO 2000 BBOBS 2012-present" 
         manufacturer: "Scripps Inst. Oceanography - INSU"
         vendor: "Scripps Inst. Oceanography - UNSU"
-        
-    channel_template:
-        
-       ...
             
-    das_channels:
+    channels:
+        "*":           
+              ...
+                
         "1":           
               ...
            
