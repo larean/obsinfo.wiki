@@ -105,8 +105,7 @@ From sensor information file `</larean/obsinfo/blob/V0.108/obsinfo/_examples/Inf
     seed_codes:
         band_base: "B"
         instrument: "H"
-    polarity: "+"    
-            
+
     configuration_default: "SINGLE-SIDED_SN1-399"
     
     configuration_definitions:
