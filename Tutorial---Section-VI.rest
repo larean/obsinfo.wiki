@@ -4,7 +4,7 @@ Building a datalogger information file
 
 Dataloggers are the components used to record the data treated by the instrument stages before. Their configuration files might get quite complex due to the number of necessary stages.
 
-Dataloggers have the same common fields of any other instrument component, with two extra fields: ``delay_correction`` and ``polarity``. 
+Dataloggers have the same common fields of any other instrument component, with two extra fields: ``delay_correction`` and ``sample_rate`, which is the overall sample rate of the complete instrument`. 
 
 **delay_correction**
 
