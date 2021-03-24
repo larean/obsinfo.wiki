@@ -51,6 +51,8 @@ Attributes
 
 *None*
 
+*For the rest of attributes, see superclass [[InstrumentComponents| Class InstrumentComponents]]*
+
 ==============================
 Methods
 ==============================
