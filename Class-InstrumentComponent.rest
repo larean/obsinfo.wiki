@@ -73,9 +73,9 @@ Attributes
 ---------------------------- ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------------------------------------------------------------------------------------------
   response_stages               `ResponseStages`_                  N           *None*           `Response`_               
 ---------------------------- ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------------------------------------------------------------------------------------------
-  configuration_default         string                             Y           *None*           *None*                     This is for *obsinfo* functionality only, if configuration is not specified at the instrumentation level
+  configuration_default         string                             N           *None*           *None*                     This is for *obsinfo* functionality only, if configuration is not specified at the instrumentation level
 ---------------------------- ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------------------------------------------------------------------------------------------
-configuration_definitions     Stage and filter attributes          Y           *None*           *None*                     A dictionary of stage and filter attributes to override the default configuration. A particular configuration definition may be selected at the instrumentation level 
+configuration_definitions     Stage and filter attributes          N           *None*           *None*                     A dictionary of stage and filter attributes to override the default configuration. A particular configuration definition may be selected at the instrumentation level 
 ============================ ================================== ============ ================= ========================== =================================================================================================================================================
 
 ==============================
