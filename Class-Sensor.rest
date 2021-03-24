@@ -64,7 +64,7 @@ Attributes
                                                                                                                             voltage, and "-" otherwise.
 ======================== ================================== ============ ================= =============================== =======================================================================
 
-*For the rest of attributes, see superclass [[InstrumentComponents| Class InstrumentComponents]]*
+*For the rest of attributes, see superclass [[InstrumentComponent| Class InstrumentComponent]]*
 
 ==============================
 Methods
