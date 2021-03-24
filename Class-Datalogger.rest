@@ -59,6 +59,7 @@ Attributes
                                                                                                                           which is de value of delay_correction.                    
 ======================== ================================== ============ ================= ========================== =============================================================
 
+*For the rest of attributes, see superclass [[InstrumentComponent| Class InstrumentComponent]]*
 
 ==============================
 Methods
