@@ -36,15 +36,15 @@ The following link provides complete information on how to install Python in sev
 
 https://realpython.com/installing-python/#how-to-check-your-python-version-on-linux
 
-The official installation guide for UNIX is here:
+The official installation guide for **UNIX** is here:
 
 https://docs.python.org/3/using/unix.html
 
-For Windows:
+**Windows**:
 
 https://docs.python.org/3/using/windows.html
 
-For MacOS:
+**MacOS**:
 
 https://docs.python.org/3/using/mac.html
 
@@ -90,13 +90,13 @@ Git installation
 
 If you wish to install ``obsinfo`` using ``git``, you have to install it first.
 
-In Linus:
+**Linux**:
 
 .. code-block::
 
   $ sudo apt-get install git
 
-In Windows, download from this site:
+In **Windows**, download from this site:
 
 .. code-block::
 
@@ -105,6 +105,8 @@ In Windows, download from this site:
 ================================
 Obsinfo installation and setup
 ================================
+
+**Linux**:
 
 To install obsinfo, select a directory in your computer where obsinfo will be installed and, from that directory, type the following:
 
@@ -130,12 +132,9 @@ For zip:
 
   $ mkdir obsinfo
 
-  $ zip xvf <directory>/obsinfo_v0_108.zip
+  $ unzip <directory>/obsinfo_v0_108.zip
 
-For Windows or MacOS use the relevant applications to unzip files
-
-
-
+For **Windows** or **MacOS** use the relevant applications to create the folder obsinfo and unzip files
 
 ======================================
 Description of obsinfo file structure
