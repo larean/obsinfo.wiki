@@ -1,5 +1,7 @@
 This document instructs how to install and get ``obsinfo`` running with a Python interpreter. Stand-alone distributions are projected but not currently available.
 
+The main executable in ``obsinfo`` is called makeStationXML.
+
 ==============
 Prerequisites
 ==============
@@ -103,27 +105,27 @@ In **Windows**, download from this site:
  https://git-scm.com/download/win 
 
 ================================
-Obsinfo installation and setup
+Obsinfo installation
 ================================
 
 **Linux**:
 
-To install obsinfo, select a directory in your computer where obsinfo will be installed and, from that directory, type the following:
+To install obsinfo, select a directory in your computer, which we will call $OBSINFO_HOME, where obsinfo will be installed and, from that directory, type the following:
 
 .. code-block::
 
   $ mkdir obsinfo
-
+  $ cd obsinfo
   $ git clone https://gitlab.com/resif/obsinfo/-/tree/v0.108/obsinfo
 
-You can also download zip or tar files without git. In your browser go to https://gitlab.com/resif/obsinfo/-/tree/v0.108/obsinfo. If you want to download the tar file (preferred for Linux and other UNIX distributions), click on ``obsinfo_v0_108``. If you want to download the zip file (preferred for Windoes and MaOS) click on ``obsinfo_v0_108.zip``. 
+You can also download zip or tar files without git. In your browser go to https://gitlab.com/resif/obsinfo/-/tree/v0.108/obsinfo. If you want to download the tar file (preferred for Linux and other UNIX distributions), click on ``obsinfo_v0_108``. If you want to download the zip file (preferred for Windows and MaOS) click on ``obsinfo_v0_108.zip``. 
 
 For tar:
 
 .. code-block::
 
   $ mkdir obsinfo
-
+  $ cd obsinfo
   $ tar xvf <directory>/obsinfo_v0_108.tar
 
 For zip:
@@ -131,7 +133,7 @@ For zip:
 .. code-block::
 
   $ mkdir obsinfo
-
+  $ cd obsinfo
   $ unzip <directory>/obsinfo_v0_108.zip
 
 For **Windows** or **MacOS** use the relevant applications to create the folder obsinfo and unzip files
@@ -155,4 +157,38 @@ Description of obsinfo file structure
 +-----------------+---------------------------+
 | obsMetadata     | Python code               |
 +-----------------+---------------------------+
- 
+
+================================
+Obsinfo setup
+================================
+
+**Linux**:
+Setup the following environment variable:
+
+.. code-block::
+
+ $ PYTHONPATH="$HOME"/obsinfo/;$PYTHONPATH
+ $ export PYTHONPATH
+
+To avoid having to set up the variable in each session, store these two instructions in your .profile file in your home directory. 
+
+Follow the instructions to set environment variables in **Windows** and **MacOS**.
+
+================================
+Running makeStationXML
+================================
+
+Now you're all set to run obsinfo. Type
+
+.. code-block::
+
+ $ python3 makeStationXML -h
+
+to display all the options of makeStationXML.
+
+To create a StationXML file from a file called <filename>, type:
+
+.. code-block::
+
+ $ python3 makeStationXML.py [options] filename 
+
