@@ -40,9 +40,13 @@ The official installation guide for UNIX is here:
 
 https://docs.python.org/3/using/unix.html
 
-And for Windows:
+For Windows:
 
 https://docs.python.org/3/using/windows.html
+
+For MacOS:
+
+https://docs.python.org/3/using/mac.html
 
 ====================
 Python packages
@@ -135,5 +139,5 @@ For Windows or MacOS use the relevant applications to unzip files
 
 ======================================
 Description of obsinfo file structure
-=====================================
+======================================
  
