@@ -139,4 +139,20 @@ For **Windows** or **MacOS** use the relevant applications to create the folder 
 ======================================
 Description of obsinfo file structure
 ======================================
+
++-----------------+---------------------------+
+| data            | YAML/JSON schemas         |
++-----------------+---------------------------+
+| _examples       | Example information files |
++-----------------+---------------------------+
+| instrumentation | Python code               |
++-----------------+---------------------------+
+| main            | Python code               |
++-----------------+---------------------------+
+| misc            | Python code               |
++-----------------+---------------------------+
+| network         | Python code               |
++-----------------+---------------------------+
+| obsMetadata     | Python code               |
++-----------------+---------------------------+
  
