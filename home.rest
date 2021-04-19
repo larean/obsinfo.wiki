@@ -260,6 +260,8 @@ Current version: v0.108
 Resources
 #####################
 
+[[Installation and Startup Guide]]
+
 [[Tutorial | Tutorial - Section I]]
 
 [[Class Reference Pages|Class Network]]
