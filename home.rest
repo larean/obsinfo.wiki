@@ -161,8 +161,22 @@ Executables
 
 The following command-line executables perform the main tasks:
 
-- ``obsinfo-makeSTATIONXML``: generates StationXML files from a network +
+- ``makeSTATIONXML``: generates StationXML files from a network +
   instrumentation information files
+
+.. code-block::
+
+ $ python3 makeStationXML -h
+
+displays all the options of makeStationXML.
+
+To create a StationXML file from a file called <filename>, type:
+
+.. code-block::
+
+ $ python3 makeStationXML.py [options] filename 
+
+
 - ``obsinfo-validate``: validates an information file against its schema
 - ``obsinfo-print``: prints a summary of an information file
 
@@ -240,6 +254,7 @@ system is in prerelease:
   in a **backwards-compatible** way
 
 Current version: v0.108
+
 
 #####################
 Resources
