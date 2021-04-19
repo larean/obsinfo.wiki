@@ -1,0 +1,69 @@
+==============
+Prerequisites
+==============
+
+*obsinfo^ is written in Python 3.6.9. While it is expected that it will run in any version of Python 3, this has not been tested.
+
+You must have Python installed in your computer.
+
+Linux
+-------
+
+Most Linux installations have Python preinstalled. However, it might not be the latest version. Check the version and update to 3.6.9 at least.
+
+To check your version, use any of the following commands:
+
+.. code-block:: bash
+
+  $ python --version
+
+  $ python2 --version
+
+  $ python3 --version
+
+Windows
+------------
+
+Must have Windows 10 installed.
+
+====================
+Python installation
+====================
+
+The following link provides complete information on how to install Python in several platforms:
+
+https://realpython.com/installing-python/#how-to-check-your-python-version-on-linux
+
+The official installation guide for UNIX is here:
+
+https://docs.python.org/3/using/unix.html
+
+And for Windows:
+
+https://docs.python.org/3/using/windows.html
+
+====================
+Python modules
+====================
+
+The following modules must be installed, preferably with a package either using ``pip`` or ``conda``.
+
+ difflib
+ glob
+ inspect
+ json
+ math
+ numpy
+ obspy
+ os
+ pathlib
+ pkg_resources
+ pprint
+ re
+ sys
+ unittest
+ warnings
+
+In particular **obsinfo** relies on **obspy** to create the objects needed to output a StationXML file.
+
+ 
