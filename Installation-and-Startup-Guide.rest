@@ -1,8 +1,10 @@
+This document instructs how to install and get ``obsinfo`` running with a Python interpreter. Stand-alone distributions are projected but not currently available.
+
 ==============
 Prerequisites
 ==============
 
-*obsinfo^ is written in Python 3.6.9. While it is expected that it will run in any version of Python 3, this has not been tested.
+``obsinfo`` is written in Python 3.6.9. While it is expected that it will run in any version of Python 3, this has not been tested.
 
 You must have Python installed in your computer.
 
@@ -43,10 +45,22 @@ And for Windows:
 https://docs.python.org/3/using/windows.html
 
 ====================
-Python modules
+Python packages
 ====================
 
-The following modules must be installed, preferably with a package either using ``pip`` or ``conda``.
+The following packages must be installed, preferably with a package manager, either using ``pip`` or ``conda``.
+
+Instructions to install a package using ``pip``. If you don't have ``pip`` installed, this same link instructs you who to install it.
+
+https://packaging.python.org/tutorials/installing-packages/
+
+Instructions to install a package using ``conda``
+
+https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-pkgs.html
+
+**Packages**
+
+.. code-block::
 
  difflib
  glob
@@ -64,6 +78,62 @@ The following modules must be installed, preferably with a package either using 
  unittest
  warnings
 
-In particular **obsinfo** relies on **obspy** to create the objects needed to output a StationXML file.
+In particular ``obsinfo`` relies on ``obspy`` to create the objects needed to output a StationXML file.
 
+===============================
+Git installation
+================================
+
+If you wish to install ``obsinfo`` using ``git``, you have to install it first.
+
+In Linus:
+
+.. code-block::
+
+  $ sudo apt-get install git
+
+In Windows, download from this site:
+
+.. code-block::
+
+ https://git-scm.com/download/win 
+
+================================
+Obsinfo installation and setup
+================================
+
+To install obsinfo, select a directory in your computer where obsinfo will be installed and, from that directory, type the following:
+
+.. code-block::
+
+  $ mkdir obsinfo
+
+  $ git clone https://gitlab.com/resif/obsinfo/-/tree/v0.108/obsinfo
+
+You can also download zip or tar files without git. In your browser go to https://gitlab.com/resif/obsinfo/-/tree/v0.108/obsinfo. If you want to download the tar file (preferred for Linux and other UNIX distributions), click on ``obsinfo_v0_108``. If you want to download the zip file (preferred for Windoes and MaOS) click on ``obsinfo_v0_108.zip``. 
+
+For tar:
+
+.. code-block::
+
+  $ mkdir obsinfo
+
+  $ tar xvf <directory>/obsinfo_v0_108.tar
+
+For zip:
+
+.. code-block::
+
+  $ mkdir obsinfo
+
+  $ zip xvf <directory>/obsinfo_v0_108.zip
+
+For Windows or MacOS use the relevant applications to unzip files
+
+
+
+
+======================================
+Description of obsinfo file structure
+=====================================
  
