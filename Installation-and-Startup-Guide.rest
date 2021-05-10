@@ -66,6 +66,8 @@ https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-pkgs.html
 
 **Packages**
 
+*Standard library (no need to install)*
+
 .. code-block::
 
  difflib
@@ -73,16 +75,24 @@ https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-pkgs.html
  inspect
  json
  math
- numpy
- obspy
- os
  pathlib
- pkg_resources
  pprint
+ os
  re
  sys
  unittest
  warnings
+
+*External libraries*
+
+.. code-block::
+
+ jsonschema
+ jsonref
+ numpy
+ obspy
+ pkg_resources
+ yaml
 
 In particular ``obsinfo`` relies on ``obspy`` to create the objects needed to output a StationXML file.
 
