@@ -92,7 +92,7 @@ https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-pkgs.html
  numpy
  obspy
  pkg_resources
- yaml
+ pyyaml
 
 In particular ``obsinfo`` relies on ``obspy`` to create the objects needed to output a StationXML file.
 
