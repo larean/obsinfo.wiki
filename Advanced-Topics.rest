@@ -66,18 +66,25 @@ Proposed solution: let AROL change names. If not possible, read the AROL file an
 
  4. AROL specifies both `input_sample_rate` and `output_sample_rate` for all stages. *obsinfo* only specifies the input sample rate for the first stage in the whole instrument. It calculates all the other values out of decimation factors. This gives more flexibility to the definition of each individual stage in the `response_stages` field of an information file. Proposed solution: read the AROL file and ignore these fields within the *obsinfo* application.
 
+5. AROL specifies both `input_sample_rate` and `output_sample_rate` for all stages. *obsinfo* only specifies the input sample rate for the first stage in the whole instrument. It calculates all the other values out of decimation factors. This gives more flexibility to the definition of each individual stage in the `response_stages` field of an information file. Proposed solution: read the AROL file and ignore these fields within the *obsinfo* application.
+
+6. AROL specifies response stages thus: 
+interp
+.. block-code:: yaml
+ 
+ response:
+   decimation_info:
+     delay_correction: true
+   stages:
+
+*obsinfo* simply specifies `response_stages` and the `delay_correction` attribute is specified at the `datalogger` level, as it is the only place where it makes sense for the global instrument. Also, `delay_correction` is specified as either boolean in AROL or as a real number. In *obsinfo* a value of `None` is equivalent to AROL `False` and a numeric value is equivalent to AROL `True`. Proposed solution: make *obsinfo* read the AROL file and interpret this attribute. If found in a response other than the datalogger, give a warning and ignore.
 
 
-Aussi:
-devrait creer une page dans obsinfo WIKI decrivant tous les differences avec AROL, le pourquoi, et les eventuelles codes pour "traduire"
-  
-  - Champs dans obsinfo (stages, reponses et filtres) mais pas dans AROL et pourquoi:
-	offset au niveau filter
-	polarité: n'implique pas AROL parce qu'il n'auront pas jusqu'a DIP.
-  - Champs dans AROL mais pas obsinfo:
-	decimation_info: delay_correction (boolean)
+
+
+	
 
 Best practices
+__________________
 
 Mention why input_sample_stage is not specified in response_stages
-__________________
