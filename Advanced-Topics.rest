@@ -16,6 +16,18 @@ So, if we want to change the gain of a particular stage, the third one in the se
          response_modifications:
            "2": {gain: {value: 17}} 
 
+If we, however, want to replace all of the response stages, the file would look like this:
+
+.. code-block:: yaml
+
+ channel_modifications:
+     datalogger:
+         response_stages:
+            - $ref: "responses/CS5321_FIR1.stage.yaml#stage"
+            - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+            - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
+            - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
+                
 
 
 OBSINFO_DATAPATH
