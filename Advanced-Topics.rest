@@ -7,13 +7,16 @@ The attribute `channel_modifications` is used for this. Under this keyword the u
 
 The question of how to specify a particular stage arises, since stages have no name. Stages will then be referenced by their number, which, starting with zero, specifies the position of the stage within a given component (sensor, preamplifier or datalogger). Modifications to stages are specified under the keyword `response_modifications`, as the keyword `response_stages` will completely overwrite all stages.
 
-the hierarchy would look like this:
+So, if we want to change the gain of a particular stage, the third one in the sensor, the hierarchy would look like this:
 
-.. code_block:: yaml
+..code_block:: yaml
 
 channel_modifications:
    sensor:
-      guki
+      response_modifications:
+         "2": {gain: {value: 17}} 
+
+
 
 OBSINFO_DATAPATH
 ____________________
