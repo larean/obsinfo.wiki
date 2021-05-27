@@ -10,10 +10,15 @@ seismometers using standardized, easy-to-read information files in `YAML`_ or `J
 of **obsinfo** are the following:
 
 * Easier input user format, as YAML and JSON syntax is simpler than XML
-* Flexibility to change configurations avoiding rewriting or modifying a new StationXML file each time
+* Flexibility to change configurations avoiding rewriting or modifying a new StationXML file each time (DRY, don't repeat yourself)
 * Avoiding redundancy
+* Extreme autonomy of operation from Internet connections, being text-based
 * Adapting StationXML to OBS-specific functionality
-* Simple interface to other systems, such as AROL and Yasmine
+* Simple interface to other systems, such as AROL-based Yasmine
+
+Unlike general systems like Yasmine/AROL, **obsinfo** is conceived to reflect the vast variability of OBS equipment and the fact that changes on the field are common and cannot be planned in advance. Emergency procedures such as changing an equipment component or a stage in the high seas need to be taken into account. The fact that the editing of information needs to occur without necessarily a connection to a central database is a consideration too. Therefore, the choice has been made to avoid a GUI such as Yasmine and make **obsinfo** totally text-based using regular files. At the same time, every effort has been made to stay compatible with AROL, which is based on an earlier version of **obsinfo** itself, v0.106, so AROL yaml files can be imported into **obsinfo**. However, as of this publication, some differences exist which are documented [[here]].
+
+Lack of redundancy and reusability is achieved by creating a repository of instrumentations which is referenced time and again by different campaigns. Flexibility is achieved by permitting these instrumentations to have several selectable configurations. as well as the ability to make punctual changes to *any* field via channel modifications (see [[Advanced Topics]]).  
 
 #################
 Object Model
