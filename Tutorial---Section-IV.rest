@@ -198,6 +198,12 @@ This code specifies ``config_selections``, which can be for sensor, preamplifier
  
            preamplifier_config: "1x"
 
+
+Channel modifications
+_______________________
+
+Channel configuration can also be modified. The rationale behind this feature is that the user has a stable database of instruments which may occasionally suffer last-minute or punctual modifications, for example, in the serial number of an equipment (when it is replaced by another one as an emergency measure when it's malfunctioning or gain of a stage. OBS equipment is highly malleable and *obsinfo is conceived to reflect that malleability. However, this is a more complex topic that falls outside of a beginner's tutorial. It will be treated in the [[Advanced Topics]] documentation.
+
             
 Complete example
 __________________
