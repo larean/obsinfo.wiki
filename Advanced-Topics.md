@@ -1,0 +1,1 @@
+The full power of **obsinfo** is achieved using channel modifications. 
