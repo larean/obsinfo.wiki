@@ -9,12 +9,12 @@ The question of how to specify a particular stage arises, since stages have no n
 
 So, if we want to change the gain of a particular stage, the third one in the sensor, the hierarchy would look like this:
 
-..code_block:: yaml
+.. code-block:: yaml
 
-channel_modifications:
-   sensor:
-      response_modifications:
-         "2": {gain: {value: 17}} 
+ channel_modifications:
+     sensor:
+         response_modifications:
+           "2": {gain: {value: 17}} 
 
 
 
