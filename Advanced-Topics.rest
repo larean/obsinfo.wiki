@@ -1,0 +1,15 @@
+Channel modifications
+_____________________
+
+The full power of **obsinfo** is achieved using channel modifications. Unlike other equipment, OBS are subject to a lot of variations in configuration, even changes of components in the field. The aim of *obsinfo* is to have a relatively stable database of information files for instrumentation. But in actual operation it is common to reassemble the instrumentation, substituting stages and even whole components. This needs to be reflected in the metadata without compromising the stability of the instrumentation database. The way to do this is through channel modifications, which can change *any* attribute in the configuration, down to serial numbers or pole/zeros of filters at the channel level.
+
+
+
+OBSINFO_DATAPATH
+____________________
+
+AROL compatibility
+____________________
+
+Best practices
+__________________
