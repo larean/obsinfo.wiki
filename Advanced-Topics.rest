@@ -28,7 +28,12 @@ If we, however, want to replace all of the response stages, the file would look 
             - $ref: "responses/CS5322_FIR2.stage.yaml#stage"
             - $ref: "responses/CS5322_FIR3.stage.yaml#stage"
                 
+Finally, if we want to modify a complete component, the file would look something like this:
 
+.. code-block:: yaml
+
+ channel_modifications:
+     datalogger: {$ref: "dataloggers/LC2000.datalogger.yaml#datalogger"}
 
 OBSINFO_DATAPATH
 ____________________
