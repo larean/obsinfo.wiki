@@ -73,11 +73,15 @@ Finally, if we want to modify a complete component, the file would look somethin
 
 Response modifications are very flexible. THe label can be any of several regular expressions. Either the single number, as above, a list, a range or a wildcard "*", which means all:
 
-.. code-block:: yaml
-
-   "*" 
-   "[1,2,3]"
-   "[1-3]"
+==================== ========================================================   
+  **Stage Number**      **Result**  
+-------------------- --------------------------------------------------------
+   `"*"`                All stages
+-------------------- --------------------------------------------------------
+   "[1,2,3]"            Second, third and fourth stages (stages start at 0)
+-------------------- --------------------------------------------------------
+   "[1-3]"              Same as above
+==================== ========================================================  
 
 Here is a complete example of a network file with channel_modifications:
 
@@ -145,7 +149,11 @@ Here is a complete example of a network file with channel_modifications:
                 $ref: "../instrumentation/BBOBS1_2012+.instrumentation.yaml#instrumentation" 
                 channel_modifications:
                    "*-*": {sensor: {equipment: {serial_number: "Sphere06"}}, datalogger_configuration: "62.5sps"}
-                   "H-*": {sensor: {equipment: {serial_number: "IP007"}}}
+                   "H-*": 
+                      sensor: 
+                        equipment: {serial_number: "IP007"}
+                        response_modifications:
+                          "3": {gain: {value: 15}}
             
             locations:
                 "00":
@@ -160,14 +168,7 @@ Here is a complete example of a network file with channel_modifications:
                         end_sync_instrument: "2016-05-28T15:35:02" 
                         
                     
-    extras: 
-        need_another_field: "to show something else"
-        and_yet_another: "to show the phone number"           
 
- notes: 
-    - "This is a test for notes"
-    - "This is the second test for notes "           
-           
   
 
 OBSINFO_DATAPATH
