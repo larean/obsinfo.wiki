@@ -31,8 +31,12 @@ If location code is omitted, a location code of "00" is assumed as default. Furt
     `"*-00"`           All orientations with location "00"
 -------------------- --------------------------------------------------
 
-    `"H-*"`            Channel with "orientation" H and all locations
+    `"H-*"             Channel with "orientation" H and all locations
 -------------------- --------------------------------------------------
+
+    `"H"               Channel with "orientation" H and location "00"
+-------------------- --------------------------------------------------
+
 
     "1-01"             Channel with orientation 1 and location "01"
 ==================== ==================================================
