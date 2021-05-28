@@ -14,7 +14,7 @@ Analog
  YAML / JSON label:
 ---------------------
 
-ANALOG
+Analog
 
 ------------------------------------------
 Corresponding StationXML structure
