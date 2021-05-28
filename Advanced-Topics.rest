@@ -222,6 +222,31 @@ The current effort is to make AROL yaml files readable by *obsinfo*. However, th
 Notes, best practices and caveats
 ________________________________________
 
+Best practice: Place instrumentation information files in a central repository
+*******************************************************************************
+
+One of the main pillars of *obsinfo* philosophy is reuse and the DRY (don't repeat yourself) principle. In order to achieve this every effort has been made to ensure reusability, but the ultimate responsibiity for this lies with the user. It is strongly recommended to create a central repository of instrumentation information files which can then be reused by several campaigns. Instrumentations should be flexible enough, with several typical configurations, so the need to make modifications through `channel_modifications` is minimized.
+
+The use of a central repository will also permit information to be protected assigning modification writes only to the responsible parties.
+
+Campaign, network and station files can then be placed in different directories according to users and teams.
+
+Best practice: Use a file hierarchy for different objects
+***********************************************************
+
+Although *obsinfo* gives you total flexibility to organize your files as you see fit, it is recommended to use a hierarchy of directories and the OBSINFO_DATAPATH environment variable. 
+
+
+Best practice: Document information files with notes, extras and comments
+*******************************************************************************
+
+A choice of documentation options are available in information files. Aside of the "#" comment mechanism of the YAML language, `notes` are used for *obsinfo* documentation that will **not** be reflected in the resulting StationXML file. On the other hand, `comments` can be used at the `network`, `station` and `channel` levels which will be incorporated into the StationXML file. The reason to not extend this to `stage` and `filter` is that the resulting StationXML file would be cluttered with repeated comments. Similarly, at the same levels, `extras` can be specified. These take the form of key/value pairs to simulate attributes which are not actually present in StationXML but can be used for documentation. A typical example is:
+.. code-block:: yaml
+
+ DBIRD_response_type : "CALIBRATED" 
+  
+which is used in several filters. It should be specified at the channel level, though, perharps specifying to which filters it applies.
+
 Caveat: Effect of `$ref`
 *****************************
 
@@ -329,10 +354,8 @@ and not a shortcut such as:
 
 as there is no way *obsinfo* can determine to which stage of which component to apply the modification in gain.
 
-Place instrumentation information files in a central repository
+Note: Date formats
+**************************
 
-Comments are not allowed at stage and filter level because of repetition
-
-File hierarchy
-
+Dates can be entered in regular "dd/mm/yyyy" format or in UTC format, either "yyyy-mm-dd" or "yyyy-mm-ddHhh:mm:ss". Separatos can be either "/" or "-". Dates in other formats will result in an exception. No effort is made to validate if dates are legal, i.e., if to reject dates such as "31/02/2021".
 
