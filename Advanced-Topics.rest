@@ -226,8 +226,44 @@ The current effort is to make AROL yaml files readable by *obsinfo*. However, th
 Best practices and caveats
 ____________________________
 
-Placement of `response_stages`
-Mention why input_sample_stage is not specified in response_stages
+Caveat: Use of response stages
+***********************************
+
+Although response stages are specified at the component (sensor, preamplifier and datalogger) level, in the end they are considered as a single response for the whole instrument. Response stages are taken in this order: sensor stages, preamplifier stages and datalogger stages, irrespective of the order in which components appear in the information file. Within a component, they are taken in the order specified in the information file. In the end, they are numbered from one to *n* for the whole response. 
+
+Caveat: Treatment of sample rates in response stages
+***********************************************************
+Only the input sample rate should be specified for a response, starting in the ADConversion stage. All other input and output rate are calculated using the decimation factor of each digital stage. Therefore, `input_sample_rate` and `output_sample_rate` should never be specified for later digital stages, and decimation factor should *always* be specified for them.
+
+Total sample rate is calculated for the whole response and checked against the sample rate specified in the datalogger. A warning will be issued if they are different.
+
+Best practice: Placement of `response_stages` in information file
+************************************************************************
+Although `response_stages` can be specified outside the `configuration_definitions`, this is discouraged unless there is a single configuration. If there are several configurations, `response_stages` should be specified in the `configuration_definitions`. Nevertheless, if `response_stages` is specified outside and there are several `configuration_definitions`, the one selected will overwrite the `response_stages`. If no configuration is specified, the `response_stages` outside will be used.
+
+In the following example, "responses/INSU_BBOBS_gain0.225_theoretical.stage.yaml" will *always* be overwritten by "responses/INSU_SPOBS_L28x128_theoretical.stage.yaml#stage", as there is a configuration default which corresponds to the configuration definition "128x gain".
+
+.. code-block:: yaml
+
+ preamplifier:
+     equipment:
+         model: "GEOPHONE-GAIN"
+         type: "Analog gain/filter card"
+         description: "SIO gain/filter card, seismo channel"
+         manufacturer: "SIO or IPGP"
+         vendor: ""
+    configuration_default: "128x gain"
+    **response_stages:**
+         **- $ref: "responses/INSU_BBOBS_gain0.225_theoretical.stage.yaml#stage"**
+    configuration_definitions:
+         "128x gain":
+             response_stages:
+                - $ref: "responses/INSU_SPOBS_L28x128_theoretical.stage.yaml#stage"
+
+Due to this, the best practice dictates that, in the presence of `configuration_definitions`, 
+the `response_stages`in bold should be omitted.
+
+
 Place as much information as possible in configuration definitions
 Place instrumentation information files in a central repository
 Use channel modifications sparingly
