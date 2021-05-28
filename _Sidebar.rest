@@ -45,7 +45,7 @@ Filters
       - [[FIR| Class FIR]]
       - [[Coefficients| Class Coefficients]]
       - [[ResponseList| Class ResponseList]] 
-      - [[AD_Conversion| Class AD_Conversion]] 
+      - [[ADConversion| Class ADConversion]] 
       - [[Analog| Class Analog]] 
       - [[Digital| Class Digital]]
 
