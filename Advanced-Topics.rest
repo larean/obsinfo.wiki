@@ -11,6 +11,8 @@ A channel must be identified in order to apply particular modifications to it. C
 
  "<orientation code>-<location code>"
 
+Recall [[orientation codes|Class Channel]] are defined as an FDSN standard.
+
 For example, 
 
 .. code-block:: yaml
@@ -22,14 +24,14 @@ If location code is omitted, a location code of "00" is assumed as default. Furt
 ==================== ==================================================   
   **Channel Code**     **Result**  
 -------------------- --------------------------------------------------
-
-    "*-*"              All channels
+    
+ `"*"` or `"*-*"`      All channels
 -------------------- --------------------------------------------------
 
-    "*-00"             All orientations with location "00"
+    `"*-00"`           All orientations with location "00"
 -------------------- --------------------------------------------------
 
-    "H-*"              Channel with "orientation" H and all locations
+    `"H-*"`            Channel with "orientation" H and all locations
 -------------------- --------------------------------------------------
 
     "1-01"             Channel with orientation 1 and location "01"
