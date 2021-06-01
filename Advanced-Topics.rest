@@ -250,7 +250,7 @@ which is used in several filters. It should be specified at the channel level, t
 Caveat: Effect of `$ref`
 *****************************
 
-In every case, the use of `$ref` is to totally substitute that line by the content referenced in the file path (under the "#" tag). It is completely equivalent to write the content of referenced file instead of the `$ref` line. This should be taken into account for syntax purposes. If syntax is not validated, a very good chance is that the `$ref` file syntax is either wrong or in the wrong place. Not finding the file also causes problems which are not evident at first glance; if you keep getting errors, check if the file is in the right place. Ot
+In every case, the use of `$ref` is to totally substitute that line by the content referenced in the file path (under the "#" tag). It is completely equivalent to write the content of referenced file instead of the `$ref` line. This should be taken into account for syntax purposes. If syntax is not validated, a very good chance is that the `$ref` file syntax is either wrong or in the wrong place. Not finding the file also causes problems which are not evident at first glance; if you keep getting errors, check if the file is in the right place. 
 
 Caveat: Cryptic syntax messages
 **********************************
