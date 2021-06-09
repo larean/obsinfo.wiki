@@ -117,12 +117,17 @@ Most importantly, stations must have an instrumentation, which is where the actu
 .. code-block:: yaml
 
             instrumentation:
-                    base:
-                        $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
-                    config_selections:
-                        datalogger_config: "125sps"
+                    $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
+                    
+``$ref`` a different file in a folder called ``instrumentation``. This is, again, best practice, as it will allow the reuse of instrumentations in several stations. It is possible to specify several instrumentations in list format:
 
-Note the lonely dash on a separate line. This works as an enumerator in YAML syntax: if there are several isntrumentations in an list they are separated by dashes. ``base`` is again an attribute that references a different file in a folder called ``instrumentation``. This is, again, best practice, as it will allow the reuse of instrumentations in several stations. The other field, ``config_selections``, which is again at the heart of the *obsinfo* paradigm, will be explained later.
+.. code-block:: yaml
+
+            instrumentations:
+                    - $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
+                    - $ref: "../instrumentation/BBOBS1_2012+.instrumentation.yaml#instrumentation"
+
+However, this has little use for OBS equipment as there is usually a single instrumentation per station.
 
 Locations
 ___________
