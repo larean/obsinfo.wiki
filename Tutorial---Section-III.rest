@@ -11,7 +11,7 @@ Use your favourite text editor to create a network information file. Select as f
 
 .. code-block:: yaml
 
-  SPOBS.INSU-IPGP.network-yaml
+  SPOBS.INSU-IPGP.network.yaml
 
 The file should start with the three dashes; the next line must specify the *obsinfo* version (required to know how to process the file). There are several optional fields which we will omit in this first exercise. It's a good idea, though, to include a revision with a date and an author.
 
