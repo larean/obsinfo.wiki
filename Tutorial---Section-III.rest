@@ -46,7 +46,7 @@ And then we reference the file with a ``$ref`` field in the original network fil
  format_version: "0.108"
  revision:
     authors:
-        - $ref: '../authors/Wayne_Crawford.author.yaml'
+        - $ref: 'authors/Wayne_Crawford.author.yaml'
     date: "2017-10-04"
 
 The effect of this, from the point of view of *obsinfo*, is to insert said part of the `Wayne_Crawford.author.yaml`` file instead of the ``$ref`` line. Now, observe that if you do this the *totality* of the contents will be inserted. This is undesirable as it will cause a syntax error; the system expects to see the fields ``first_name``, ``last_name`` and ``email``, not the three dashes, the version, etc. The solution to this is using an *anchor* or *fragment*, which will only insert the contents of the field referenced by the anchor. In this case, the anchor should be the field ``author``, so the final syntax is the following:
@@ -118,15 +118,15 @@ Most importantly, stations must have an instrumentation, which is where the actu
 .. code-block:: yaml
 
             instrumentation:
-                    $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
+                    $ref: "instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
                     
 ``$ref`` a different file in a folder called ``instrumentation``. This is, again, best practice, as it will allow the reuse of instrumentations in several stations. It is possible to specify several instrumentations in list format:
 
 .. code-block:: yaml
 
             instrumentations:
-                    - $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
-                    - $ref: "../instrumentation/BBOBS1_2012+.instrumentation.yaml#instrumentation"
+                    - $ref: "instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
+                    - $ref: "instrumentation/BBOBS1_2012+.instrumentation.yaml#instrumentation"
 
 However, this has little use for OBS equipment as there is usually a single instrumentation per station.
 
@@ -151,7 +151,7 @@ However, there can be several locations. That's the reason we have a ``location_
 Configuration selections
 _________________________
 
-The other attributes in ``instrumentation`` are the configuration selections``. If present, they will select one of several possible configurations for the instrument components of a channel (more about this in the [[Next page, Building an instrumentation information file | Building instrumentation information files]]). These attributes can be specified in this network file or in the instrumentation file referred to by ``base``. If both are specified the one in the network file takes precedence.
+The other attributes in ``instrumentation`` are the configuration selections. If present, they will select one of several possible configurations for the instrument components of a channel (more about this in the [[Next page, Building an instrumentation information file | Building instrumentation information files]]). These attributes can be specified in this network file or in the instrumentation file referred to by ``base``. If both are specified the one in the network file takes precedence.
 
 Configurations are what makes *obsinfo* so flexible. We can specify several different configurations for the same components, and then select them at the instrumentation (or channel) level. This allows components to be regarded almost as virtual descriptions which, when a particular configuration is selected, are instantiated into a specific, actual component. Thus instrumentation files can be authentic libraries with little changes, while the changes of configuration are specified for each station in a network in a specific campaign.
 
@@ -180,7 +180,7 @@ This is an actual network information file with the above information and some o
 
  revision:
     authors:
-        - $ref: '../authors/Wayne_Crawford.author.yaml#author'
+        - $ref: 'authors/Wayne_Crawford.author.yaml#author'
     date: "2017-10-04"
 
  network:
@@ -207,7 +207,7 @@ This is an actual network information file with the above information and some o
             location_code: "00"
             instrumentation:
                     base:
-                        $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
+                        $ref: "instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
                     datalogger_configuration: "125sps"
             locations:
                 "00":
@@ -226,8 +226,8 @@ This is an actual network information file with the above information and some o
             location_code: "00"
             instrumentation:
                     base:
-                        $ref: "../instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
-                        datalogger_configuration: "125sps"
+                        $ref: "instrumentation/SPOBS2.instrumentation.yaml#instrumentation"
+                    datalogger_configuration: "125sps"
             locations:
                 "00":
                     base: {$ref: 'location_bases/ACOUSTIC_SURVEY.location_base.yaml#location_base'}
