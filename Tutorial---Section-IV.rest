@@ -34,16 +34,16 @@ The main part of the file is the instrumentation section. First, we have the ``e
         manufacturer: "Scripps Inst. Oceanography - INSU"
         vendor: "Scripps Inst. Oceanography - UNSU"
 
-which has attributes facility, itself a ``$ref``, equipment, which details information such as the manufacturer, vendor, model and serial number of the whole instrumentation (and which can be specified for individual components, as seen later). As most OBS are assembled with parts from different manufacturers, the only required fields of the equipment section are the type (a free-form text field) and the descritpion.
+As most OBS are assembled with parts from different manufacturers, the only required fields of the equipment section are the type (a free-form text field) and the description.
 
 Channels and channel default
 -------------------------------
 
-Channels are the most relevant part of the instrumentation. A channel is the ensemble of the three instrument components: sensor, optionally a preamplifier and a datalogger: plus an orientation. This ensemble is called an **Instrument**. Orientation codes are explained `here <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html#source-and-subsource-codes>`_ in the *Geographic orientation subsource codes* section. They are dictated by FDSN standards.
+In second place, we have channels. Channels are the most relevant part of the instrumentation. A channel is the ensemble of the three instrument components (called an instrument): sensor, optionally a preamplifier and a datalogger, plus an orientation. Orientation codes are explained `here <http://docs.fdsn.org/projects/source-identifiers/en/v1.0/channel-codes.html#source-and-subsource-codes>`_ in the *Geographic orientation subsource codes* section. They are dictated by FDSN standards.
 
 The ``channels`` are the actual channels in the instrumentation. They all have string labels, which are usually channel numbers. These must be in quotes as they are not keys in the *obsinfo* syntax. They must specify an orientation.
 
-However, to avoid duplication, a wildcard, default channel attributes identified with label "*" is used to declare common elements to all channels. This is not an actual channel. It's just a place to hold default attributes. If an attribute is not specified in an actual channel but exists in the default "*" channel then it will be added to the final configuration of the channel.
+However, to avoid duplication, a wildcard, default channel identified with label "*" is used to declare common elements to all channels. This is not an actual channel. It's just a place to hold default attributes. If an attribute is not specified in an actual channel but exists in the default "*" channel then it will be added to the final configuration of the channel.
 
 Let's see an example:
 
@@ -65,7 +65,7 @@ Let's see an example:
 
 This code specifies two channels as a dictionary of two channels. Each channel specifies the two or three instrument components and the ``orientation_code``. The orientation_code will become the third character in the SEED code identification (see [[Seed Codes|Class SeedCodes]], and thus must follow FDSN standards. 
 
-Again, these are real, physical channels. But the "*" default specifies three instrument components: ```sensor``, ``preamplifier`` and `datalogger``. The preamplifier is optional. All three files reference a "component" information file in folders under the current one. All fields in the ``channel_template`` are applied to each one of the ``channels`` *unless* the DAS channel already has one of those components. In other words, fields in the ``das_channels`` override fields in the "*" default. So this is the same as typing:
+Again, these are real, physical channels. But the "*" default specifies three instrument components: ```sensor``, ``preamplifier`` and `datalogger``. The preamplifier is optional. All three files reference an information file in separate directory, which, in the example, are just under the directory `Information_Files`. All fields in the ``channel_template`` are applied to each one of the ``channels`` *unless* the channel already has one of those components. In other words, fields in the individual ``channels`` override fields in the "*" default. So this is the same as typing:
 
 .. code-block:: yaml
 
@@ -90,7 +90,7 @@ Again, these are real, physical channels. But the "*" default specifies three in
                         dip.deg: [0, 0]
         } 
 
-Observe that in this case we have used curly parentheses to specify elements in a dictionary. They can be left out, letting simple indentation do the job of determining the items in the dictionary. Still, they are recommended as they clarify the syntax.
+Observe that in this case we have used curly parentheses to specify elements in a dictionary. They can be left out, letting simple indentation do the job of determining the items in the dictionary.
 
 Now, if a channel specifies any of the fields in the "*" default, it will override that field. Let's assume we have a channel 4 with a different sensor and preamplifier:
 
@@ -116,11 +116,11 @@ Only ``datalogger`` maintains the "*" default value. The other components are ov
 Orientation Codes
 --------------------
 
-Now we need to explain the orientation codes. Orientation codes are a FDSN standard. By convention, if the orientation code is **X**, **Y** or **Z**, these represent the regular coordinates in space following the right-hand rule, within five degrees of the actual directions. So **X** corresponds to an azimuth of 0º and a dip of 0º, **Y** corresponds to an azimuth of 90º and a dip of 0º, and **Z** corresponds to an azimuth of 0º and a dip of 90º (the positive **Z** direction is towards the bottom). However, if **1**, **2** or **3** are specified, these represent three linearly independent directions but not necessarily coincidental with the regular coordinates, so an azimuth and a dip *must* be specified. The same is true of the **H** (hydrophone) code.
+Now we need to explain the orientation codes. Orientation codes are a FDSN standard. By convention, if the orientation code is **X**, **Y** or **Z**, these represent the regular coordinates in space following the right-hand rule, within five degrees of the actual directions. So **X** corresponds to an azimuth of 0º and a dip of 0º, **Y** corresponds to an azimuth of 90º and a dip of 0º, and **Z** corresponds to an azimuth of 0º and a dip of 90º (the positive **Z** direction is towards the bottom). However, if **1**, **2** or **3** are specified, these represent three linearly independent directions but not necessarily coincidental with the regular coordinates, so an azimuth and a dip *must* be specified, depending on the type of code. The same is true of the **H** (hydrophone) code. See reference above for details.
 
 Note also how we freely mix the two syntactic ways of specifying a dictionary in YAML, with curly parentheses or indentation. You can use whatever syntax you prefer. You only need to pay attention to curly parentheses if you choose to use that syntax.
 
-The order of the keys ``sensor``. ``preamplifier`` and ``datalogger`` are arbitrary, as there can be no ambiguity, but it is good to remember that they will always be processed in the logic order: sensor, preamplifier and datalogger.
+The order of the keys ``sensor``. ``preamplifier`` and ``datalogger`` are arbitrary, as there can be no ambiguity, but it is good to remember that their stages will always be processed in the logical order: sensor, preamplifier and datalogger.
 
 Configurations
 ----------------
@@ -217,10 +217,10 @@ This is a real file. The order of the fields may change from the examples above.
  revision: 
     date: "2019-12-19"
     authors:
-        - {$ref: "../authors/Wayne_Crawford.author.yaml#author"}
-        - {$ref: "../authors/Romuald_Daniel.author.yaml#author"}
+        - {$ref: "authors/Wayne_Crawford.author.yaml#author"}
+        - {$ref: "authors/Romuald_Daniel.author.yaml#author"}
  instrumentation:
-    facility: {$ref: "../facilities/INSU-IPGP.facility_info.yaml#facility_info"}
+    operator: {$ref: "operators/INSU-IPGP.facility_info.yaml#facility_info"}
     equipment:
         model: "BBOBS1"
         type: "Broadband Ocean Bottom Seismometer"
