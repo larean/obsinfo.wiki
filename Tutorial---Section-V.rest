@@ -37,7 +37,7 @@ We have an equipment section, just as the instrumentation level, as sensors can 
         band_base: "B"
         instrument: "H"
     
-Seed codes are only present in sensors. No other component has them. Seed codes are based on an FDSN standard and consist of three characters. The first specifies the band_base, the second the instrument type. A third one, orientation, with azimuth and dip, is specified at the channel level. However, the orientation is a characteristic of the sensor and must be specified here. 
+Seed codes are only present in sensors. No other component has them. Seed codes are based on an FDSN standard and consist of three characters. The first specifies the band_base, the second the instrument type. A third one, orientation, with azimuth and dip, is specified at the channel level, although in the StationXML file it will part of the seed code. 
 
 The value of ``polarity`` should be "+" if an upward motion or a pressure increase results in a positive voltage, and "-" otherwise.
 
@@ -101,7 +101,7 @@ This file requires a lot of commentary. Let's start with the resulting configura
   revision: 
     date: "2017-11-30"
     authors: 
-        - {$ref: "../../authors/Wayne_Crawford.author.yaml#author"}
+        - {$ref: "authors/Wayne_Crawford.author.yaml#author"}
 
   sensor:
     equipment:
@@ -129,7 +129,7 @@ Now, if we had selected configuration "SINGLE-SIDED_SN400plus" in the instrument
   revision: 
     date: "2017-11-30"
     authors: 
-        - {$ref: "../../authors/Wayne_Crawford.author.yaml#author"}
+        - {$ref: "authors/Wayne_Crawford.author.yaml#author"}
 
   sensor:
     equipment:
@@ -163,7 +163,6 @@ This file is complex, so it's a good place to talk about notes and extras. These
 
 This associates serial numbers to the spheres. The other YAML syntax for lists is possible too:
 
-
 .. code-block:: yaml
 
 notes: ["INSU-IPGP OBS park sphere sensor pairs are: Sphere01-133, Sphere02-132,", 
@@ -190,7 +189,7 @@ Complete example sensor file
   revision: 
     date: "2017-11-30"
     authors: 
-        - {$ref: "../../authors/Wayne_Crawford.author.yaml#author"}
+        - {$ref: "authors/Wayne_Crawford.author.yaml#author"}
   sensor:
     equipment:
         model: "Trillium T240"
@@ -235,7 +234,7 @@ Preamplifiers are, in fact, the simplest components. They only have ``equipment`
  revision: 
     date: "2017-11-30"
     authors: 
-        -   $ref: "../../authors/Wayne_Crawford.author.yaml#author"
+        -   $ref: "authors/Wayne_Crawford.author.yaml#author"
         
  preamplifier:
     equipment:
