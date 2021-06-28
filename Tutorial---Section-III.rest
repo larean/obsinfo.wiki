@@ -148,12 +148,14 @@ Observe the difference between a list and a dictionary. List items are separated
 
 However, there can be several locations. That's the reason we have a ``location_code`` to specify the location corresponding to the station itself. The rest of locations are used for channels, as will be seen shortly. Those channels may have different geographical coordinates, but, more importantly, this is the way in which we can distinguish channels among themselves.
 
-Configuration selections
+Channel modifications
 _________________________
 
-The other attributes in ``instrumentation`` are the configuration selections. If present, they will select one of several possible configurations for the instrument components of a channel (more about this in the [[Next page, Building an instrumentation information file | Building instrumentation information files]]). These attributes can be specified in this network file or in the instrumentation file referred to by ``base``. If both are specified the one in the network file takes precedence.
+Next to instrumentation there is the possibility of making modifications to channels in the instrumentation. For example, a change in teh configuration, which will select one of several possible configurations for the instrument components of a channel (more about this in the [[Next page, Building an instrumentation information file | Building instrumentation information files]]). If both are specified the one in the network file takes precedence.
 
-Configurations are what makes *obsinfo* so flexible. We can specify several different configurations for the same components, and then select them at the instrumentation (or channel) level. This allows components to be regarded almost as virtual descriptions which, when a particular configuration is selected, are instantiated into a specific, actual component. Thus instrumentation files can be authentic libraries with little changes, while the changes of configuration are specified for each station in a network in a specific campaign.
+Channel modifications are what makes *obsinfo* so flexible. We can specify several different configurations for the same components, and then select one of them. We can also directly change other attributes in the instrumentation. This allows components to be regarded almost as virtual descriptions which, when a particular configuration is selected, are instantiated into a specific, actual component. Thus instrumentation files can be authentic libraries with little changes, while the changes of configuration are specified for each station in a network in a specific campaign. 
+
+Furthermore, these libraries can reside in a central GitLab repository, which is updated by authorized users and, being public, is available for reuse by all users. A user can even close the repository in the regular GitLab way (see `here <https://docs.gitlab.com/ee/gitlab-basics/command-line-commands.html>`_) in order to work offline with the latest version of the repository.
 
 Complete example
 _____________________
