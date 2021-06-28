@@ -63,9 +63,9 @@ Let's see an example:
                          azimuth.deg: [0, 9] 
                          dip.deg: [0, 0]
 
-This code specifies two channels as a dictionary of two channels. Each channel specifies the two or three instrument components and the ``orientation_code``. The orientation_code will become the third character in the SEED code identification (see [[Seed Codes|Class SeedCodes]], and thus must follow FDSN standards. 
+This code specifies two channels as a dictionary. Each channel specifies the two or three instrument components and the ``orientation_code``. The orientation_code will become the third character in the SEED code identification (see [[Seed Codes|Class SeedCodes]], and thus must follow FDSN standards. 
 
-Again, these are real, physical channels. But the "*" default specifies three instrument components: ```sensor``, ``preamplifier`` and `datalogger``. The preamplifier is optional. All three files reference an information file in separate directory, which, in the example, are just under the directory `Information_Files`. All fields in the ``channel_template`` are applied to each one of the ``channels`` *unless* the channel already has one of those components. In other words, fields in the individual ``channels`` override fields in the "*" default. So this is the same as typing:
+Again, these are real, physical channels. But the "*" default specifies three instrument components: ```sensor``, ``preamplifier`` and `datalogger``. The preamplifier is optional. All three files reference an information file in separate directory, which, in the example, are just under the directory `Information_Files`. All fields in the ``*`` default are applied to each one of the ``channels`` *unless* the channel already has one of those components. In other words, fields in the individual ``channels`` override fields in the "*" default. So this is the same as typing:
 
 .. code-block:: yaml
 
@@ -125,7 +125,7 @@ The order of the keys ``sensor``. ``preamplifier`` and ``datalogger`` are arbitr
 Configurations
 ----------------
 
-So far so good. We have learnt how to specify default components through the "*" default and how to override them. This is pretty flexible, but we can get more flexible still. This is done through *configuration definitions* and *configuration selection*. Configuration definitions are specified at the instrument component level, and thus will be treated in the next section. Suffice it to say hear that configuration definitions can take any field at the lower levels and change it either by overriding it or by adding it to a preexisting default configuration. This is by *selecting* a configuration at the channel level.  A ``config_selections`` field can specify a configuration for each of the three instrument components in a channel: sensor, preamplifier and datalogger. The configuration **must** exist as a configuration definition. Let's add two things to the example: a default configuration for all channels in ``channel_template`` and a DAS channel 3 that overrides this configuration.
+So far so good. We have learnt how to specify default components through the "*" default and how to override them. This is pretty flexible, but we can get more flexible still. This is done through *configuration definitions* and *configuration selection*. Configuration definitions are specified at the instrument component level, and thus will be treated in the next section. Suffice it to say hear that configuration definitions can take any field at the lower levels and change it either by overriding it or by adding it to a preexisting default configuration. This is by *selecting* a configuration at the channel level.  A configuration selection field can specify a configuration for each of the three instrument components in a channel: sensor, preamplifier and datalogger. The configuration **must** exist as a configuration definition. Let's add two things to the example: a default configuration for all channels in ``*`` and a  channel 3 that overrides this configuration.
 
 .. code-block:: yaml
 
@@ -154,7 +154,7 @@ So far so good. We have learnt how to specify default components through the "*"
             preamplifier: {$ref: "preamplifiers/LCHEAPO_DPG.preamplifier.yaml#preamplifier"}
             sensor: {$ref: "sensors/SIO_DPG.sensor.yaml#sensor"}
 
-This code specifies ``config_selections``, which can be for sensor, preamplifier or datalogger; in this case, simply for the preamplifier. The configuration selected is called "0.225x" and is a gain multiplier, as will be seen shortly. This value will be used in all DAS channels, except channel 3, where it will be changed to "1x". In the end, the four DAS channels specified above will be the same as typing this:
+This code specifies configurations`, which can be for sensor, preamplifier or datalogger; in this case, simply for the preamplifier. The configuration selected is called "0.225x" and is a gain multiplier, as will be seen shortly. This value will be used in all channels, except channel 3, where it will be changed to "1x". In the end, the four channels specified above will be the same as typing this:
 
 .. code-block:: yaml
 
