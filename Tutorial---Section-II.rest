@@ -81,7 +81,7 @@ where
 
 Examples:
 
-* ``TI_ADS1281_FIR1.stage.yml`` is a stage with a Texas Instruments FIR filter nested in it, in YAML format. 
+* ``TI_ADS1281_FIR1.stage.yaml`` is a stage with a Texas Instruments FIR filter nested in it, in YAML format. 
 * ``BBOBS.INSU-IPGP.network.json`` is a network of broad-band stations deployed by INSU IPGP, in JSON format.  
 
 There are two resources, other than this tutorial, to look up the exact syntax for each information file. The different [[Class|Class Networrk]] pages have a complete explanation of all the attributes in the class. Unless otherwise noted, YAML keys or labels (also called fields or sections) in the file have the same exact name (case sensitive) as the attributes in the class. The other resource is the formal syntax of the file, which is a JSON schema, which is always referenced in the Class page.
