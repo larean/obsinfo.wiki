@@ -21,18 +21,19 @@ The file should start with the three dashes; the next line must specify the *obs
  format_version: "0.108"
  revision:
     authors:
-        first_name: "Wayne"
-        last_name: "Crawford"
-        email: "crawford@ipgp.fr"
+        - 
+          first_name: "Wayne"
+          last_name: "Crawford"
+          email: "crawford@ipgp.fr"
     date: "2017-10-04"
 
-Alternatively, since the author is probably an information that will be repeated several times, this information can be stored in another file. Let's say we create a folder at the same level as ``network`` and  let's create a file ``Wayne_Crawford.author.yaml``. We put the three fields previously under the ``authors`` key in that file, so the file will look like:
+Note the dash in a lonely line which indicates `authors` is a list. Alternatively, since the author is probably an information that will be repeated several times, this information can be stored in another file. Let's say we create a folder at the same level as ``network`` and  let's create a file ``Wayne_Crawford.author.yaml``. We put the three fields previously under the ``authors`` key in that file, so the file will look like:
 
 .. code-block:: yaml
 
  ---
  format_version: "0.108"
- authors:
+ author:
      first_name: "Wayne"
      last_name: "Crawford"
      email: "crawford@ipgp.fr"
@@ -48,7 +49,7 @@ And then we reference the file with a ``$ref`` field in the original network fil
         - $ref: '../authors/Wayne_Crawford.author.yaml'
     date: "2017-10-04"
 
-The effect of this, from the point of view of *obsinfo*, is to insert the contents of the `Wayne_Crawford.author.yaml`` file instead of the ``$ref`` line. Now, observe that if you do this the *totality* of the contents will be inserted. This is undesirable as it will cause a syntax error; the system expects to see the fields ``first_name``, ``last_name`` and ``email``, not the three dashes, the version, etc. The solution to this is using an *anchor*, which will only insert the contents of the field referenced by the anchor. In this case, the anchor should be the field ``authors``, so the final syntax is the following:
+The effect of this, from the point of view of *obsinfo*, is to insert said part of the `Wayne_Crawford.author.yaml`` file instead of the ``$ref`` line. Now, observe that if you do this the *totality* of the contents will be inserted. This is undesirable as it will cause a syntax error; the system expects to see the fields ``first_name``, ``last_name`` and ``email``, not the three dashes, the version, etc. The solution to this is using an *anchor* or *fragment*, which will only insert the contents of the field referenced by the anchor. In this case, the anchor should be the field ``author``, so the final syntax is the following:
 
 .. code-block:: yaml
 
@@ -57,7 +58,7 @@ The effect of this, from the point of view of *obsinfo*, is to insert the conten
  format_version: "0.108"
  revision:
     authors:
-        - $ref: '../authors/Wayne_Crawford.author.yaml#authors'
+        - $ref: 'authors/Wayne_Crawford.author.yaml#author'
     date: "2017-10-04"
 
 This will be regular practice to avoid repeating information. In fact, it is the heart of the *obsinfo* information file hierarchy.
