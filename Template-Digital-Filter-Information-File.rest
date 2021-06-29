@@ -10,7 +10,7 @@
  [notes: - ]
 
  filter:
-    type : "DIGITAL"
+    type : "Digital"
     [offset: <NUM>]
 
  [extras: <KEY> : <VALUE>]
