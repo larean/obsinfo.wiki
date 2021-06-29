@@ -46,7 +46,8 @@
                     position: {lon: <NUM.deg>, lat: <NUM.deg>, elev: <NUM.m>}
 
             [channel_modifications:
-                "<LABEL>": <All possible attributes under channel, in hierarchical order>] 
+                "<LABEL>": <All possible attributes under channel, in hierarchical order>
+            ] 
 
             [processing:
                 - clock_corrections:
