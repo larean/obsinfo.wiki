@@ -42,5 +42,3 @@
             [response_stages:
                  - # Reference to file in the form {$ref: '<PATHNAME>'}]
                
-        
- [extras: <KEY> : <VALUE>]
