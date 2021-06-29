@@ -16,5 +16,3 @@
         - <NUM>
    denominator coefficients:
         - <NUM>
-
- [extras: <KEY> : <VALUE>]
