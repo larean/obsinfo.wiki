@@ -202,8 +202,40 @@ This code specifies configurations`, which can be for sensor, preamplifier or da
 Channel modifications
 _______________________
 
-As seen in the last chapter, channel configuration can also be modified. The rationale behind this feature is that the user has a stable database of instruments which may occasionally suffer last-minute or punctual modifications, for example, in the serial number of an equipment (when it is replaced by another one as an emergency measure when it's malfunctioning or gain of a stage. OBS equipment is highly malleable and *obsinfo* is conceived to reflect that malleability. However, this is a more complex topic that falls outside of a beginner's tutorial. It will be treated in the [[Advanced Topics]] documentation.
+As seen in the last chapter, channel configurations can also be modified. The rationale behind this feature is that the user has a stable database of instruments which may occasionally suffer last-minute or punctual modifications, for example, in the serial number of an equipment (when it is replaced by another one as an emergency measure when it's malfunctioning or gain of a stage. OBS equipment is highly malleable and *obsinfo* is conceived to reflect that malleability. Channel modifications are performed at the `station` level but can potentially change *any* field from instrumentation level down. However, this is a more complex topic that falls outside of a beginner's tutorial. It will be treated in the [[Advanced Topics]] documentation.
 
+Notes and extras
+-----------------
+
+This file is complex, so it's a good place to talk about notes and extras. These are optional fields. Notes can occur in any information file. They are documentation that can be used to remind users of the specifics of the information file. They will **not** be reflected in StationXML to avoid clutter. 
+
+Extras are key:value pairs that document attributes that do not exist in the information file specification. They **are** reflected as remarks in the StationXML file. For this reason and to avoid clutter, they are only available at three levels: network, station and channel, which are the levels in StationXML which permit remarks. An earlier version of *obsinfo* permitted extras at any level. The result was considerable clutter at the response stages level, as stages are repeated and the same information is therefore repeated over and over.
+
+As an example, let's assume we have an "octopus" sensor where the serial number of the sensor is not specified. This is because we have actually several sensors with different serial numbers, enclosed in spheres. How do we convey that information? There are two ways. One is in a list of notes at the end of the *sensor* file:
+
+.. code-block:: yaml
+
+ notes: 
+    - "INSU-IPGP OBS park sphere sensor pairs are: Sphere01-133, Sphere02-132,"
+    - "Sphere03-134, Sphere04-138, Sphere05-137, Sphere06-830, Sphere07-136,"
+    - "Sphere08-829, Sphere09-826"
+
+This associates serial numbers to the spheres. However, this will not be reflected in the StationXML file. The other YAML syntax for lists is possible too:
+
+.. code-block:: yaml
+
+notes: ["INSU-IPGP OBS park sphere sensor pairs are: Sphere01-133, Sphere02-132,", 
+        "Sphere03-134, Sphere04-138, Sphere05-137, Sphere06-830, Sphere07-136,", 
+        "Sphere08-829, Sphere09-826"]
+
+Or we can use the ``extras`` dictionary, but not in the sensor file but in the instrumentation one:
+
+.. code-block:: yaml
+
+ extras: 
+        "Description": "Serial numbers for sensors"
+        "Sphere03": "134", "Sphere04": "138", "Sphere05": "137", "Sphere06": "830", "Sphere07":"136", 
+        "Sphere08": "829", "Sphere09": "826"
             
 Complete example
 __________________
