@@ -44,14 +44,16 @@ The value of ``polarity`` should be "+" if an upward motion or a pressure increa
 Stages
 -------
 
-Now, let's take a look at the next section, response stages. As is readily seen in the example, ``response_stages`` are a list of stages. Being a list, individual stages have no label or key, which would  make them dictionary items rather than list items. As they are not referenced elsewhere, this simplifies the syntax. In this case, we only include a single stage, as a reference to a stage file, which is the recommended best practice. Stages are found in a stage folder.
+Now, let's take a look at the next section, response stages. As is readily seen in the example, ``response_stages`` are a list of stages. Being a list, individual stages have no label or key, which would  make them dictionary items rather than list items. As they are (usually) not referenced elsewhere (the glaring exception being channel modifications), this simplifies the syntax. In this case, we only include a single stage, as a reference to a stage file, which is the recommended best practice. Stages are found in a stage folder.
 
 .. code-block:: yaml
 
     response_stages
          - $ref: "stages/Trillium_T240_SN1-399-singlesided_theoretical.stage.yaml#stage"
 
-Response stages are used in all three components. This ends the presentation of a simple sensor file. But the important part of components, their flexibility, lies ahead.
+Response stages are used in all three components. While StationXML lists all stages separately from the components, *obsinfo* associates conceptually stages to components by way of their functionality. In the end, however, stages will be grouped together and numbered from the sensor stages to the datalogger ones, all in sequence. 
+
+This ends the presentation of a simple sensor file. But the important part of components, their flexibility, lies ahead.
 
 Configuration definitions
 ------------------------------
@@ -149,8 +151,6 @@ Now, if we had selected configuration "SINGLE-SIDED_SN400plus" in the instrument
  
 At any rate, the philosophy is to have all these configurations added to the component file from the start, so we don't change the file much; but, of course, if needs be, you can add more configurations anytime. 
 
-
-
 Complete example sensor file
 ------------------------------
 
@@ -197,7 +197,7 @@ Complete example sensor file
 Preamplifier configuration definitions
 -------------------------------------------
 
-Preamplifiers are, in fact, the simplest components. They only have ``equipment``, ``response_stages``, ``configuration_default`` and ``configuration_definitions``, already explained above. Thus, we limit ourselves to showing an example, noting the the configuration definitions are based on gain, not serial number as in the sensor example before. Remember that labels for configuration definitions are totally arbitrary, so you can make your own choice as to how to characterise the configurations.
+Preamplifiers are, in fact, the simplest components. They only have ``equipment``, ``response_stages``, ``configuration_default`` and ``configuration_definitions``, already explained above. Thus, we limit ourselves to showing an example, noting the the configuration definitions are based on gain, not serial number as in the sensor example before. Remember that labels for configuration definitions are totally arbitrary, so you can make your own choice as to how to characterize the configurations.
 
 .. code-block:: yaml
 
