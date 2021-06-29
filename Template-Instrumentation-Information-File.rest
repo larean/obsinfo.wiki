@@ -10,7 +10,7 @@
  [notes:]
  
  instrumentation:
-    facility: # Reference to file in the form {$ref: '<PATHNAME>'}
+    operator: # Reference to file in the form {$ref: '<PATHNAME>'}
 
     equipment:
         type: "<STRING>"
@@ -20,11 +20,7 @@
         [model: "<STRING>"]
         [serial_number: "<STRING>"]
         [calibration_dates: - <DATE>...]  #Specify date and time as yyyy-mm-22Thh:mm:ss        
-        
-        
-        config_selections:
-        
-            
+
     channels:
        "*":
             datalogger: # Reference to file in the form {$ref: '<PATHNAME>'}
@@ -42,8 +38,5 @@
             [datalogger_configuration: "<STRING>"]
             [preamplifier_configuration: "<STRING>"]
             [sensor_configuration: "<STRING>"]
-
-    channel_modificationss:
-         "<LABEL>": <All possible attributes under channel, in hierarchical order> 
 
  [extras: <KEY> : <VALUE>]
