@@ -11,5 +11,3 @@
 
  filter:
     type : "Analog"
-
- [extras: <KEY> : <VALUE>]
