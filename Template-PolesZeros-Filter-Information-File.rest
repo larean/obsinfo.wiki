@@ -17,5 +17,3 @@
         -   [<NUM>, <NUM>] # Complex number
     poles :
         -   [<NUM>, <NUM>] # Complex number  
-
- [extras: <KEY> : <VALUE>]
