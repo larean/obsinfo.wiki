@@ -46,7 +46,10 @@
                     position: {lon: <NUM.deg>, lat: <NUM.deg>, elev: <NUM.m>}
 
             [channel_modifications:
-                "<LABEL>": <All possible attributes under channel, in hierarchical order>
+                "<LABEL>": <All possible attributes under channel, in hierarchical order, except selected response stages>
+                           [response_modifications:
+                                "<LABEL>": <Selected response stages attribute and filter modifications>
+                           ]     
             ] 
 
             [processing:
