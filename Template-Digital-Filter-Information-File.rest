@@ -12,5 +12,3 @@
  filter:
     type : "Digital"
     [offset: <NUM>]
-
- [extras: <KEY> : <VALUE>]
