@@ -15,5 +15,3 @@
     symmetry: "EVEN", "ODD" or "NONE"
     coefficients:
         - <NUM>
-
- [extras: <KEY> : <VALUE>]
