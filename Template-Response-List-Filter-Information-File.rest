@@ -13,5 +13,3 @@
     type : "ResponseList"
     [offset: <NUM>]
     elements : [[ <NUM>, <NUM>, <NUM> ], ... ] # Frequency, amplitude. phase 
-
- [extras: <KEY> : <VALUE>]
