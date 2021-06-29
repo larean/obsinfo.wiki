@@ -153,7 +153,6 @@ All information files contain common metadata
    - ``authors:`` - authors of revision, usually a reference to an author file
 
 * ``notes:`` - Optional extra information which will not be put in final metadata.
-* ``extras:`` - Any non-included field(s) that the user wishes to document in format ``key`` : ``value``.
 * ``yaml_anchors:`` - YAML anchors to avoid redundancy, for advanced YAML users. `Here <https://medium.com/@kinghuang/docker-compose-anchors-aliases-extensions-a1e4105d70bd>`_ is a guide on how to use YAML anchors.
 
 
@@ -196,12 +195,14 @@ Package and Modules
 
 The package name is ``obsinfo``
 
+``obsinfo.main`` contains code to initialize the main obsinfo routine, to read and potentially validate main (network) information file and to write StationXML file
+
 ``obsinfo.network`` and  ``obsinfo.instrumentation`` contain the main code to process the corresponding
 information files.
 
 ``obsinfo.OBSMetadata`` contains code to read and validate information files in either YAML or JSON formats.
 
-``obsinfo.misc`` contains miscelaneous code, currently deprecated and unsupported, which is not used anymore in the application
+``obsinfo.misc`` contains miscellaneous code, currently deprecated and unsupported, which is not used anymore in the application
 
 ``obspy.addons`` contains modules specific to proprietary systems:
 
@@ -229,9 +230,9 @@ Contains example information files and scripts:
 
 - ``_examples/Information_Files`` contains a complete set of information files
 
-  * ``.../network`` contains **network**  files
+  * ``_examples/Information_Files/network`` contains **network**  files
 
-  * ``.../instrumentation`` contains **instrumentation**,
+  * ``_examples/Information_Files/instrumentation`` contains **instrumentation**,
     **instrument_components**, **response** and **filter** files.
 
 - ``_examples/scripts`` contains bash scripts to look at and manipulate these files
