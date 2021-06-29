@@ -10,6 +10,6 @@
  [notes: - ]
 
  filter:
-    type : "ANALOG"
+    type : "Analog"
 
  [extras: <KEY> : <VALUE>]
