@@ -37,8 +37,5 @@
 
             [response_stages:
                  - # Reference to file in the form {$ref: '<PATHNAME>'}]
-               
 
- [extras: <KEY> : <VALUE>]
-
-It is typical of preamplifiers to have a single analog stage with gain only.
+# It is typical of preamplifiers to have a single analog stage with gain only.
