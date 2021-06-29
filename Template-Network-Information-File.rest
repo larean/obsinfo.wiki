@@ -11,7 +11,7 @@
  [notes:]
 
  network:
-    facility:
+    operator:
         reference_name: "<STRING>" 
         [full_name: "<STRING>" ]
         [contact_name: 
@@ -44,6 +44,10 @@
                 "<LABEL>":
                     base: # Reference to file in the form {$ref: '<PATHNAME>'}
                     position: {lon: <NUM.deg>, lat: <NUM.deg>, elev: <NUM.m>}
+
+            [channel_modifications:
+                "<LABEL>": <All possible attributes under channel, in hierarchical order>] 
+
             [processing:
                 - clock_corrections:
                    [linear_drift:
@@ -57,7 +61,9 @@
                         type :  "+" or "-"
                         description: "<STRING>"
                         corrected_in_end_sync: <BOOL> 
-                        corrected_in_data:  <BOOL>
+                        corrected_in_data:  <BOOL>]
+            ]
+
             [comments: - ]
             [notes: - ]
             [extras: <KEY> : <VALUE>]          
