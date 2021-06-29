@@ -13,7 +13,4 @@
     type : "ADConversion"
     [offset: <NUM>]
     input_full_scale : <NUM> #  = VREFP - VREFN
-    output_full_scale : <NUM> 
-      
-
- [extras: <KEY> : <VALUE>]
+    output_full_scale : <NUM>
