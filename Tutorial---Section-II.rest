@@ -100,7 +100,6 @@ All information files contain or may contain common metadata. `format_version`` 
    - ``authors:`` - authors of revision, usually a reference to an author file
 
 * ``notes:`` - Optional extra information which will not be put in final metadata.
-* ``extras:`` - Any non-included field(s) that the user wishes to document in format ``key`` : ``value``.
 * ``yaml_anchors:`` - YAML anchors to avoid redundancy, for advanced YAML users. `Here <https://medium.com/@kinghuang/docker-compose-anchors-aliases-extensions-a1e4105d70bd>`_ is a guide on how to use YAML anchors.
 
 [[Next page: Building a simple network file | Tutorial - Section III ]]
