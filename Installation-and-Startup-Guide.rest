@@ -195,11 +195,14 @@ Now you're all set to run obsinfo. Type
 
  $ make_stationXML -h
 
-to display all the options of makeStationXML.
+to display all the options of makeStationXML. They are self-explanatory.
 
 To create a StationXML file from a file called <filename>, type:
 
 .. code-block::
 
- $ make_stationXML [options] filename 
+ $ make_stationXML [options] filename
 
+The output file, by default, will have the stem part of the network filename followed by "station.xml". That is, if the filename to be processed is `BBOBS.INSU-IPGP.network.yaml`, the resulting file will be called by default `BBOBS.INSU-IPGP.station.xml`. This can be changed with the `-o` option. 
+
+A single file is processed at a time. This is basically to simplify operation and avoid confusion with file discovery. However, a `for` statement in a shell script can be used to process several files at a time.
