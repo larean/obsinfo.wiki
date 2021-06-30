@@ -8,7 +8,7 @@ Prerequisites
 
 ``obsinfo`` is written in Python 3.6.9. While it is expected that it will run in any version of Python 3, this has not been tested.
 
-You must have Python installed in your computer.
+You must have Python installed in your computer with at least version 3.6.9.
 
 Linux
 -------
@@ -118,35 +118,19 @@ In **Windows**, download from this site:
 Obsinfo installation
 ================================
 
-**Linux**:
+``obsinfo`` is a published package in PyPI. Currently, version v0.110 is available as a beta version.
 
-To install obsinfo, select a directory in your computer, which we will call $OBSINFO_HOME, where obsinfo will be installed and, from that directory, type the following:
+Make sure you have the latest pip version:
+.. code-block::
+
+  $ python3 -m pip install --upgrade pip
+
+Next, use `pip``to install `obsinfo`:
 
 .. code-block::
 
-  $ mkdir obsinfo
-  $ cd obsinfo
-  $ git clone https://gitlab.com/resif/obsinfo/-/tree/v0.108/obsinfo
-
-You can also download zip or tar files without git. In your browser go to https://gitlab.com/resif/obsinfo/-/tree/v0.108/obsinfo. If you want to download the tar file (preferred for Linux and other UNIX distributions), click on ``obsinfo_v0_108``. If you want to download the zip file (preferred for Windows and MaOS) click on ``obsinfo_v0_108.zip``. 
-
-For tar:
-
-.. code-block::
-
-  $ mkdir obsinfo
-  $ cd obsinfo
-  $ tar xvf <directory>/obsinfo_v0_108.tar
-
-For zip:
-
-.. code-block::
-
-  $ mkdir obsinfo
-  $ cd obsinfo
-  $ unzip <directory>/obsinfo_v0_108.zip
-
-For **Windows** or **MacOS** use the relevant applications to create the folder obsinfo and unzip files
+  $ python3 -m pip install obsinfo
+  
 
 ======================================
 Description of obsinfo file structure
@@ -173,16 +157,33 @@ Obsinfo setup
 ================================
 
 **Linux**:
-Setup the following environment variable:
+ 
+The executable to create StationXML files is `make_stationXML.sh`. You can either copy this script file to a directory already in the `PATH` environment variable or include in the `PATH` variable the current directory for `make_stationXML.sh`:
 
 .. code-block::
 
- $ PYTHONPATH="$HOME"/obsinfo/;$PYTHONPATH
- $ export PYTHONPATH
+ $ PATH=$PATH:$HOME/.local/lib/python3.6/site-packages/obsinfo/_examples/scripts
+ $ export PATH
 
-To avoid having to set up the variable in each session, store these two instructions in your .profile file in your home directory. 
+To avoid having to set up the variable in each session, store these instructions in your .profile file in your home directory. 
 
-Follow the instructions to set environment variables in **Windows** and **MacOS**.
+Remember in **Windows** and **MacOS* you can setup the variable in the configuration panel. Follow the instructions to set environment variables.
+
+==================
+File discovery
+==================
+
+`make_stationXML.sh` sets three environment variables specific to `obsinfo`. Here they are with their default values:
+
+.. code-block::
+
+ $ OBSINFO_GITLAB_REPOSITORY=www.gitlab.com
+ $ OBSINFO_PROJECTPATH=resif/obsinfo
+ $ OBSINFO_DATAPATH=$HOME/.local/lib/python3.6/site-packages/obsinfo/_examples/Information_Files:GITLAB/obsinfo/_examples/Information_Files
+
+The first and second variables are used to tell `obsinfo` where the remote repository for information files is. The third one needs more explanation. It works like the `PATH` variable in Linux: whenever a file in a `$ref` is found in an information file `obsinfo` will *sequentally* look for the file in all the directories specified in OBSINFO_DATAPATH. A special keyword, `GITLAB`, is used to specify a remote repository. So OBSINFO_DATAPATH, as specified above, will always look in a local directory where the current examples are installed (via `pip` or `conda`) and then, if not found, in the remote repository. This gives the user extreme flexibility, as (s)he can override an existing remote information file with a local one.
+
+Of course, you will create your own information files in a directory selected by you. Then you will have to edit the file $HOME/.local/lib/python3.6/site-packages/obsinfo/_examples/scripts/make_stationXML.sh` to reflect the directory you want to put your information files in.
 
 ================================
 Running makeStationXML
@@ -192,7 +193,7 @@ Now you're all set to run obsinfo. Type
 
 .. code-block::
 
- $ python3 makeStationXML -h
+ $ make_stationXML -h
 
 to display all the options of makeStationXML.
 
@@ -200,5 +201,5 @@ To create a StationXML file from a file called <filename>, type:
 
 .. code-block::
 
- $ python3 makeStationXML.py [options] filename 
+ $ make_stationXML [options] filename 
 
