@@ -96,7 +96,7 @@ Here is a complete example of a network file with channel_modifications:
         start_sync_instrument: 0
  revision:
     authors:
-        - {$ref: "../authors/Wayne_Crawford.author.yaml#author"}
+        - {$ref: "authors/Wayne_Crawford.author.yaml#author"}
     date: "2019-12-19"
  network:
     facility:
@@ -121,7 +121,7 @@ Here is a complete example of a network file with channel_modifications:
             end_date: "2016-05-28T15:37:00"
             location_code: "00"
             instrumentation:
-                $ref: "../instrumentation/BBOBS1_2012+.instrumentation.yaml#instrumentation"
+                $ref: "instrumentation/BBOBS1_2012+.instrumentation.yaml#instrumentation"
                 channel_modifications:
                    "*-*": {datalogger_configuration: "62.5sps"}
 
@@ -146,7 +146,7 @@ Here is a complete example of a network file with channel_modifications:
             location_code: "00"
             instrumentation:
                 # This should be a syntax error, converting instrumentation into a one element list
-                $ref: "../instrumentation/BBOBS1_2012+.instrumentation.yaml#instrumentation" 
+                $ref: "instrumentation/BBOBS1_2012+.instrumentation.yaml#instrumentation" 
                 channel_modifications:
                    "*-*": {sensor: {equipment: {serial_number: "Sphere06"}}, datalogger_configuration: "62.5sps"}
                    "H-*": 
@@ -234,8 +234,17 @@ Campaign, network and station files can then be placed in different directories 
 Best practice: Use a file hierarchy for different objects
 ***********************************************************
 
-Although *obsinfo* gives you total flexibility to organize your files as you see fit, it is recommended to use a hierarchy of directories and the OBSINFO_DATAPATH environment variable. 
+Although *obsinfo* gives you total flexibility to organize your files as you see fit, it is recommended to use a hierarchy of directories and the OBSINFO_DATAPATH environment variable, whose used is explained in the [[Instalation Guide]] 
 
+Best practice: Verification of `response_stages` in information file
+************************************************************************
+
+All files in central repositories must be validated before being uploaded. It is good practice to validate your files from the bottom up. That is, validate filter files first, stage next, and so on to network, unless you're using (already verified) central repository files. This is to avoid long and unreadable messages from the validator.
+
+Best practice: Reuse information files
+*****************************************
+
+Either create a repository of your own or use one of the central repository. If you plan on working offline, you can clone the GitLab repository locally.
 
 Best practice: Document information files with notes, extras and comments
 *******************************************************************************
