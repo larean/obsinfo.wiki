@@ -63,6 +63,23 @@ The effect of this, from the point of view of *obsinfo*, is to insert said part 
 
 This will be regular practice to avoid repeating information. In fact, it is the heart of the *obsinfo* information file hierarchy.
 
+File discovery
+----------------
+
+How to find the information files is one of the most relevant features in *obsinfo*. Notice the pathnames in the examples above are not absolute (i.e. they don't give an absolute reference such as `/home/luis/obsinfo/authors/Wayne_Crawford.author.yaml#author`. In regular POSIX practice it would be assumed that not including the parent directory means that file lies in the directory where the application is executed out of (called the current working directory or cwd). This is not the case with *obsinfo*. What the application does is try to *discover* the file in one of several directories which are specified by the environment variable `OBSINFO_DATAPATH`, much in the same way executables are found in Linux, MacOS or Windows with the variable PATH. 
+
+Whenever a file in a `$ref` is found in an information file without an absolute or relative path, `obsinfo` will *sequentally* look for the file in all the directories specified in `OBSINFO_DATAPATH`. A special keyword, `GITLAB`, is used to specify a remote repository in GitLab. Let's see an example:
+
+.. code-block::
+
+ $ OBSINFO_DATAPATH=$HOME/.local/lib/python3.6/site-packages/obsinfo/_examples/Information_Files:GITLAB/obsinfo/_examples/Information_Files
+
+`OBSINFO_DATAPATH`, as specified above, will always look in a local directory where the current examples are installed (via `pip` or `conda`) and then, if not found, in the remote repository. This gives the user extreme flexibility, as (s)he can override an existing remote information file with a local one, change the order of discovery, etc.
+
+Of course, you will create your own information files in a directory selected by you. Then you will have to edit the `OBSINFO_DATAPAHT` variable to reflect the directory you want to put your information files in.
+
+On the other hand, it is possible, although not recommended, to use absolute and relative paths.
+
 Network
 ________
 
