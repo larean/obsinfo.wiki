@@ -166,18 +166,11 @@ Here is a complete example of a network file with channel_modifications:
                         start_sync_instrument: 0
                         end_sync_reference: "2016-05-28T15:35:00.3660"
                         end_sync_instrument: "2016-05-28T15:35:02" 
-                        
-                    
-
   
-
-OBSINFO_DATAPATH
-____________________
-
 AROL compatibility
 ____________________
 
-One of the objectives of *obsinfo* is to be compatible with the AROL instrumentation database. AROL is a yaml-based instrumentation database which can be explored through the Yasmine application. It's syntax is heavily based on an earlier version of *obsinfo*, v0.106. Efforts are underway to make the syntax of the current version of *obsinfo* and of AROL be as close as possible. However, since the philosophy is somewhat different, some discrepancies will be inevitable. AROLbuilds a configuration out of user choices made with the Yasmine tool. *obsinfo* lists all available configurations and lets the user choose using the configuration fields (`sensor_configuration`, `preamplifier_configuration`, `datalogger_configuration`) in a station or network information file.
+One of the objectives of *obsinfo* is to be compatible with the AROL instrumentation database. AROL is a yaml-based instrumentation database which can be explored through the Yasmine application. Its syntax is heavily based on an earlier version of *obsinfo*, v0.106. Efforts are underway to make the syntax of the current version of *obsinfo* and of AROL be as close as possible. However, since the philosophy is somewhat different, some discrepancies will be inevitable. AROL builds a configuration out of user choices made with the Yasmine tool. *obsinfo* lists all available configurations and lets the user choose using the configuration fields (`sensor_configuration`, `preamplifier_configuration`, `datalogger_configuration`) in a station or network information file.
 
 The current effort is to make AROL yaml files readable by *obsinfo*. However, there are some outstanding issues:
 
