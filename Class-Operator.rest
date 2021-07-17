@@ -2,19 +2,19 @@
  Description
 ===============
 
-Facility specifies the operator of the network, corresponding to the operator field in StationXML. It is also copied to the operator field in station in StationXML.
+Operator specifies the operator of the network, corresponding to the operator field in StationXML. It is also copied to the operator field in station in StationXML.
 
 ---------------------
 Python class:
 ---------------------
 
-Facility
+Operator
 
 ---------------------
  YAML / JSON label:
 ---------------------
 
-facility
+operator
 
 ------------------------------------------
 Corresponding StationXML structure
@@ -90,11 +90,11 @@ JSON schema
 Example
 ==============================
 
-Facility section in network information file `<https://github.com/larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/campaign/SPOBS.INSU-IPGP.network.yaml>`_
+Operator section in network information file `<https://github.com/larean/obsinfo/blob/V0.108/obsinfo/_examples/Information_Files/campaign/SPOBS.INSU-IPGP.network.yaml>`_
 
 .. code-block:: yaml
 
- facility:
+ operator:
         reference_name: "INSU-IPGP"
         full_name: "INSU-IPGP OBS Park"
 
