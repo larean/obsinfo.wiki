@@ -55,7 +55,7 @@ Attributes
 .. _Comment: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#comment
 .. _startDate: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#network-required
 .. _endDate: http://docs.fdsn.org/projects/stationxml/en/latest/reference.html#network-required
-.. _Facility: https://github.com/larean/obsinfo/wiki/Class-Facility
+.. _Operator: https://github.com/larean/obsinfo/wiki/Class-Operator
 .. _FDSNNetworkInfo: https://github.com/larean/obsinfo/wiki/Class-FDSNNetworkInfo
 
 ======================== ================================== ============= ================= ================================== ================================================
@@ -63,7 +63,7 @@ Attributes
 ------------------------ ---------------------------------- ------------- ----------------- ---------------------------------- ------------------------------------------------
   network_info                  `FDSNNetworkInfo`_                 Y           *None*            *None*                    
 ------------------------ ---------------------------------- ------------- ----------------- ---------------------------------- ------------------------------------------------
-  facility                         `Facility`_                     Y           *None*            `Operator`                        Not required in StationXML  
+  operator                         `Operator`_                     Y           *None*            `Operator`                        Not required in StationXML  
 ------------------------ ---------------------------------- ------------- ----------------- ---------------------------------- ------------------------------------------------
   stations                      Array of Station                   Y           *None*            `Station`_                    
 ------------------------ ---------------------------------- ------------- ----------------- ---------------------------------- ------------------------------------------------
@@ -105,7 +105,7 @@ Example
         - $ref: '../authors/Wayne_Crawford.author.yaml#author'
     date: "2017-10-04"
  network:
-    facility:
+    operator:
         reference_name: "INSU-IPGP"
         full_name: "INSU-IPGP OBS Park"
     campaign_ref_name: "SPOBS"
@@ -136,4 +136,4 @@ Class Navigation
 
 \=\=\> [[Class FDSNNetworkInfo]]
 
-\=\=\> [[Class Facility]]
+\=\=\> [[Class Operator]]
