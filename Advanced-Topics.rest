@@ -194,9 +194,7 @@ The current effort is to make AROL yaml files readable by *obsinfo*. However, th
 
  4. AROL specifies both `input_sample_rate` and `output_sample_rate` for all stages. *obsinfo* only specifies the input sample rate for the first stage in the whole instrument. It calculates all the other values out of decimation factors. This gives more flexibility to the definition of each individual stage in the `response_stages` field of an information file. Proposed solution: read the AROL file and ignore these fields within the *obsinfo* application.
 
- 5. AROL specifies both `input_sample_rate` and `output_sample_rate` for all stages. *obsinfo* only specifies the input sample rate for the first stage in the whole instrument. It calculates all the other values out of decimation factors. This gives more flexibility to the definition of each individual stage in the `response_stages` field of an information file. Proposed solution: read the AROL file and ignore these fields within the *obsinfo* application.
-
- 6. AROL specifies response stages thus: 
+ 5. AROL specifies response stages thus: 
 
 .. block-code:: yaml
  
@@ -205,11 +203,11 @@ The current effort is to make AROL yaml files readable by *obsinfo*. However, th
      delay_correction: true
    stages:
 
- *obsinfo* simply specifies `response_stages` and the `delay_correction` attribute is specified at the `datalogger` level, 
- as it is the only place where it makes sense for the global instrument. Also, `delay_correction` is specified as either 
- boolean in AROL or  as a real number. In *obsinfo* a value of `None` is equivalent to AROL `False` and a numeric value 
- is equivalent to AROL `True`. Proposed solution: make *obsinfo* read the AROL file and interpret this attribute. If found in a response
- other than the datalogger, give a warning and ignore.
+*obsinfo* simply specifies `response_stages` and the `delay_correction` attribute is specified at the `datalogger` level, 
+as it is the only place where it makes sense for the global instrument. Also, `delay_correction` is specified as either 
+boolean in AROL or  as a real number. In *obsinfo* a value of `None` is equivalent to AROL `False` and a numeric value 
+is equivalent to AROL `True`. Proposed solution: make *obsinfo* read the AROL file and interpret this attribute. If found in a response
+other than the datalogger, give a warning and ignore.
 
 
 Notes, best practices and caveats
