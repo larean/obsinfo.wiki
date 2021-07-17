@@ -103,7 +103,7 @@ YAML code for instrumentation information file `</larean/obsinfo/blob/V0.108/obs
         - {$ref: "../authors/Wayne_Crawford.author.yaml#author"}
         - {$ref: "../authors/Romuald_Daniel.author.yaml#author"}
  instrumentation:
-    facility: {$ref: "../facilities/INSU-IPGP.facility_info.yaml#facility_info"}
+    operator: {$ref: "../operators/INSU-IPGP.operator_info.yaml#operator_info"}
     equipment:
         model: "BBOBS1"
         type: "Broadband Ocean Bottom Seismometer"
