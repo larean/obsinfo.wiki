@@ -415,15 +415,15 @@ or a string instead of a list (in the phones attribute):
 
  ['revision']: {'date': '2017-11-30', 'authors': [{'first_name': 'Wayne', 'last_name': 'Crawford', 'institution': 'IPGP', 'email': 'crawford@ipgp.fr', 'phones': '+33A 01 83 95 76 63'}]} is not valid under any of the given schemas
 
+One possibility with validation errors is that the output of the message may be too long and difficult to parse, as it shows the whole produced information files with all its subfiles. The way to avoid this is to apply the best practice of validation bottom-up: first validate filters, then stages, then components, then instrumentations, then networks. This way the output is manageable.
+ 
+
 4) Validation error: `Additional properties are not allowed (<attribute name> was unexpected)`
 An attribute name was not recognized, either because it was misspelled or because it does not exist in the specification. 
 
 .. code_block:: yaml
 
  ['network']['operator']: Additional properties are not allowed ('fulsdl_name' was unexpected)
-
-One possibility with validation errors is that the output of the message may be too long and difficult to parse, as it shows the whole produced information files with all its subfiles. The way to avoid this is to apply the best practice of validation bottom-up: first validate filters, then stages, then components, then instrumentations, then networks. This way the output is manageable.
- 
 
 5) Validation error: `<attribute name> is a required property`
 A required attribute name was not included.
