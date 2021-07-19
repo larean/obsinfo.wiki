@@ -13,6 +13,8 @@
     type: "PolesZeros"  
     [offset: <NUM>]
     transfer_function_type: "LAPLACE (RADIANS/SECOND)" or "LAPLACE (HERTZ)" or "DIGITAL (Z-TRANSFORM)"
+    [normalization_frequency": <NUM>]
+    [normalization_factor: <NUM> ]
     zeros :
         -   [<NUM>, <NUM>] # Complex number
     poles :
