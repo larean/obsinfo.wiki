@@ -39,4 +39,4 @@
             [preamplifier_configuration: "<STRING>"]
             [sensor_configuration: "<STRING>"]
 
- [extras: <KEY> : <VALUE>]
+    [extras: <KEY> : <VALUE>]
