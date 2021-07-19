@@ -22,7 +22,7 @@
         [calibration_dates: - <DATE>...]  #Specify date and time as yyyy-mm-22Thh:mm:ss        
 
     channels:
-       "*":
+       default:
             [datalogger: # Reference to file in the form {$ref: '<PATHNAME>'}]
             [preamplifier:  # Reference to file in the form {$ref: '<PATHNAME>'}]
             [sensor: # Reference to file in the form {$ref: '<PATHNAME>'}]
