@@ -23,9 +23,9 @@
 
     channels:
        "*":
-            datalogger: # Reference to file in the form {$ref: '<PATHNAME>'}
-            preamplifier:  # Reference to file in the form {$ref: '<PATHNAME>'}
-            sensor: # Reference to file in the form {$ref: '<PATHNAME>'}
+            [datalogger: # Reference to file in the form {$ref: '<PATHNAME>'}]
+            [preamplifier:  # Reference to file in the form {$ref: '<PATHNAME>'}]
+            [sensor: # Reference to file in the form {$ref: '<PATHNAME>'}]
             [datalogger_configuration: "<STRING>"]
             [preamplifier_configuration: "<STRING>"]
             [sensor_configuration: "<STRING>"]
