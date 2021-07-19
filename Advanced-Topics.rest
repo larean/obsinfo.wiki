@@ -255,7 +255,7 @@ In every case, the use of `$ref` is to totally substitute that line by the conte
 Caveat: Cryptic syntax messages
 **********************************
 
-Unfortunately, the JSON/YAML parser is very terse reporting syntax errors such as unmatched parentheses, brackets or curly brackets, single items instead of lists, etc., usually result in an exception with a cryptic message. It is *strongly* recommended that YAML files are edited in a suitable editor which can check at least basic syntax errors. 
+Unfortunately, the JSON/YAML parser is very terse reporting syntax errors such as unmatched parentheses, brackets or curly brackets, single items instead of lists, etc., usually result in an exception with a cryptic message. It is *strongly* recommended that YAML files are edited in a suitable editor which can check at least basic syntax errors. See also the Troubleshooting section below. 
 
 Caveat: Use of response stages
 ***********************************
@@ -358,4 +358,51 @@ Note: Date formats
 **************************
 
 Dates can be entered in regular "dd/mm/yyyy" format or in UTC format, either "yyyy-mm-dd" or "yyyy-mm-ddHhh:mm:ss". Separatos can be either "/" or "-". Dates in other formats will result in an exception. No effort is made to validate if dates are legal, i.e., if to reject dates such as "31/02/2021".
+
+Best practice: How to use notes
+***************************************
+
+There is a single `notes` attribute in JSON/YAML files, which contains a list of notes, in order to make documentation more systematic. However, sometimes a user may want to comment a piece of the file (for example, a single station in a network file). To do so we recommend using the YAML notation for comments, "#" followed by the comment text. Currently there is no way to do this in JSON files.
+
+Best practice: base your info files in templates
+*************************************************
+
+While syntax may be a challenge, we recommend strongly that, when starting a new information file, you use a template. That way at least you can guarantee that the indentation and spelling of attributes is right.
+
+Troubleshooting
+________________________________________
+
+Sometimes it is a challenge to understand where an error lies in an information file. Messages are sometimes cryptic. We recommend you use the best practice above of using templates to avoid indentation errors. Also, if you can, use the best practice of working with an editor which recognizes elementary YAML errors such as indentation or wrong parentheses balancing. Let's review the most common sources of error:
+
+1) `JSONEncodeError/EOF`. An error which raises a JSONEncodeError exception and/or `EOF (end of file) reached prematurely`. This is the most serious error, as it stops processing of the information file and exits the program. It is usually due to:
+
+   a) Indentation
+
+   b) Unmatched double or single quotes, parentheses, brackets, curly brackets
+
+   c) Extra commas or not enough commas
+
+Check for these, if possible, with an editor which shows matching signs. Use templates if possible. If everything else fails, try to reduce the information file to a bare bones version, see if the error persists. If it doesn't, add new attributes gradually. For example, a network file might have this kind of problem. Temporarily eliminate attributes such as `channel_modifications` and reduce the network to a single station.
+
+2) `File not found: <filename>`. <filename> has not been found. Either the directory where the file exists is not correctly specified in the path of the argument or in OBSINFO-DATAPATH, or the <filename>  is misspelled or the file does not exist. This is typical for files referenced in `$ref`. 
+
+3) `<YAML expression> is not valid under any of the given schemas` appears. This means that the information file is recognized and correctly parsed, but the portion <YAML expression> is not recognized. This may be due to illegal values, illegal value type (e.g. a string instead of a number, or a string pattern which does not correspond to valid patterns. An example is the wrong version:
+
+.. code-block:: yaml
+
+ ['format_version']: '0.107' is not valid under any of the given schemas
+
+or a phone number with letters:
+
+.. code-block:: yaml
+
+ ['revision']: {'date': '2017-11-30', 'authors': [{'first_name': 'Wayne', 'last_name': 'Crawford', 'institution': 'IPGP', 'email': 'crawford@ipgp.fr', 'phones': ['+33A 01 83 95 76 63'}]]} is not valid under any of the given schemas
+
+or a string instead of a list (in the phones attribute):
+
+.. code-block:: yaml
+
+ ['revision']: {'date': '2017-11-30', 'authors': [{'first_name': 'Wayne', 'last_name': 'Crawford', 'institution': 'IPGP', 'email': 'crawford@ipgp.fr', 'phones': '+33A 01 83 95 76 63'}]} is not valid under any of the given schemas
+
+
 
