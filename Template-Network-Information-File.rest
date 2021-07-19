@@ -20,7 +20,7 @@
         ]
         [phone_number: <PHONE>]
         email: <EMAIL>
-        website: [phone_number: <PHONE>]
+        [website:  <URL>]
     campaign_ref_name: "<STRING>"
     network_info:
         code: "<STRING>"
@@ -36,10 +36,8 @@
             [end_date:] #Specify date and time as yyyy-mm-22Thh:mm:ss
             location_code: "<STRING>"
             instrumentation:
-                    base: # Reference to file in the form {$ref: '<PATHNAME>'}
-                    [datalogger_configuration: "<LABEL>"]
-                    [preamplifier_configuration: "<LABEL>"]
-                    [sensor_configuration: "<LABEL>"]]
+                    {$ref: '<PATHNAME>'} 
+                    
             locations:
                 "<LABEL>":
                     base: # Reference to file in the form {$ref: '<PATHNAME>'}
@@ -69,8 +67,7 @@
             ]
 
             [comments: - ]
-            [notes: - ]
             [extras: <KEY> : <VALUE>]          
  
- [extras: <KEY> : <VALUE>]
+ [notes: <list of STRING> ]
         
