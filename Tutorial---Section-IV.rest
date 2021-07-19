@@ -43,14 +43,14 @@ In second place, we have channels. Channels are the most relevant part of the in
 
 The ``channels`` are the actual channels in the instrumentation. They all have string labels, which are usually channel numbers. These must be in quotes as they are not keys in the *obsinfo* syntax. They must specify an orientation.
 
-However, to avoid duplication, a wildcard, default channel identified with label "*" is used to declare common elements to all channels. This is not an actual channel. It's just a place to hold default attributes. If an attribute is not specified in an actual channel but exists in the default "*" channel then it will be added to the final configuration of the channel.
+However, to avoid duplication, a wildcard, default channel identified with label `default` is used to declare common elements to all channels. This is not an actual channel. It's just a place to hold default attributes. If an attribute is not specified in an actual channel but exists in the default channel then it will be added to the final configuration of the channel.
 
 Let's see an example:
 
 .. code-block:: yaml
 
    channels:
-       "*":
+       default:
            sensor: {$ref: "sensors/NANOMETRICS_T240_SINGLESIDED.sensor.yaml#sensor"}    
            preamplifier:  
                {$ref: "preamplifiers/LCHEAPO_BBOBS.preamplifier.yaml#preamplifier"}
@@ -65,7 +65,7 @@ Let's see an example:
 
 This code specifies two channels as a dictionary. Each channel specifies the two or three instrument components and the ``orientation_code``. The orientation_code will become the third character in the SEED code identification (see [[Seed Codes|Class SeedCodes]], and thus must follow FDSN standards. 
 
-Again, these are real, physical channels. But the "*" default specifies three instrument components: ```sensor``, ``preamplifier`` and `datalogger``. The preamplifier is optional. All three files reference an information file in separate directory, which, in the example, are just under the directory `Information_Files`. All fields in the ``*`` default are applied to each one of the ``channels`` *unless* the channel already has one of those components. In other words, fields in the individual ``channels`` override fields in the "*" default. So this is the same as typing:
+Again, these are real, physical channels. But the default specifies three instrument components: ```sensor``, ``preamplifier`` and `datalogger``. The preamplifier is optional. All three files reference an information file in separate directory, which, in the example, are just under the directory `Information_Files`. All fields in the ``*`` default are applied to each one of the ``channels`` *unless* the channel already has one of those components. In other words, fields in the individual ``channels`` override fields in the default. So this is the same as typing:
 
 .. code-block:: yaml
 
@@ -92,7 +92,7 @@ Again, these are real, physical channels. But the "*" default specifies three in
 
 Observe that in this case we have used curly parentheses to specify elements in a dictionary. They can be left out, letting simple indentation do the job of determining the items in the dictionary.
 
-Now, if a channel specifies any of the fields in the "*" default, it will override that field. Let's assume we have a channel 4 with a different sensor and preamplifier:
+Now, if a channel specifies any of the fields in the default, it will override that field. Let's assume we have a channel 4 with a different sensor and preamplifier:
 
 .. code-block:: yaml
 
@@ -101,7 +101,7 @@ Now, if a channel specifies any of the fields in the "*" default, it will overri
             preamplifier: {$ref: "preamplifiers/LCHEAPO_DPG.preamplifier.yaml#preamplifier"}
             sensor: {$ref: "sensors/SIO_DPG.sensor.yaml#sensor"}
 
-Then, assuming the same "*" default field as above, the result of channel 4 would be:
+Then, assuming the same default field as above, the result of channel 4 would be:
 
 .. code-block:: yaml
 
@@ -111,7 +111,7 @@ Then, assuming the same "*" default field as above, the result of channel 4 woul
             sensor: {$ref: "sensors/SIO_DPG.sensor.yaml#sensor"}
             datalogger: {$ref: "dataloggers/LC2000.datalogger.yaml#datalogger"}
         
-Only ``datalogger`` maintains the "*" default value. The other components are overriden with the values specified in channel 4.
+Only ``datalogger`` maintains the default value. The other components are overriden with the values specified in channel 4.
 
 Orientation Codes
 --------------------
@@ -125,12 +125,12 @@ The order of the keys ``sensor``. ``preamplifier`` and ``datalogger`` are arbitr
 Configurations
 ----------------
 
-So far so good. We have learnt how to specify default components through the "*" default and how to override them. This is pretty flexible, but we can get more flexible still. This is done through *configuration definitions* and *configuration selection*. Configuration definitions are specified at the instrument component level, and thus will be treated in the next section. Suffice it to say hear that configuration definitions can take any field at the lower levels and change it either by overriding it or by adding it to a preexisting default configuration. This is by *selecting* a configuration at the channel level.  A configuration selection field can specify a configuration for each of the three instrument components in a channel: sensor, preamplifier and datalogger. The configuration **must** exist as a configuration definition. Let's add two things to the example: a default configuration for all channels in ``*`` and a  channel 3 that overrides this configuration.
+So far so good. We have learnt how to specify default components through the default and how to override them. This is pretty flexible, but we can get more flexible still. This is done through *configuration definitions* and *configuration selection*. Configuration definitions are specified at the instrument component level, and thus will be treated in the next section. Suffice it to say hear that configuration definitions can take any field at the lower levels and change it either by overriding it or by adding it to a preexisting default configuration. This is by *selecting* a configuration at the channel level.  A configuration selection field can specify a configuration for each of the three instrument components in a channel: sensor, preamplifier and datalogger. The configuration **must** exist as a configuration definition. Let's add two things to the example: a default configuration for all channels in ``*`` and a  channel 3 that overrides this configuration.
 
 .. code-block:: yaml
 
    channels:
-        "*":
+        default:
             sensor: {$ref: "sensors/NANOMETRICS_T240_SINGLESIDED.sensor.yaml#sensor"}    
             preamplifier:  
                 {$ref: "preamplifiers/LCHEAPO_BBOBS.preamplifier.yaml#preamplifier"}
@@ -261,7 +261,7 @@ This is a real file. The order of the fields may change from the examples above.
         vendor: "Scripps Inst. Oceanography - UNSU"
         
     channels:
-        "*":
+        default:
             datalogger: {$ref: "dataloggers/LC2000.datalogger.yaml#datalogger"}
             preamplifier:  
                 {$ref: "preamplifiers/LCHEAPO_BBOBS.preamplifier.yaml#preamplifier"}
