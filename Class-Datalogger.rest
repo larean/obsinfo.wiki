@@ -8,13 +8,13 @@ A datalogger is the part of an OBS instrument which records the signal after pro
 Python class:
 ---------------------
 
-Preamplifier
+Datalogger
 
 ---------------------
  YAML / JSON label:
 ---------------------
 
-preamplifier
+datalogger
 
 ------------------------------------------
 Corresponding StationXML structure
