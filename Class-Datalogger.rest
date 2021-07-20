@@ -56,7 +56,7 @@ Attributes
 ------------------------ ---------------------------------- ------------ ----------------- -------------------------- -------------------------------------------------------------
  delay_correction                 number                           N           *None*            *None*                   This is used by *obsinfo* to calculate StationXML correction for each stage. 
                                                                                                                           If None, correction = delay; if not None, correction for each stage is 0 except the last,
-                                                                                                                          which is de value of delay_correction.                    
+                                                                                                                          which is the value of delay_correction.                    
 ======================== ================================== ============ ================= ========================== =============================================================
 
 *For the rest of attributes, see superclass [[InstrumentComponent| Class InstrumentComponent]]*
