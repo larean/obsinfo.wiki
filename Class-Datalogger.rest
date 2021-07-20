@@ -14,7 +14,7 @@ Preamplifier
  YAML / JSON label:
 ---------------------
 
-datalogger
+preamplifier
 
 ------------------------------------------
 Corresponding StationXML structure
