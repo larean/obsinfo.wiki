@@ -89,6 +89,7 @@ https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-pkgs.html
 
  jsonschema
  jsonref
+ gitlab
  numpy
  obspy
  pkg_resources
@@ -125,12 +126,27 @@ Make sure you have the latest pip version:
 
   $ python3 -m pip install --upgrade pip
 
+or
+
+.. code-block::
+
+  $ python -m pip install --upgrade pip
+
+depending on your Python configuration.
+ 
 Next, use `pip``to install `obsinfo`:
 
 .. code-block::
 
   $ python3 -m pip install obsinfo
   
+or
+
+.. code-block::
+
+  $ python -m pip install obsinfo
+
+depending on your Python configuration.
 
 ======================================
 Description of obsinfo file structure
@@ -158,16 +174,38 @@ Obsinfo setup
 
 **Linux**:
  
-The executable to create StationXML files is `make_stationXML.sh`. You can either copy this script file to a directory already in the `PATH` environment variable or include in the `PATH` variable the current directory for `make_stationXML.sh`:
+The ``obsinfo`` executables are:
+
+ * ``obsinfo-makeStationXML`` to create StationXML files
+
+ * ``obsinfo-validate`` to validate the syntax of information files
+
+ * ``obsinfo-print`` to simply print information files without creating the StationXML file. This may be useful as a test.
+
+All executables are installed in ``~/.local/bin``, which is usually in the PATH variable of the operating system. If this is not the case, add that directory:
 
 .. code-block::
 
- $ PATH=$PATH:$HOME/.local/lib/python3.6/site-packages/obsinfo/_examples/scripts
+ $ PATH=$PATH:$HOME/.local/bin
  $ export PATH
 
-To avoid having to set up the variable in each session, store these instructions in your .profile file in your home directory. 
+To avoid having to set up the variable in each session, store these instructions in your .bashrc file in your home directory. 
 
 Remember in **Windows** and **MacOS* you can setup the variable in the configuration panel. Follow the instructions to set environment variables.
+
+After having installed ``obsinfo`` with pip or conda, you need to run a setup. This gives you an opportunity of creating a local directory where the existing examples of information files will be copied, instead of the arcane and standard ~/.local/lib/python3.x/site-packages/obsinfo/_examples/Information_Files.
+
+Simply run:
+
+.. code-block::
+
+ $ obsinfo-setup <directory name>
+
+
+The program will copy the examples to your directory. 
+
+IMPORTANT: EVEN if you don't want to create a new directory, you MUST run ``obsinfo-setup``, as it performs several housekeeping files, notably putting executables in your path.
+
 
 ==================
 File discovery
@@ -183,17 +221,17 @@ File discovery
 
 The first and second variables are used to tell `obsinfo` where the remote repository for information files is. The third one needs more explanation. It works like the `PATH` variable in Linux: whenever a file in a `$ref` is found in an information file `obsinfo` will *sequentally* look for the file in all the directories specified in OBSINFO_DATAPATH. A special keyword, `GITLAB`, is used to specify a remote repository. So OBSINFO_DATAPATH, as specified above, will always look in a local directory where the current examples are installed (via `pip` or `conda`) and then, if not found, in the remote repository. This gives the user extreme flexibility, as (s)he can override an existing remote information file with a local one.
 
-Of course, you will create your own information files in a directory selected by you. Then you will have to edit the file $HOME/.local/lib/python3.6/site-packages/obsinfo/_examples/scripts/make_stationXML.sh` to reflect the directory you want to put your information files in.
+Of course, you will create your own information files in a directory selected by you. 
 
 ================================
-Running makeStationXML
+Running obsinfo-makeStationXML
 ================================
 
 Now you're all set to run obsinfo. Type
 
 .. code-block::
 
- $ make_stationXML -h
+ $ obsinfo-makeStationXML -h
 
 to display all the options of makeStationXML. They are self-explanatory.
 
@@ -201,8 +239,43 @@ To create a StationXML file from a file called <filename>, type:
 
 .. code-block::
 
- $ make_stationXML [options] filename
+ $ obsinfo-makeStationXML [options] filename
 
 The output file, by default, will have the stem part of the network filename followed by "station.xml". That is, if the filename to be processed is `BBOBS.INSU-IPGP.network.yaml`, the resulting file will be called by default `BBOBS.INSU-IPGP.station.xml`. This can be changed with the `-o` option. 
 
 A single file is processed at a time. This is basically to simplify operation and avoid confusion with file discovery. However, a `for` statement in a shell script can be used to process several files at a time.
+
+The most important thing about the way ``obsinfo-makeStationXML`` operates is where it finds its information files. As a rule, the argument you pass to the application must have a non-ambiguous path to a network information file, such as:
+
+..code-block:: yaml
+  BBOBS.INSU-IPGP.network.yaml
+  ./BBOBS.INSU-IPGP.network.yaml
+  /home/arean/examples/BBOBS.INSU-IPGP.network.yaml
+  ../../my_examples/BBOBS.INSU-IPGP.network.yaml
+
+Standard POSIX notation is used. The first and second examples will look for the file in the current working directory. The third one is called an absolute path and will try to locate the file in the /home/arean/examples/ directory. The fourth one is a path relative to the working directory which will go up to levels and then down to /my_examples to find the file.
+
+All other files (i.e. the files in ``$ref`` attributes, will operate in a different fashion. Examples two, three and four will work in the same way, but example one will be considered a file that needs discovery. This discovery is performed through the environment variable OBSINFO_DATAPATH, which lists a number of directories separated by colons (POSIX) or by semicolons (Windows). Every director is visited in sequence. When the file is found in one of the, the discovery stops. If not file is found in any of the directories, an error message is generated.
+
+We can also make the argument to obsinfo-makeStationXML behave in this way with the option ``-r``. If we use this option, even the network file passed as an argument will be discovered in one of the directories in OBSINFO_DATAPATH.
+
+The rest of the options are self-explanatory, and are explained by a message generated with:
+
+.. code-block::
+
+ $ obsinfo-makeStationXML -h filename
+
+================================
+Running obsinfo-validate
+================================
+
+This executable will validate the specified file:
+
+.. code-block::
+
+ $ obsinfo-validate [options] filename
+
+As mentioned in Best Practices, it is always a good idea to validate files before trying to create a StationXML file. Use a bottom-up approach to avoid getting difficult-to-read error messages: start with filters, then stages, then components, then instrumentations, then networks.
+
+All files in official central repositories are assumed to have been validated.
+
