@@ -6,8 +6,8 @@
     authors: # Reference to file or fields of an authors file
     date: # yyyy/mm/dd
 
- [yaml_anchors:]
- [notes:]
+ [yaml_anchors: ]
+ [notes:<list of "<STRING>">]
  
  instrumentation:
     operator: # Reference to file in the form {$ref: '<PATHNAME>'}
