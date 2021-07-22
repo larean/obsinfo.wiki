@@ -14,5 +14,5 @@
     [offset: <NUM>]
     numerator coefficients:
         - <NUM>
-   denominator coefficients:
+    denominator coefficients:
         - <NUM>
