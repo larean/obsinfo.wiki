@@ -14,7 +14,7 @@ Processing
  YAML / JSON label:
 ---------------------
 
-processing: clock_corrections
+processing: clock_correct_linear_drift
 
 ------------------------------------------
 Corresponding StationXML structure
