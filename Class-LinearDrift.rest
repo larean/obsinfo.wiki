@@ -10,6 +10,8 @@ Python class:
 
 Processing
 
+The subclass LinearDrift is not implemented in Python but directly as attributes of class Processing  
+
 ---------------------
  YAML / JSON label:
 ---------------------
@@ -25,6 +27,8 @@ Corresponding StationXML structure
 ==============================
 Object Hierarchy
 ==============================
+
+*None*
 
 -----------------------------------------
 Superclass
