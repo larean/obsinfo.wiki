@@ -131,15 +131,15 @@ system is in prerelease:
 More information
 -----------------
 
-`information files`_
+`information-files`_
 
-`source_code_repository`_
+`source-code-repository`_
 
 Use `reStructuredText
 <http://docutils.sourceforge.net/rst.html>`_ to modify this file.
 
-.. _information files: information_files.rst
+.. _information-files: information_files.rst
 
-.. _source_code_repository: https://www.gitlab.com/resif/obsinfo
+.. _source-code-repository: https://www.gitlab.com/resif/obsinfo
 
 .. _JSONref: <https://tools.ietf.org/id/draft-pbryan-zyp-json-ref-03.html>
